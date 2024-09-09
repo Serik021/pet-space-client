@@ -1,14 +1,10 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PetPage } from './pet.page';
 
 describe('PetPage', () => {
   let component: PetPage;
-  let fixture: ComponentFixture<PetPage>;
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PetPage);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    component = new PetPage();
   });
 
   it('should create', () => {

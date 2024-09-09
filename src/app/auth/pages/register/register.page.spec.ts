@@ -1,14 +1,14 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RegisterPage } from './register.page';
+import { MockService } from 'ng-mocks';
+import { AuthService } from '@auth/services/auth.service';
+import { LoadingController } from '@ionic/angular/standalone';
+import { Router } from '@angular/router';
 
 describe('RegisterPage', () => {
   let component: RegisterPage;
-  let fixture: ComponentFixture<RegisterPage>;
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(RegisterPage);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    component = new RegisterPage(MockService(AuthService), MockService(LoadingController), MockService(Router));
   });
 
   it('should create', () => {
