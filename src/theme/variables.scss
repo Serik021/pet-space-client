@@ -1,2 +1,28 @@
 // For information on how to create your own theme, please see:
 // http://ionicframework.com/docs/theming/
+/** Ionic CSS Variables **/
+:root {
+  --ion-background-color: #D7D7D7;
+
+  --ion-text-color: #1A0D06;
+  --ion-text-color-rgb: 26,13,6;
+  --ion-color-light: #D7D7D7;
+  --ion-color-dark: #1F1F1F;
+
+  --ion-color-primary: #789DA3;
+  --ion-color-primary-rgb: 247, 38, 100;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+
+  --ion-color-secondary: #8BC09C;
+  --ion-color-secondary-rgb: 172, 14, 134;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ios body, .md body {
+    --ion-background-color: #1F1F1F;
+    --ion-item-background: trasparent;
+  }
+}

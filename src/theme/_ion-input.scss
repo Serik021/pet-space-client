@@ -1,0 +1,28 @@
+ion-item::part(native) {
+  padding: 0;
+  --inner-padding-end: 0;
+}
+
+ion-input.custom {
+  --border-radius: 10px;
+  --padding-end: 10px;
+  --padding-start: 10px;
+}
+
+:root {
+  --ion-item-background: trasparent;
+
+  ion-input.custom {
+    --background: rgba(255, 255, 255, .4);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .ios body, .md body {
+    --ion-item-background: trasparent;
+
+    ion-input.custom {
+      --background: rgba(255, 255, 255, .05);
+    }
+  }
+}

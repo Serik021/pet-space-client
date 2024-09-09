@@ -8,23 +8,23 @@ export const routes: Routes = [
     children: [
       {
         path: 'account',
-        loadComponent: () => import('../account/account.page').then(m => m.AccountPage),
+        loadComponent: () => import('./account/account.page').then(m => m.AccountPage),
       },
       {
         path: 'pet',
-        loadComponent: () => import('../pet/pet.page').then(m => m.PetPage),
+        loadComponent: () => import('./pet/pet.page').then(m => m.PetPage),
       },
       {
         path: 'shop',
-        loadComponent: () => import('../shop/shop.page').then(m => m.ShopPage),
+        loadComponent: () => import('./shop/shop.page').then(m => m.ShopPage),
       },
       {
         path: 'shelter',
-        loadComponent: () => import('../shelter/shelter.page').then(m => m.ShelterPage),
+        loadComponent: () => import('./shelter/shelter.page').then(m => m.ShelterPage),
       },
       {
         path: 'chat',
-        loadComponent: () => import('../chat/chat.page').then(m => m.ChatPage),
+        loadComponent: () => import('./chat/chat.page').then(m => m.ChatPage),
       },
       {
         path: '',

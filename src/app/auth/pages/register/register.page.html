@@ -1,0 +1,42 @@
+<ion-content class="ion-padding">
+  <div class="content-center">
+    <div class="ion-margin-bottom">
+      <ion-text>
+        <h3>Create account</h3>
+      </ion-text>
+    </div>
+    <form [formGroup]="registerForm">
+      <ion-list>
+        <ion-item class="ion-margin-bottom">
+          <ion-input
+            type="email"
+            class="custom"
+            label="Email"
+            labelPlacement="floating"
+            formControlName="email"></ion-input>
+        </ion-item>
+        <ion-item class="ion-margin-bottom">
+          <ion-input
+            type="password"
+            class="custom"
+            label="Password"
+            labelPlacement="floating"
+            formControlName="password">
+          </ion-input>
+        </ion-item>
+        <ion-item class="ion-margin-bottom">
+          <ion-input
+            type="password"
+            class="custom"
+            label="Confirm password"
+            labelPlacement="floating"
+            formControlName="confirmPassword">
+          </ion-input>
+        </ion-item>
+        <ion-button type="button" color="primary" shape="round" expand="block" (click)="createAccount()">
+          Create account
+        </ion-button>
+      </ion-list>
+    </form>
+  </div>
+</ion-content>
