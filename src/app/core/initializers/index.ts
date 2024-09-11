@@ -1,0 +1,23 @@
+import { APP_INITIALIZER, ENVIRONMENT_INITIALIZER, Provider } from '@angular/core';
+import { Storage } from '@ionic/storage-angular';
+import { appInitializer } from '@core/initializers/app.initializer';
+import { AuthService } from '@auth/services/auth.service';
+import { CORE_GUARD, coreEnvironmentInitializer } from '@core/initializers/core.initializer';
+
+export const INITIALIZERS: Provider[] = [
+  {
+    provide: APP_INITIALIZER,
+    useFactory: appInitializer,
+    deps: [Storage, AuthService],
+    multi: true,
+  },
+  {
+    provide: CORE_GUARD,
+    useValue: 'CORE_GUARD',
+  },
+  {
+    provide: ENVIRONMENT_INITIALIZER,
+    multi: true,
+    useValue: coreEnvironmentInitializer,
+  },
+];

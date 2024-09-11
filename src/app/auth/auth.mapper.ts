@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
-import { AuthSession } from '@auth/models/auth-session.model';
 import { AuthResponse } from '@auth/models/auth-response.model';
+import { AuthSession } from '@auth/models/auth-session.model';
 import { validateSync } from 'class-validator';
-import { validationErrorListToString } from '@core/helpers/class-validator';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class AuthMapper {
   public mapResponse(response: AuthResponse): AuthSession {
     if (!response) {
@@ -15,7 +16,7 @@ export class AuthMapper {
     const errors = validateSync(auth);
 
     if (errors.length) {
-      throw new TypeError('Validation error: ' + validationErrorListToString(errors));
+      throw new TypeError('Validation error: ' + errors.toString());
     }
 
     return auth;

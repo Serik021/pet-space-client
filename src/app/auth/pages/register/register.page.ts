@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import {
   IonButton,
   IonContent,
@@ -10,11 +11,13 @@ import {
   IonList,
   IonText,
   LoadingController,
+  ToastController,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { checkmarkOutline } from 'ionicons/icons';
+import { finalize } from 'rxjs';
 import { AuthService } from '@auth/services/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
-import { finalize } from 'rxjs';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -34,17 +37,39 @@ import { Router } from '@angular/router';
   ],
 })
 export class RegisterPage {
-  public registerForm = new FormGroup({
-    email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [Validators.required]),
-    confirmPassword: new FormControl('', [Validators.required]),
-  });
+  public registerForm!: FormGroup;
 
   constructor(
     private authService: AuthService,
-    private loadingCtrl: LoadingController,
-    private router: Router
-  ) {}
+    private loadingController: LoadingController,
+    private router: Router,
+    private toastController: ToastController,
+    private fb: FormBuilder
+  ) {
+    addIcons({ checkmarkOutline });
+    this.buildForm();
+  }
+
+  private buildForm(): void {
+    this.registerForm = this.fb.group({
+      email: [null, [Validators.required, Validators.email]],
+      password: [null, [Validators.required]],
+      confirmPassword: [null, [Validators.required]],
+    });
+  }
+
+  private async showToast(): Promise<void> {
+    const toast = await this.toastController.create({
+      message: 'Account has been created!',
+      duration: 2500,
+      position: 'bottom',
+      swipeGesture: 'vertical',
+      icon: 'checkmark-outline',
+      cssClass: 'success-toast',
+    });
+
+    await toast.present();
+  }
 
   public async createAccount(): Promise<void> {
     if (!this.registerForm.valid) {
@@ -53,13 +78,16 @@ export class RegisterPage {
     }
 
     const payload = this.registerForm.value as RegisterPayload;
-    const loading = await this.loadingCtrl.create();
+    const loading = await this.loadingController.create();
 
     await loading.present();
 
     this.authService
       .register(payload)
       .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe(() => this.router.navigate(['/', 'auth', 'login']));
+      .subscribe(() => {
+        this.router.navigate(['/', 'auth', 'login']);
+        this.showToast();
+      });
   }
 }

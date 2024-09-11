@@ -3,7 +3,7 @@
   "ignorePatterns": ["projects/**/*"],
   "overrides": [
     {
-      "files": ["*.ts"],
+      "files": ["src/**/*.ts"],
       "parserOptions": {
         "project": ["tsconfig.json"],
         "createDefaultProgram": true
@@ -15,6 +15,7 @@
         "eslint:recommended",
         "plugin:@typescript-eslint/recommended"
       ],
+      "plugins": ["import"],
       "rules": {
         "@angular-eslint/component-class-suffix": [
           "error",
@@ -49,7 +50,60 @@
           "overrides": {
             "constructors": "off"
           }
-        }]
+        }],
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "varsIgnorePattern": "^_+$",
+            "argsIgnorePattern": "^_+$"
+          }
+        ],
+        "import/order": [
+          "error",
+          {
+            "groups": [
+              "builtin",
+              "external",
+              "internal",
+              "parent",
+              "sibling",
+              "index"
+            ],
+            "pathGroups": [
+              {
+                "pattern": "@angular/**",
+                "group": "external",
+                "position": "before"
+              },
+              {
+                "pattern": "@ionic/**",
+                "group": "external",
+                "position": "before"
+              },
+              {
+                "pattern": "ionicons",
+                "group": "external",
+                "position": "before"
+              },
+              {
+                "pattern": "ionicons/**",
+                "group": "external",
+                "position": "before"
+              },
+              {
+                "pattern": "rxjs",
+                "group": "external",
+                "position": "before"
+              },
+              {
+                "pattern": "rxjs/operators",
+                "group": "external",
+                "position": "before"
+              }
+            ],
+            "pathGroupsExcludedImportTypes": []
+          }
+        ]
       }
     },
     {
