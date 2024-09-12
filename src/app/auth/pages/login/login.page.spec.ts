@@ -5,6 +5,7 @@ import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth.service';
 import { AlertService } from '@core/services/alert-service';
 import { StorageService } from '@auth/services/storage.service';
+import { LoggerService } from '@core/logger/logger.service';
 import { LoginPage } from './login.page';
 
 describe('LoginPage', () => {
@@ -18,7 +19,8 @@ describe('LoginPage', () => {
       MockService(NavController),
       MockService(AlertService),
       MockService(StorageService),
-      MockService(FormBuilder)
+      MockService(FormBuilder),
+      MockService(LoggerService)
     );
   });
 
