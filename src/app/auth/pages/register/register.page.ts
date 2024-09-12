@@ -18,6 +18,7 @@ import { checkmarkOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { AuthService } from '@auth/services/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
+import { LoggerService } from '@core/logger/logger.service';
 
 @Component({
   selector: 'app-register',
@@ -44,7 +45,8 @@ export class RegisterPage {
     private loadingController: LoadingController,
     private router: Router,
     private toastController: ToastController,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private loggerService: LoggerService
   ) {
     addIcons({ checkmarkOutline });
     this.buildForm();
@@ -77,7 +79,7 @@ export class RegisterPage {
       return;
     }
 
-    const payload = this.registerForm.value as RegisterPayload;
+    const payload: RegisterPayload = this.registerForm.value;
     const loading = await this.loadingController.create();
 
     await loading.present();
@@ -85,9 +87,12 @@ export class RegisterPage {
     this.authService
       .register(payload)
       .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe(() => {
-        this.router.navigate(['/', 'auth', 'login']);
-        this.showToast();
+      .subscribe({
+        next: () => {
+          this.router.navigate(['/', 'auth', 'login']);
+          this.showToast();
+        },
+        error: (error: Error) => this.loggerService.httpFatal('Registration error: ', error),
       });
   }
 }

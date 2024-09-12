@@ -1,17 +1,18 @@
 import { Storage } from '@ionic/storage-angular';
 import { AUTH_SESSION_KEY, AuthService } from '@auth/services/auth.service';
+import { LoggerService } from '@core/logger/logger.service';
 
-export function appInitializer(storage: Storage, authService: AuthService) {
+export function appInitializer(storage: Storage, authService: AuthService, loggerService: LoggerService) {
   return () => {
+    loggerService.setLoggerTransports();
+
     return storage
       .create()
       .then(async () => {
         const authState = await storage.get(AUTH_SESSION_KEY);
         authService.setAuthState(authState);
-        console.log('Storage initialized: ', storage);
+        loggerService.info('Storage initialized: ', storage.driver);
       })
-      .catch((err: Error) => {
-        console.error('Storage initialization failed', err);
-      });
+      .catch((error: Error) => loggerService.fatal('Storage initialization failed: ', error));
   };
 }

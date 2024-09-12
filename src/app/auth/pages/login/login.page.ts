@@ -26,6 +26,7 @@ import { LoginPayload } from '@auth/models/auth.model';
 import { AlertService } from '@core/services/alert-service';
 import { AuthSession } from '@auth/models/auth-session.model';
 import { StorageService } from '@auth/services/storage.service';
+import { LoggerService } from '@core/logger/logger.service';
 
 @Component({
   selector: 'app-login',
@@ -61,7 +62,8 @@ export class LoginPage {
     private navController: NavController,
     private alertService: AlertService,
     private storageService: StorageService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private loggerService: LoggerService
   ) {
     addIcons({ logoGoogle, logoApple });
     this.buildForm();
@@ -92,7 +94,10 @@ export class LoginPage {
           void this.storageService.set(AUTH_SESSION_KEY, authSession);
           void this.navController.navigateRoot(['/', 'tabs', 'account']);
         },
-        error: () => this.alertService.error({ message: 'Authentication error' }),
+        error: (error: Error) => {
+          this.loggerService.httpFatal('Unable to login: ', error);
+          this.alertService.error({ message: 'Authentication error' });
+        },
       });
   }
 }

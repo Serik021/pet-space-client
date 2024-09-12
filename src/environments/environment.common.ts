@@ -2,6 +2,7 @@ export type Environment = EnvironmentCommon & API;
 
 export type EnvironmentCommon = {
   production: boolean;
+  featureFlags: FeatureFlags;
 };
 
 export interface AuthAPI {
@@ -14,4 +15,8 @@ export interface AuthAPI {
 
 export interface API {
   auth: AuthAPI;
+}
+
+export interface FeatureFlags {
+  enableConsoleLogger: boolean;
 }

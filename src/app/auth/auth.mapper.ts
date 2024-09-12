@@ -16,7 +16,7 @@ export class AuthMapper {
     const errors = validateSync(auth);
 
     if (errors.length) {
-      throw new TypeError('Validation error: ' + errors.toString());
+      throw new TypeError(errors.map(e => e.toString()).join(' | '));
     }
 
     return auth;

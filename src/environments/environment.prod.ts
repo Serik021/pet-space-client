@@ -6,4 +6,7 @@ const baseUrl = ''; // To be provided after API production deploy
 export const environment: Environment = {
   production: true,
   ...apiLinks(baseUrl),
+  featureFlags: {
+    enableConsoleLogger: false,
+  },
 };
