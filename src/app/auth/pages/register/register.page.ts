@@ -19,6 +19,7 @@ import { finalize } from 'rxjs';
 import { AuthService } from '@auth/services/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-register',
@@ -35,6 +36,7 @@ import { LoggerService } from '@core/logger/logger.service';
     IonList,
     IonText,
     IonInputPasswordToggle,
+    TranslateModule,
   ],
 })
 export class RegisterPage {

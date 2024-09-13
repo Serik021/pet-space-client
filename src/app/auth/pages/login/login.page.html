@@ -2,10 +2,10 @@
   <div class="content-center">
     <div class="ion-margin-bottom">
       <ion-text>
-        <h3>Login</h3>
+        <h3>{{ 'login_title' | translate }}</h3>
       </ion-text>
       <ion-text>
-        <h6>Enter your email and password</h6>
+        <h6>{{ 'login_sub_title' | translate }}</h6>
       </ion-text>
     </div>
     <form [formGroup]="loginForm">
@@ -14,7 +14,7 @@
           <ion-input
             type="email"
             class="custom"
-            label="Email"
+            [label]="'login_input_email_placeholder' | translate"
             labelPlacement="floating"
             formControlName="email"></ion-input>
         </ion-item>
@@ -22,19 +22,21 @@
           <ion-input
             type="password"
             class="custom"
-            label="Password"
+            [label]="'login_input_password_placeholder' | translate"
             labelPlacement="floating"
             formControlName="password">
           </ion-input>
         </ion-item>
-        <ion-button type="button" color="primary" shape="round" expand="block" (click)="login()"> Login </ion-button>
+        <ion-button type="button" color="primary" shape="round" expand="block" (click)="login()">
+          {{ 'login_button' | translate }}
+        </ion-button>
       </ion-list>
     </form>
     <div class="separator"></div>
     <ion-button type="button" color="secondary" shape="round" expand="block" [routerLink]="['/', 'auth', 'register']">
-      Register
+      {{ 'login_register_button' | translate }}
     </ion-button>
-    <p class="ion-text-center">Login with</p>
+    <p class="ion-text-center">{{ 'login_option_text' | translate }}</p>
     <div class="ion-text-center">
       <ion-button>
         <ion-icon slot="icon-only" name="logo-google"></ion-icon>

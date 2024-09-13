@@ -1,0 +1,14 @@
+{
+  "login_title": "Login",
+  "login_sub_title": "Enter your email and password",
+  "login_button": "Login",
+  "login_option_text": "Login with",
+  "login_input_email_placeholder": "Email",
+  "login_input_password_placeholder": "Password",
+  "login_register_button": "Register",
+  "register_title": "Create account",
+  "register_input_email_placeholder": "Email",
+  "register_input_password_placeholder": "Password",
+  "register_input_confirm_password_placeholder": "Confirm password",
+  "register_button": "Register"
+}

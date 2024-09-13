@@ -2,7 +2,7 @@
   <div class="content-center">
     <div class="ion-margin-bottom">
       <ion-text>
-        <h3>Create account</h3>
+        <h3>{{ 'register_title' | translate }}</h3>
       </ion-text>
     </div>
     <form [formGroup]="registerForm">
@@ -11,7 +11,7 @@
           <ion-input
             type="email"
             class="custom"
-            label="Email"
+            [label]="'register_input_email_placeholder' | translate"
             labelPlacement="floating"
             formControlName="email"></ion-input>
         </ion-item>
@@ -19,7 +19,7 @@
           <ion-input
             type="password"
             class="custom"
-            label="Password"
+            [label]="'register_input_password_placeholder' | translate"
             labelPlacement="floating"
             formControlName="password">
           </ion-input>
@@ -28,13 +28,13 @@
           <ion-input
             type="password"
             class="custom"
-            label="Confirm password"
+            [label]="'register_input_confirm_password_placeholder' | translate"
             labelPlacement="floating"
             formControlName="confirmPassword">
           </ion-input>
         </ion-item>
         <ion-button type="button" color="primary" shape="round" expand="block" (click)="createAccount()">
-          Create account
+          {{ 'register_button' | translate }}
         </ion-button>
       </ion-list>
     </form>

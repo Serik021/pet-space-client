@@ -27,6 +27,7 @@ import { AlertService } from '@core/services/alert-service';
 import { AuthSession } from '@auth/models/auth-session.model';
 import { StorageService } from '@auth/services/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
@@ -50,6 +51,7 @@ import { LoggerService } from '@core/logger/logger.service';
     RouterModule,
     ReactiveFormsModule,
     IonInputPasswordToggle,
+    TranslateModule,
   ],
 })
 export class LoginPage {

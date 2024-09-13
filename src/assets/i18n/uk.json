@@ -1,0 +1,14 @@
+{
+  "login_title": "Увійти",
+  "login_sub_title": "Введіть свій email і пароль",
+  "login_button": "Увійти",
+  "login_option_text": "Або увійти за допомогою",
+  "login_input_email_placeholder": "Email",
+  "login_input_password_placeholder": "Пароль",
+  "login_register_button": "Створити аккаунт",
+  "register_title": "Створити акаунт",
+  "register_input_email_placeholder": "Email",
+  "register_input_password_placeholder": "Пароль",
+  "register_input_confirm_password_placeholder": "Підтвердити пароль",
+  "register_button": "Створити акаунт"
+}
