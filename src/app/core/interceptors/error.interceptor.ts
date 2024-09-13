@@ -28,7 +28,7 @@ export class ErrorInterceptor implements HttpInterceptor {
   private handleServerSideError(error: HttpErrorResponse): void {
     switch (error.status) {
       case 400:
-        void this.alertsService.error({ message: 'Bad Request' });
+        void this.alertsService.error({ message: error?.error?.metadata?.message ?? 'Bad Request' });
         break;
       case 401:
         void this.alertsService.error({ message: 'Unauthorized' });

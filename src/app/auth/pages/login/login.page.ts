@@ -94,10 +94,7 @@ export class LoginPage {
           void this.storageService.set(AUTH_SESSION_KEY, authSession);
           void this.navController.navigateRoot(['/', 'tabs', 'account']);
         },
-        error: (error: Error) => {
-          this.loggerService.httpFatal('Unable to login: ', error);
-          this.alertService.error({ message: 'Authentication error' });
-        },
+        error: (error: Error) => this.loggerService.httpFatal('Unable to login: ', error),
       });
   }
 }

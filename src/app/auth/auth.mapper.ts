@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { AuthResponse } from '@auth/models/auth-response.model';
 import { AuthSession } from '@auth/models/auth-session.model';
 import { validateSync } from 'class-validator';
+import { mapErrorListToString } from '@core/helpers/class-validator';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +17,7 @@ export class AuthMapper {
     const errors = validateSync(auth);
 
     if (errors.length) {
-      throw new TypeError(errors.map(e => e.toString()).join(' | '));
+      throw new TypeError(mapErrorListToString(errors));
     }
 
     return auth;
