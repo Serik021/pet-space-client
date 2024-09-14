@@ -2,7 +2,11 @@ import { Storage } from '@ionic/storage-angular';
 import { AUTH_SESSION_KEY, AuthService } from '@auth/services/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 
-export function appInitializer(storage: Storage, authService: AuthService, loggerService: LoggerService) {
+export function appInitializer(
+  storage: Storage,
+  authService: AuthService,
+  loggerService: LoggerService
+): () => Promise<void> {
   return () => {
     loggerService.setLoggerTransports();
 

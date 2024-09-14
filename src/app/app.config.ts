@@ -1,14 +1,14 @@
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { PreloadAllModules, provideRouter, RouteReuseStrategy, withPreloading } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
 import { Drivers } from '@ionic/storage';
 import { IonicStorageModule } from '@ionic/storage-angular';
 import { provideCore } from '@core/core-providers';
-import { MissingTranslationHandler, TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpLoaderFactory } from '@core/factories/translate-loader.factory';
+import { MissingTranslationHandler, TranslateModule } from '@ngx-translate/core';
 import { CustomMissingTranslationHandler } from '@core/i18n/missing-translation-loader';
 import { LoggerService } from '@core/logger/logger.service';
+import { Language } from '@core/i18n/language.enum';
 import { routes } from './app.routes';
 
 export const APP_CONFIG: ApplicationConfig = {
@@ -29,15 +29,11 @@ export const APP_CONFIG: ApplicationConfig = {
         driverOrder: [Drivers.LocalStorage, Drivers.IndexedDB],
       }),
       TranslateModule.forRoot({
+        defaultLanguage: Language.en,
         missingTranslationHandler: {
           provide: MissingTranslationHandler,
           useClass: CustomMissingTranslationHandler,
           deps: [LoggerService],
-        },
-        loader: {
-          provide: TranslateLoader,
-          useFactory: HttpLoaderFactory,
-          deps: [HttpClient],
         },
       })
     ),
