@@ -21,10 +21,9 @@ import {
 import { addIcons } from 'ionicons';
 import { logoGoogle, logoApple } from 'ionicons/icons';
 import { finalize } from 'rxjs';
-import { AUTH_SESSION_KEY, AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { AlertService } from '@core/services/alert-service';
-import { AuthSession } from '@auth/models/auth-session.model';
 import { StorageService } from '@auth/services/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
@@ -92,10 +91,7 @@ export class LoginPage {
       .login(payload)
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
-        next: async (authSession: AuthSession) => {
-          void this.storageService.set(AUTH_SESSION_KEY, authSession);
-          void this.navController.navigateRoot(['/', 'tabs', 'account']);
-        },
+        next: () => this.navController.navigateRoot(['/', 'tabs', 'account']),
         error: (error: Error) => this.loggerService.httpFatal('Unable to login: ', error),
       });
   }
