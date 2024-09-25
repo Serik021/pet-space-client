@@ -1,11 +1,11 @@
 <ion-content class="ion-padding">
   <div class="content-center">
     <div class="ion-margin-bottom">
-      <ion-text>
-        <h3>{{ 'login_title' | translate }}</h3>
+      <ion-text class="ion-text-center">
+        <h2>{{ 'login_title' | translate }}</h2>
       </ion-text>
-      <ion-text>
-        <h6>{{ 'login_sub_title' | translate }}</h6>
+      <ion-text class="ion-text-center">
+        <p class="text">{{ 'login_sub_title' | translate }}</p>
       </ion-text>
     </div>
     <form [formGroup]="loginForm">
@@ -27,22 +27,28 @@
             formControlName="password">
           </ion-input>
         </ion-item>
-        <ion-button type="button" color="primary" shape="round" expand="block" (click)="login()">
+        <ion-text class="ion-text-end ion-margin-bottom">
+          <p class="forgot-password">
+            <a class="text--sm">{{ 'login_forgot_password' | translate }}</a>
+          </p>
+        </ion-text>
+        <ion-button type="button" color="primary" expand="block" (click)="login()">
           {{ 'login_button' | translate }}
         </ion-button>
       </ion-list>
     </form>
-    <div class="separator"></div>
-    <ion-button type="button" color="secondary" shape="round" expand="block" [routerLink]="['/', 'auth', 'register']">
+    <ion-button type="button" color="primary" expand="block" [routerLink]="['/', 'auth', 'register']">
       {{ 'login_register_button' | translate }}
     </ion-button>
-    <p class="ion-text-center">{{ 'login_option_text' | translate }}</p>
+    <p class="ion-text-center centered-text-with-line">{{ 'login_option_text' | translate }}</p>
     <div class="ion-text-center">
-      <ion-button>
-        <ion-icon slot="icon-only" name="logo-google"></ion-icon>
+      <ion-button fill="outline" expand="block">
+        <ion-icon slot="start" name="logo-google"></ion-icon>
+        {{ 'login_with_google' | translate }}
       </ion-button>
-      <ion-button>
-        <ion-icon slot="icon-only" name="logo-apple"></ion-icon>
+      <ion-button fill="outline" expand="block">
+        <ion-icon slot="start" name="logo-apple"></ion-icon>
+        {{ 'login_with_apple' | translate }}
       </ion-button>
     </div>
   </div>

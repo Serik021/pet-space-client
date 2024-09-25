@@ -2,13 +2,20 @@
   "login_title": "Login",
   "login_sub_title": "Enter your email and password",
   "login_button": "Login",
-  "login_option_text": "Login with",
+  "login_forgot_password": "Forgot your password?",
+  "login_option_text": "OR",
   "login_input_email_placeholder": "Email",
   "login_input_password_placeholder": "Password",
   "login_register_button": "Register",
+  "login_with_google": "Sign in with Google",
+  "login_with_apple": "Sign in with Apple",
   "register_title": "Create account",
+  "register_sub_title": "Welcome! Please enter your information below and get started.",
   "register_input_email_placeholder": "Email",
   "register_input_password_placeholder": "Password",
   "register_input_confirm_password_placeholder": "Confirm password",
-  "register_button": "Register"
+  "register_terms_and_conditions": "Accept Terms and Conditions",
+  "register_account_exists": "Already have an account?",
+  "register_login_here": "Log in here!",
+  "register_button": "Create account"
 }

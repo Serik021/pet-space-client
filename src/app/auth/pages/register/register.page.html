@@ -1,8 +1,11 @@
 <ion-content class="ion-padding">
   <div class="content-center">
     <div class="ion-margin-bottom">
-      <ion-text>
-        <h3>{{ 'register_title' | translate }}</h3>
+      <ion-text class="ion-text-center">
+        <h2>{{ 'register_title' | translate }}</h2>
+      </ion-text>
+      <ion-text class="ion-text-center">
+        <p class="text">{{ 'register_sub_title' | translate }}</p>
       </ion-text>
     </div>
     <form [formGroup]="registerForm">
@@ -18,6 +21,7 @@
         <ion-item class="ion-margin-bottom">
           <ion-input
             type="password"
+            clearOnEdit="false"
             class="custom"
             [label]="'register_input_password_placeholder' | translate"
             labelPlacement="floating"
@@ -27,16 +31,24 @@
         <ion-item class="ion-margin-bottom">
           <ion-input
             type="password"
+            clearOnEdit="false"
             class="custom"
             [label]="'register_input_confirm_password_placeholder' | translate"
             labelPlacement="floating"
             formControlName="confirmPassword">
           </ion-input>
         </ion-item>
-        <ion-button type="button" color="primary" shape="round" expand="block" (click)="createAccount()">
+        <ion-checkbox class="ion-margin-bottom" labelPlacement="end">
+          <span class="text--sm">{{ 'register_terms_and_conditions' | translate }}</span>
+        </ion-checkbox>
+        <ion-button type="button" color="primary" expand="block" (click)="createAccount()">
           {{ 'register_button' | translate }}
         </ion-button>
       </ion-list>
     </form>
+    <p class="text ion-text-center">
+      {{ 'register_account_exists' | translate }} <a (click)="back()">{{ 'register_login_here' | translate }}</a>
+    </p>
+    <ion-img src="assets/icons/logo.png" alt="logo" class="ion-align-self-center ion-margin-top"></ion-img>
   </div>
 </ion-content>

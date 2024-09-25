@@ -1,6 +1,39 @@
-.separator {
+.forgot-password {
+  margin-bottom: 2rem;
+}
+
+.centered-text-with-line {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.centered-text-with-line::before,
+.centered-text-with-line::after {
+  content: "";
+  flex: 1;
   height: 1px;
-  width: 100%;
-  background-color: #1a65eb;
-  margin: 1rem 0;
+}
+
+.centered-text-with-line::before {
+  margin-right: 1rem;
+}
+
+.centered-text-with-line::after {
+  margin-left: 1rem;
+}
+
+@media (prefers-color-scheme: light) {
+  .centered-text-with-line::before,
+  .centered-text-with-line::after {
+    background-color: var(--blue-500);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .centered-text-with-line::before,
+  .centered-text-with-line::after {
+    background-color: var(--gray-000);
+  }
 }

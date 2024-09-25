@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { FormBuilder } from '@angular/forms';
-import { LoadingController, ToastController } from '@ionic/angular/standalone';
+import { LoadingController, NavController, ToastController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
@@ -16,7 +16,8 @@ describe('RegisterPage', () => {
       MockService(Router),
       MockService(ToastController),
       MockService(FormBuilder),
-      MockService(LoggerService)
+      MockService(LoggerService),
+      MockService(NavController)
     );
   });
 

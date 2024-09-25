@@ -1,16 +1,19 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   IonButton,
+  IonCheckbox,
   IonContent,
+  IonImg,
   IonInput,
   IonInputPasswordToggle,
   IonItem,
   IonList,
   IonText,
   LoadingController,
+  NavController,
   ToastController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -37,6 +40,9 @@ import { TranslateModule } from '@ngx-translate/core';
     IonText,
     IonInputPasswordToggle,
     TranslateModule,
+    RouterLink,
+    IonImg,
+    IonCheckbox,
   ],
 })
 export class RegisterPage {
@@ -48,7 +54,8 @@ export class RegisterPage {
     private router: Router,
     private toastController: ToastController,
     private fb: FormBuilder,
-    private loggerService: LoggerService
+    private loggerService: LoggerService,
+    private navController: NavController
   ) {
     addIcons({ checkmarkOutline });
     this.buildForm();
@@ -96,5 +103,9 @@ export class RegisterPage {
         },
         error: (error: Error) => this.loggerService.httpFatal('Registration error: ', error),
       });
+  }
+
+  public back(): void {
+    void this.navController.navigateBack(['/', 'auth', 'login']);
   }
 }
