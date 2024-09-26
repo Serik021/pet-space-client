@@ -4,6 +4,11 @@ ion-checkbox {
 
 ion-checkbox::part(container) {
   border-radius: 4px;
+  margin-top: .125rem;
+}
+
+ion-checkbox::part(label) {
+  margin: .4rem;
 }
 
 @media (prefers-color-scheme: light) {

@@ -1,0 +1,28 @@
+ion-button {
+  --border-radius: 14px;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.button-outline[size="large"] {
+  font-size: 1.125rem;
+}
+
+@media (prefers-color-scheme: light) {
+  .link {
+    color: var(--blue-500);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .link {
+    color: var(--gray-000);
+  }
+
+  .button-outline {
+    color: var(--blue-300);
+    --border-color: var(--blue-300);
+  }
+}

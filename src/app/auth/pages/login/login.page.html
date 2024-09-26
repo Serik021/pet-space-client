@@ -10,7 +10,7 @@
     </div>
     <form [formGroup]="loginForm">
       <ion-list>
-        <ion-item class="ion-margin-bottom">
+        <ion-item>
           <ion-input
             type="email"
             class="custom"
@@ -18,35 +18,43 @@
             labelPlacement="floating"
             formControlName="email"></ion-input>
         </ion-item>
-        <ion-item class="ion-margin-bottom">
+        <app-validation-error controlName="email" [customErrors]="validationMessages.email" />
+
+        <ion-item>
           <ion-input
             type="password"
+            clearOnEdit="false"
             class="custom"
             [label]="'login_input_password_placeholder' | translate"
             labelPlacement="floating"
             formControlName="password">
           </ion-input>
         </ion-item>
+        <app-validation-error controlName="password" [customErrors]="validationMessages.password" />
+
         <ion-text class="ion-text-end ion-margin-bottom">
           <p class="forgot-password">
             <a class="text--sm">{{ 'login_forgot_password' | translate }}</a>
           </p>
         </ion-text>
-        <ion-button type="button" color="primary" expand="block" (click)="login()">
+        <ion-button type="button" size="large" color="primary" expand="block" (click)="login()">
           {{ 'login_button' | translate }}
         </ion-button>
       </ion-list>
     </form>
-    <ion-button type="button" color="primary" expand="block" [routerLink]="['/', 'auth', 'register']">
-      {{ 'login_register_button' | translate }}
-    </ion-button>
+    <ion-text class="ion-text-center ion-margin-top">
+      <p class="text">
+        {{ 'login_account_does_not_exist' | translate }}
+        <a class="link" [routerLink]="['/', 'auth', 'register']">{{ 'login_register_button' | translate }}</a>
+      </p>
+    </ion-text>
     <p class="ion-text-center centered-text-with-line">{{ 'login_option_text' | translate }}</p>
     <div class="ion-text-center">
-      <ion-button fill="outline" expand="block">
+      <ion-button fill="outline" expand="block" size="large">
         <ion-icon slot="start" name="logo-google"></ion-icon>
         {{ 'login_with_google' | translate }}
       </ion-button>
-      <ion-button fill="outline" expand="block">
+      <ion-button fill="outline" expand="block" size="large">
         <ion-icon slot="start" name="logo-apple"></ion-icon>
         {{ 'login_with_apple' | translate }}
       </ion-button>

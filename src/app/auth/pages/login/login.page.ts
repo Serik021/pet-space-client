@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonButton,
   IonContent,
@@ -19,20 +20,25 @@ import {
   NavController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { logoGoogle, logoApple } from 'ionicons/icons';
-import { finalize } from 'rxjs';
+import { logoApple, logoGoogle } from 'ionicons/icons';
+import { finalize, Subscription } from 'rxjs';
 import { AuthService } from '@auth/services/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { AlertService } from '@core/services/alert-service';
 import { StorageService } from '@auth/services/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { emailPattern } from '@core/helpers/regexp';
+import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
+import { FormUtils } from '@shared/form/form-utils';
+import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/login-form';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
   styleUrls: ['./login.page.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     FormsModule,
@@ -51,10 +57,13 @@ import { TranslateModule } from '@ngx-translate/core';
     ReactiveFormsModule,
     IonInputPasswordToggle,
     TranslateModule,
+    ValidationErrorComponent,
   ],
 })
-export class LoginPage {
+export class LoginPage implements OnInit, OnDestroy {
   public loginForm!: FormGroup;
+  public validationMessages = VALIDATION_MESSAGES;
+  private subscriptions = new Subscription();
 
   constructor(
     private authService: AuthService,
@@ -67,18 +76,46 @@ export class LoginPage {
     private loggerService: LoggerService
   ) {
     addIcons({ logoGoogle, logoApple });
+  }
+
+  public ngOnInit(): void {
     this.buildForm();
+    this.resetAuthErrorOnInputChange();
   }
 
   private buildForm(): void {
     this.loginForm = this.fb.group({
-      email: [null, [Validators.required, Validators.email]],
+      email: [null, [Validators.required, Validators.pattern(emailPattern)]],
       password: [null, [Validators.required]],
     });
   }
 
+  private resetAuthErrorOnInputChange(): void {
+    this.subscriptions.add(
+      this.loginForm?.valueChanges.pipe().subscribe(() => {
+        const emailErrors = Object.keys(this.emailControl?.errors ?? []);
+        const passwordErrors = Object.keys(this.passwordControl?.errors ?? []);
+        const uniqueErrors = new Set([...emailErrors, ...passwordErrors]);
+
+        if (uniqueErrors.size === 1 && uniqueErrors.has('authError')) {
+          this.emailControl?.setErrors(null);
+          this.passwordControl?.setErrors(null);
+        }
+      })
+    );
+  }
+
+  public get emailControl(): AbstractControl | null {
+    return this.loginForm.get('email');
+  }
+
+  public get passwordControl(): AbstractControl | null {
+    return this.loginForm.get('password');
+  }
+
   public async login(): Promise<void> {
     if (!this.loginForm.valid) {
+      FormUtils.validateForm(this.loginForm);
       return;
     }
 
@@ -92,7 +129,18 @@ export class LoginPage {
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
         next: () => this.navController.navigateRoot(['/', 'tabs', 'account']),
-        error: (error: Error) => this.loggerService.httpFatal('Unable to login: ', error),
+        error: (error: HttpErrorResponse) => {
+          this.loggerService.httpFatal('Unable to login: ', error);
+
+          if (error?.error?.metadata?.message === 'Incorrect credentials!') {
+            this.emailControl?.setErrors({ authError: true }, { emitEvent: false });
+            this.passwordControl?.setErrors({ authError: true });
+          }
+        },
       });
+  }
+
+  public ngOnDestroy(): void {
+    this.subscriptions.unsubscribe();
   }
 }

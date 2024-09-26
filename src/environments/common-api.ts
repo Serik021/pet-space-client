@@ -1,6 +1,6 @@
 import { API } from './environment.common';
 
-export const apiLinks = (baseUrl: string): Pick<API, 'auth'> => ({
+export const apiLinks = (baseUrl: string): API => ({
   auth: {
     login: baseUrl + '/auth/login',
     register: baseUrl + '/auth/register',

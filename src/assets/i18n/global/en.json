@@ -3,5 +3,12 @@
   "tab_pet_title": "Pet",
   "tab_shop_title": "Shop",
   "tab_shelter_title": "Shelter",
-  "tab_chat_title": "Chat"
+  "tab_chat_title": "Chat",
+  "form_field_required": "This field is required",
+  "form_field_invalid": "Field is invalid",
+  "form_field_min_length": "Field should contain min {{requiredLength}} symbols",
+  "auth_error": "Email or password is incorrect",
+  "passwords_not_match": "Passwords don`t match",
+  "form_field_min": "The field value should be not less than {{min}}",
+  "form_field_max": "The field value should be not more than {{max}}"
 }

@@ -1,0 +1,6 @@
+<div
+  class="validation-error"
+  [@errorState]="message() || (control?.touched && control?.invalid) ? 'visible' : 'hidden'">
+  <ion-icon name="close-circle"></ion-icon>
+  <p class="text--xs">{{ message() | translate }}</p>
+</div>

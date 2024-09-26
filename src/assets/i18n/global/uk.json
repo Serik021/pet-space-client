@@ -3,5 +3,12 @@
   "tab_pet_title": "Улюбленець",
   "tab_shop_title": "Магазин",
   "tab_shelter_title": "Притулок",
-  "tab_chat_title": "Чат"
+  "tab_chat_title": "Чат",
+  "form_field_required": "Це поле обоʼязкове",
+  "form_field_invalid": "Поле не вірне",
+  "form_field_min_length": "Поле повинно містити мінімально {{requiredLength}} символів",
+  "auth_error": "Email або пароль не вірний",
+  "passwords_not_match": "Паролі не співпадають",
+  "form_field_min": "Значення не повинне бути менше ніж {{min}}",
+  "form_field_max": "Значення не повинне бути більше ніж {{max}}"
 }
