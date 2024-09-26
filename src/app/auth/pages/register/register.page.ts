@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonButton,
@@ -60,7 +60,6 @@ export class RegisterPage implements OnInit {
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
-    private router: Router,
     private toastController: ToastController,
     private fb: FormBuilder,
     private loggerService: LoggerService,
@@ -114,7 +113,7 @@ export class RegisterPage implements OnInit {
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
         next: () => {
-          this.router.navigate(['/', 'auth', 'login']);
+          this.back();
           this.showToast();
         },
         error: (error: HttpErrorResponse) => this.loggerService.httpFatal('Registration error: ', error),

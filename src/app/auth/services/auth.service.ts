@@ -29,17 +29,15 @@ export class AuthService {
     private storageService: StorageService
   ) {}
 
-  public register(body: RegisterPayload): Observable<AuthSession> {
-    return this.http
-      .post<AuthResponse>(environment.auth.register, body)
-      .pipe(map((authResponse: AuthResponse) => this.authMapper.mapResponse(authResponse)));
-  }
-
   public login(credentials: LoginPayload): Observable<AuthSession> {
     return this.http.post<AuthResponse>(environment.auth.login, credentials).pipe(
       map((authResponse: AuthResponse) => this.authMapper.mapResponse(authResponse)),
       tap((session: AuthSession) => this.setAuthState(session))
     );
+  }
+
+  public register(body: RegisterPayload): Observable<void> {
+    return this.http.post<void>(environment.auth.register, body);
   }
 
   public setAuthState(session: AuthSession | null): void {
