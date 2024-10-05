@@ -4,7 +4,7 @@ import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth.service';
 import { AlertService } from '@core/services/alert-service';
-import { StorageService } from '@auth/services/storage.service';
+import { StorageService } from '@auth/services/storage/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { LoginPage } from './login.page';
 

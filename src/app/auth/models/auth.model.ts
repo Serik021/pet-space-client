@@ -8,3 +8,8 @@ export interface RegisterPayload {
   password: string;
   confirmPassword: string;
 }
+
+export interface VerifyEmailPayload {
+  email: string;
+  code: string;
+}

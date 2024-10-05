@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonTitle } from '@ionic/angular/standalone';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs, IonTitle } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { personCircle, paw, storefront, medkit, chatboxEllipses } from 'ionicons/icons';
+import { chatboxEllipses, medkit, paw, personCircle, storefront } from 'ionicons/icons';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
@@ -9,6 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: 'tabs.page.html',
   styleUrls: ['tabs.page.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonTitle, TranslateModule],
 })
 export class TabsPage {

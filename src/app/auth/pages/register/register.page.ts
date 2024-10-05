@@ -1,21 +1,17 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonButton,
   IonCheckbox,
   IonContent,
-  IonImg,
   IonInput,
-  IonInputPasswordToggle,
   IonItem,
   IonList,
   IonText,
   LoadingController,
   NavController,
-  ToastController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline } from 'ionicons/icons';
@@ -29,6 +25,11 @@ import { ValidationErrorComponent } from '@shared/form/validation-error/validati
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/register-form';
 import { passwordMatchValidator } from '@shared/form/validators';
+import { StorageService } from '@auth/services/storage/storage.service';
+import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
+import { TranslationMessage } from '@shared/modals/modal.configs';
+import { ModalService } from '@auth/services/modal.service';
+import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 
 @Component({
   selector: 'app-register',
@@ -45,12 +46,10 @@ import { passwordMatchValidator } from '@shared/form/validators';
     IonItem,
     IonList,
     IonText,
-    IonInputPasswordToggle,
     TranslateModule,
-    RouterLink,
-    IonImg,
     IonCheckbox,
     ValidationErrorComponent,
+    TogglePasswordComponent,
   ],
 })
 export class RegisterPage implements OnInit {
@@ -60,10 +59,11 @@ export class RegisterPage implements OnInit {
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
-    private toastController: ToastController,
     private fb: FormBuilder,
     private loggerService: LoggerService,
-    private navController: NavController
+    private navController: NavController,
+    private storageService: StorageService,
+    private modalService: ModalService
   ) {
     addIcons({ checkmarkOutline });
   }
@@ -84,19 +84,6 @@ export class RegisterPage implements OnInit {
     );
   }
 
-  private async showToast(): Promise<void> {
-    const toast = await this.toastController.create({
-      message: 'Account has been created!',
-      duration: 2500,
-      position: 'bottom',
-      swipeGesture: 'vertical',
-      icon: 'checkmark-outline',
-      cssClass: 'success-toast',
-    });
-
-    await toast.present();
-  }
-
   public async createAccount(): Promise<void> {
     if (!this.registerForm.valid) {
       FormUtils.validateForm(this.registerForm);
@@ -113,10 +100,21 @@ export class RegisterPage implements OnInit {
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
         next: () => {
-          this.back();
-          this.showToast();
+          this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
+          this.navController.navigateForward(['/', 'auth', 'validation-code']);
         },
-        error: (error: HttpErrorResponse) => this.loggerService.httpFatal('Registration error: ', error),
+        error: (error: HttpErrorResponse) => {
+          this.loggerService.httpFatal('Registration error: ', error);
+
+          if (error.status === 400) {
+            const message: string = error.error?.metadata?.message;
+            const translatedMessage: TranslationMessage = message
+              ? { key: message, isNotTranslationKey: true }
+              : { key: 'something_went_wrong' };
+
+            this.modalService.error([translatedMessage], 1500);
+          }
+        },
       });
   }
 

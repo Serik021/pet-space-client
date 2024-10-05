@@ -10,5 +10,8 @@
   "auth_error": "Email або пароль не вірний",
   "passwords_not_match": "Паролі не співпадають",
   "form_field_min": "Значення не повинне бути менше ніж {{min}}",
-  "form_field_max": "Значення не повинне бути більше ніж {{max}}"
+  "form_field_max": "Значення не повинне бути більше ніж {{max}}",
+  "internal_server_error": "Помилка сервера",
+  "something_went_wrong": "От халепа, щось пішло не так",
+  "forbidden_access": "Доступ заборонено"
 }

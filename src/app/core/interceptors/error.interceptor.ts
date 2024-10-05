@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
-import { AlertService } from '@core/services/alert-service';
+import { ModalService } from '@auth/services/modal.service';
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
-  constructor(private alertsService: AlertService) {}
+  constructor(private modalService: ModalService) {}
 
   public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
@@ -20,13 +20,8 @@ export class ErrorInterceptor implements HttpInterceptor {
   }
 
   private handleServerSideError(error: HttpErrorResponse): void {
-    switch (error.status) {
-      case 403:
-        void this.alertsService.error({ message: 'Forbidden access' });
-        break;
-      case 500:
-        void this.alertsService.error({ message: 'Internal server error' });
-        break;
+    if (error.status >= 500) {
+      void this.modalService.error([{ key: 'internal_server_error' }], 1500);
     }
   }
 }

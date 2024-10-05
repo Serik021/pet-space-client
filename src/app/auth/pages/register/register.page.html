@@ -8,7 +8,7 @@
         <p class="text">{{ 'register_sub_title' | translate }}</p>
       </ion-text>
     </div>
-    <form [formGroup]="registerForm">
+    <form [formGroup]="registerForm" (keydown.enter)="createAccount()">
       <ion-list>
         <ion-item>
           <ion-input
@@ -16,32 +16,34 @@
             class="custom"
             [label]="'register_input_email_placeholder' | translate"
             labelPlacement="floating"
-            formControlName="email"></ion-input>
+            formControlName="email" />
         </ion-item>
         <app-validation-error controlName="email" [customErrors]="validationMessages.email" />
 
-        <ion-item>
-          <ion-input
-            type="password"
-            clearOnEdit="false"
-            class="custom"
-            [label]="'register_input_password_placeholder' | translate"
-            labelPlacement="floating"
-            formControlName="password">
-          </ion-input>
-        </ion-item>
+        <app-toggle-password>
+          <ion-item>
+            <ion-input
+              type="password"
+              clearOnEdit="false"
+              class="custom"
+              [label]="'register_input_password_placeholder' | translate"
+              labelPlacement="floating"
+              formControlName="password" />
+          </ion-item>
+        </app-toggle-password>
         <app-validation-error controlName="password" [customErrors]="validationMessages.password" />
 
-        <ion-item>
-          <ion-input
-            type="password"
-            clearOnEdit="false"
-            class="custom"
-            [label]="'register_input_confirm_password_placeholder' | translate"
-            labelPlacement="floating"
-            formControlName="confirmPassword">
-          </ion-input>
-        </ion-item>
+        <app-toggle-password>
+          <ion-item>
+            <ion-input
+              type="password"
+              clearOnEdit="false"
+              class="custom"
+              [label]="'register_input_confirm_password_placeholder' | translate"
+              labelPlacement="floating"
+              formControlName="confirmPassword" />
+          </ion-item>
+        </app-toggle-password>
         <app-validation-error controlName="confirmPassword" [customErrors]="validationMessages.confirmPassword" />
 
         <ion-checkbox labelPlacement="end" formControlName="termsAndConditions">
@@ -60,10 +62,10 @@
         </ion-button>
       </ion-list>
     </form>
-    <p class="text ion-text-center">
+    <p class="text text-link ion-text-center">
       {{ 'register_account_exists' | translate }}
       <a class="link" (click)="back()">{{ 'register_login_here' | translate }}</a>
     </p>
-    <ion-img src="assets/icons/logo.png" alt="logo" class="ion-align-self-center ion-margin-top"></ion-img>
+    <img src="assets/icons/logo.png" alt="logo" class="ion-align-self-center ion-margin-top" />
   </div>
 </ion-content>

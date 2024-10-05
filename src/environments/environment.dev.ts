@@ -7,6 +7,6 @@ export const environment: Environment = {
   production: true,
   ...apiLinks(baseUrl),
   featureFlags: {
-    enableConsoleLogger: false,
+    enableConsoleLogger: true,
   },
 };

@@ -1,5 +1,6 @@
 import { Storage } from '@ionic/storage-angular';
-import { AUTH_SESSION_KEY, AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth.service';
+import { AUTH_SESSION_KEY } from '@auth/services/storage/storage-keys';
 import { LoggerService } from '@core/logger/logger.service';
 
 export function appInitializer(

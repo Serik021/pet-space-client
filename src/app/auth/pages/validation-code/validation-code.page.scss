@@ -1,0 +1,35 @@
+img {
+  width: 5rem;
+  margin: 0 auto;
+}
+
+ng-otp-input ::ng-deep {
+  .otp-input {
+    height: 3rem;
+    width: 3rem;
+    border-radius: 14px;
+
+    &:focus-visible {
+      outline: 1px solid var(--blue-500);
+    }
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  ng-otp-input ::ng-deep {
+    .otp-input {
+      border: 1px solid var(--gray-200);
+      color: var(--gray-600);
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  ng-otp-input ::ng-deep {
+    .otp-input {
+      border: 1px solid var(--gray-700);
+      color: var(--gray-000);
+      background-color: var(--input-background-color);
+    }
+  }
+}

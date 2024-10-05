@@ -6,12 +6,11 @@ import { environment } from '@environment';
 import { AuthSession } from '@auth/models/auth-session.model';
 import { AuthResponse } from '@auth/models/auth-response.model';
 import { AuthMapper } from '@auth/auth.mapper';
-import { LoginPayload, RegisterPayload } from '@auth/models/auth.model';
+import { LoginPayload, RegisterPayload, VerifyEmailPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { UnauthorizedService } from '@core/services/unauthorized.service';
-import { StorageService } from '@auth/services/storage.service';
-
-export const AUTH_SESSION_KEY = 'authSession';
+import { StorageService } from '@auth/services/storage/storage.service';
+import { AUTH_SESSION_KEY } from '@auth/services/storage/storage-keys';
 
 @Injectable({
   providedIn: 'root',
@@ -36,8 +35,8 @@ export class AuthService {
     );
   }
 
-  public register(body: RegisterPayload): Observable<void> {
-    return this.http.post<void>(environment.auth.register, body);
+  public register(registerPayload: RegisterPayload): Observable<void> {
+    return this.http.post<void>(environment.auth.register, registerPayload);
   }
 
   public setAuthState(session: AuthSession | null): void {
@@ -68,5 +67,13 @@ export class AuthService {
         return throwError(() => error);
       })
     );
+  }
+
+  public verifyEmail(verifyEmailPayload: VerifyEmailPayload): Observable<void> {
+    return this.http.post<void>(environment.auth.validateEmail, verifyEmailPayload);
+  }
+
+  public resendVerificationCode(email: string): Observable<void> {
+    return this.http.post<void>(environment.auth.resendValidationCode, { email });
   }
 }

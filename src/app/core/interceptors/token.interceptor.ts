@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/common/http';
 import { from, Observable } from 'rxjs';
 import { mergeMap } from 'rxjs/operators';
-import { StorageService } from '@auth/services/storage.service';
-import { AUTH_SESSION_KEY } from '@auth/services/auth.service';
+import { StorageService } from '@auth/services/storage/storage.service';
+import { AUTH_SESSION_KEY } from '@auth/services/storage/storage-keys';
 import { AuthSession } from '@auth/models/auth-session.model';
 
 @Injectable()

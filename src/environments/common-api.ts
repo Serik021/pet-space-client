@@ -7,5 +7,7 @@ export const apiLinks = (baseUrl: string): API => ({
     externalLogin: baseUrl + '/auth/external-login',
     refreshToken: baseUrl + '/auth/refresh-token',
     revokeToken: baseUrl + '/auth/revoke-token',
+    validateEmail: baseUrl + '/auth/validate-email',
+    resendValidationCode: baseUrl + '/auth/resend-validation-code',
   },
 });

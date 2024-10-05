@@ -10,5 +10,8 @@
   "auth_error": "Email or password is incorrect",
   "passwords_not_match": "Passwords don`t match",
   "form_field_min": "The field value should be not less than {{min}}",
-  "form_field_max": "The field value should be not more than {{max}}"
+  "form_field_max": "The field value should be not more than {{max}}",
+  "internal_server_error": "Internal server error",
+  "something_went_wrong": "Something went wrong",
+  "forbidden_access": "Forbidden access"
 }

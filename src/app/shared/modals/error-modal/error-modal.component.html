@@ -1,0 +1,22 @@
+<div class="wrapper ion-padding">
+  <div class="sa">
+    <div class="sa-error">
+      <div class="sa-error-x">
+        <div class="sa-error-left"></div>
+        <div class="sa-error-right"></div>
+      </div>
+      <div class="sa-error-placeholder"></div>
+      <div class="sa-error-fix"></div>
+    </div>
+  </div>
+
+  @for (message of messages; track message) {
+    <p class="text ion-text-center ion-no-margin">
+      @if (message.isNotTranslationKey) {
+        {{ message.key }}
+      } @else {
+        {{ message.key | translate }}
+      }
+    </p>
+  }
+</div>

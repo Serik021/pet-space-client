@@ -10,7 +10,6 @@ import {
   AfterViewInit,
 } from '@angular/core';
 import { AbstractControl, FormGroupDirective, ValidationErrors } from '@angular/forms';
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { IonicModule } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { closeCircle } from 'ionicons/icons';
@@ -19,6 +18,7 @@ import { distinctUntilChanged } from 'rxjs/operators';
 import { CustomValidationErrors, FORM_ERRORS } from '@shared/form/default-errors';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { collapse } from '@shared/animations';
 
 @Component({
   selector: 'app-validation-error',
@@ -27,28 +27,7 @@ import { TranslateModule } from '@ngx-translate/core';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IonicModule, TranslateModule],
-  animations: [
-    trigger('errorState', [
-      state(
-        'hidden',
-        style({
-          height: 0,
-          opacity: 0,
-          transform: 'translateY(-5px)',
-        })
-      ),
-      state(
-        'visible',
-        style({
-          height: '*',
-          opacity: 1,
-          transform: 'translateY(0)',
-        })
-      ),
-      transition('hidden => visible', [animate('200ms ease-in')]),
-      transition('visible => hidden', [animate('200ms ease-out')]),
-    ]),
-  ],
+  animations: [collapse],
 })
 export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewInit {
   private formGroupDirective = inject(FormGroupDirective);

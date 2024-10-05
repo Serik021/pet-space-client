@@ -1,8 +1,10 @@
 import { FormBuilder } from '@angular/forms';
-import { LoadingController, NavController, ToastController } from '@ionic/angular/standalone';
+import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
+import { StorageService } from '@auth/services/storage/storage.service';
+import { ModalService } from '@auth/services/modal.service';
 import { RegisterPage } from './register.page';
 
 describe('RegisterPage', () => {
@@ -12,10 +14,11 @@ describe('RegisterPage', () => {
     component = new RegisterPage(
       MockService(AuthService),
       MockService(LoadingController),
-      MockService(ToastController),
       MockService(FormBuilder),
       MockService(LoggerService),
-      MockService(NavController)
+      MockService(NavController),
+      MockService(StorageService),
+      MockService(ModalService)
     );
   });
 

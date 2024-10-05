@@ -32,10 +32,6 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  p.text {
-    color: var(--gray-500);
-  }
-
   .centered-text-with-line::before,
   .centered-text-with-line::after {
     background-color: var(--gray-000);

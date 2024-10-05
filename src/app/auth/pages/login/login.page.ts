@@ -1,21 +1,16 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonButton,
   IonContent,
-  IonHeader,
   IonIcon,
-  IonImg,
   IonInput,
-  IonInputPasswordToggle,
   IonItem,
   IonList,
   IonText,
-  IonTitle,
-  IonToolbar,
   LoadingController,
   NavController,
 } from '@ionic/angular/standalone';
@@ -25,13 +20,15 @@ import { finalize, Subscription } from 'rxjs';
 import { AuthService } from '@auth/services/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { AlertService } from '@core/services/alert-service';
-import { StorageService } from '@auth/services/storage.service';
+import { StorageService } from '@auth/services/storage/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { emailPattern } from '@core/helpers/regexp';
 import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/login-form';
+import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
+import { ServerErrorType } from '@shared/enums/server-error.enum';
 
 @Component({
   selector: 'app-login',
@@ -44,20 +41,16 @@ import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/login-form
     FormsModule,
     IonButton,
     IonContent,
-    IonHeader,
     IonIcon,
-    IonImg,
     IonInput,
     IonItem,
     IonList,
-    IonTitle,
-    IonToolbar,
     IonText,
-    RouterModule,
+    RouterLink,
     ReactiveFormsModule,
-    IonInputPasswordToggle,
     TranslateModule,
     ValidationErrorComponent,
+    TogglePasswordComponent,
   ],
 })
 export class LoginPage implements OnInit, OnDestroy {
@@ -131,6 +124,11 @@ export class LoginPage implements OnInit, OnDestroy {
         next: () => this.navController.navigateRoot(['/', 'tabs', 'account']),
         error: (error: HttpErrorResponse) => {
           this.loggerService.httpFatal('Unable to login: ', error);
+
+          if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
+            this.navController.navigateForward(['/', 'auth', 'validation-code']);
+            return;
+          }
 
           if (error?.error?.metadata?.message === 'Incorrect credentials!') {
             this.emailControl?.setErrors({ authError: true }, { emitEvent: false });

@@ -15,7 +15,7 @@
   "login_form_password_required": "Password is required",
   "login_form_email_or_password_incorrect": "Email or password is incorrect",
   "register_title": "Create account",
-  "register_sub_title": "Welcome! Please enter your information below and get started.",
+  "register_sub_title": "Please enter your information below and get started.",
   "register_input_email_placeholder": "Email",
   "register_input_password_placeholder": "Password",
   "register_input_confirm_password_placeholder": "Confirm password",
@@ -29,5 +29,15 @@
   "register_form_password_pattern": "Password should contain min 6 characters and at least 1 lowercase letter",
   "register_form_confirm_password_required": "Confirm password is required",
   "register_form_passwords_do_not_match": "Passwords don`t match",
-  "register_form_terms_and_conditions_required": "Please agree to Terms and Conditions"
+  "register_form_terms_and_conditions_required": "Please agree to Terms and Conditions",
+  "validation_code_error_message": "Please enter validation code",
+  "validation_code_not_valid": "Validation code is invalid",
+  "validation_code_title": "Validation Code",
+  "validation_code_info": "Check your email inbox and enter the validation code here",
+  "validation_code_button": "Confirm",
+  "validation_code_question": "Did not receive the code?",
+  "validation_code_resent": "Resend",
+  "validation_code_modal_text_1": "Email verified successfully!",
+  "validation_code_modal_text_2": "You can now log in to your account!",
+  "resend_code_message": "New verification code has been sent to your email"
 }

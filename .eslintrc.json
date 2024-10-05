@@ -39,6 +39,12 @@
             "style": "camelCase"
           }
         ],
+        "@angular-eslint/prefer-standalone-component": [
+          "error"
+        ],
+        "@angular-eslint/prefer-on-push-component-change-detection": [
+          "error"
+        ],
         "prettier/prettier": ["error", { "printWidth": 120 }],
         "@typescript-eslint/no-explicit-any": "error",
         "@typescript-eslint/explicit-function-return-type": ["error", {

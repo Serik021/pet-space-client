@@ -14,4 +14,8 @@ export const routes: Routes = [
     path: 'register',
     loadComponent: () => import('./pages/register/register.page').then(m => m.RegisterPage),
   },
+  {
+    path: 'validation-code',
+    loadComponent: () => import('./pages/validation-code/validation-code.page').then(m => m.ValidationCodePage),
+  },
 ];

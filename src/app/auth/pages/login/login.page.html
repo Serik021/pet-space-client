@@ -8,7 +8,7 @@
         <p class="text">{{ 'login_sub_title' | translate }}</p>
       </ion-text>
     </div>
-    <form [formGroup]="loginForm">
+    <form [formGroup]="loginForm" (keydown.enter)="login()">
       <ion-list>
         <ion-item>
           <ion-input
@@ -16,19 +16,20 @@
             class="custom"
             [label]="'login_input_email_placeholder' | translate"
             labelPlacement="floating"
-            formControlName="email"></ion-input>
+            formControlName="email" />
         </ion-item>
         <app-validation-error controlName="email" [customErrors]="validationMessages.email" />
 
         <ion-item>
-          <ion-input
-            type="password"
-            clearOnEdit="false"
-            class="custom"
-            [label]="'login_input_password_placeholder' | translate"
-            labelPlacement="floating"
-            formControlName="password">
-          </ion-input>
+          <app-toggle-password>
+            <ion-input
+              type="password"
+              clearOnEdit="false"
+              class="custom"
+              [label]="'login_input_password_placeholder' | translate"
+              labelPlacement="floating"
+              formControlName="password" />
+          </app-toggle-password>
         </ion-item>
         <app-validation-error controlName="password" [customErrors]="validationMessages.password" />
 
@@ -43,7 +44,7 @@
       </ion-list>
     </form>
     <ion-text class="ion-text-center ion-margin-top">
-      <p class="text">
+      <p class="text text-link">
         {{ 'login_account_does_not_exist' | translate }}
         <a class="link" [routerLink]="['/', 'auth', 'register']">{{ 'login_register_button' | translate }}</a>
       </p>

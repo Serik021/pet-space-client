@@ -26,7 +26,8 @@
       "@core/*": ["src/app/core/*"],
       "@auth/*": ["src/app/auth/*"],
       "@shared/*": ["src/app/shared/*"],
-    }
+    },
+    "isolatedModules": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
