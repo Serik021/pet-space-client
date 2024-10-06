@@ -57,12 +57,10 @@ yarn-error.log
 
 # Miscellaneous
 /.angular
-/.angular/cache
 .sass-cache/
 /.nx
 /.nx/cache
 /connect.lock
-/coverage
 /libpeerconnection.log
 testem.log
 /typings
