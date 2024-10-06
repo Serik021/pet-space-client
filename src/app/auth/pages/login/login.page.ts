@@ -13,6 +13,7 @@ import {
   IonText,
   LoadingController,
   NavController,
+  ViewDidLeave,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { logoApple, logoGoogle } from 'ionicons/icons';
@@ -53,7 +54,7 @@ import { ServerErrorType } from '@shared/enums/server-error.enum';
     TogglePasswordComponent,
   ],
 })
-export class LoginPage implements OnInit, OnDestroy {
+export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   public loginForm!: FormGroup;
   public validationMessages = VALIDATION_MESSAGES;
   private subscriptions = new Subscription();
@@ -69,6 +70,10 @@ export class LoginPage implements OnInit, OnDestroy {
     private loggerService: LoggerService
   ) {
     addIcons({ logoGoogle, logoApple });
+  }
+
+  public ionViewDidLeave(): void {
+    FormUtils.clearFormErrors(this.loginForm);
   }
 
   public ngOnInit(): void {
