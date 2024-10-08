@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -26,6 +26,7 @@ import { ModalService } from '@auth/services/modal.service';
 import { ValidationCodePayload } from '@auth/pages/validation-code/validation-code.model';
 import { AuthService } from '@auth/services/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
+import { VerificationType } from '@shared/enums/verification-type.enum';
 
 @Component({
   selector: 'app-validation-code',
@@ -89,7 +90,7 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
     };
 
     this.authService
-      .verifyEmail(validationCodePayload)
+      .verifyEmail(validationCodePayload, VerificationType.Registration)
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
         next: async () => {
@@ -118,7 +119,7 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
     await loading.present();
 
     this.authService
-      .resendVerificationCode(email)
+      .resendVerificationCode(email, VerificationType.Registration)
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
         next: () => void this.modalService.success([{ key: 'resend_code_message' }]),

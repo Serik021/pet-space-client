@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonButton,
@@ -20,8 +20,6 @@ import { logoApple, logoGoogle } from 'ionicons/icons';
 import { finalize, Subscription } from 'rxjs';
 import { AuthService } from '@auth/services/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
-import { AlertService } from '@core/services/alert-service';
-import { StorageService } from '@auth/services/storage/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { emailPattern } from '@core/helpers/regexp';
@@ -61,11 +59,8 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
 
   constructor(
     private authService: AuthService,
-    private loadingCtrl: LoadingController,
-    private router: Router,
+    private loadingController: LoadingController,
     private navController: NavController,
-    private alertService: AlertService,
-    private storageService: StorageService,
     private fb: FormBuilder,
     private loggerService: LoggerService
   ) {
@@ -112,13 +107,14 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   }
 
   public async login(): Promise<void> {
+    FormUtils.validateForm(this.loginForm);
+
     if (!this.loginForm.valid) {
-      FormUtils.validateForm(this.loginForm);
       return;
     }
 
     const payload: LoginPayload = this.loginForm.value;
-    const loading = await this.loadingCtrl.create();
+    const loading = await this.loadingController.create();
 
     await loading.present();
 

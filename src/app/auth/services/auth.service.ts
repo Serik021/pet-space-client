@@ -6,11 +6,12 @@ import { environment } from '@environment';
 import { AuthSession } from '@auth/models/auth-session.model';
 import { AuthResponse } from '@auth/models/auth-response.model';
 import { AuthMapper } from '@auth/auth.mapper';
-import { LoginPayload, RegisterPayload, VerifyEmailPayload } from '@auth/models/auth.model';
+import { LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { UnauthorizedService } from '@core/services/unauthorized.service';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { AUTH_SESSION_KEY } from '@auth/services/storage/storage-keys';
+import { VerificationType } from '@shared/enums/verification-type.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -69,11 +70,22 @@ export class AuthService {
     );
   }
 
-  public verifyEmail(verifyEmailPayload: VerifyEmailPayload): Observable<void> {
-    return this.http.post<void>(environment.auth.validateEmail, verifyEmailPayload);
+  public verifyEmail(verifyEmailPayload: VerifyEmailPayload, verificationType: VerificationType): Observable<void> {
+    return this.http.post<void>(environment.auth.verifyEmail, {
+      ...verifyEmailPayload,
+      verificationType,
+    });
   }
 
-  public resendVerificationCode(email: string): Observable<void> {
-    return this.http.post<void>(environment.auth.resendValidationCode, { email });
+  public resendVerificationCode(email: string, verificationType: VerificationType): Observable<void> {
+    return this.http.post<void>(environment.auth.resendValidationCode, { email, verificationType });
+  }
+
+  public forgotPassword(email: string): Observable<void> {
+    return this.http.post<void>(environment.auth.forgotPassword, { email });
+  }
+
+  public resetPassword(resetPasswordPayload: ResetPasswordPayload): Observable<void> {
+    return this.http.post<void>(environment.auth.resetPassword, resetPasswordPayload);
   }
 }

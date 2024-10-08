@@ -32,18 +32,10 @@
  * https://ionicframework.com/docs/theming/dark-mode
  */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* @import '@ionic/angular/css/palettes/dark.always.css'; */
+/* @import '@ionic/angular/css/palettes/dark.class.css'; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-@import "theme/general/colors";
-@import "theme/general/fonts";
-@import "theme/general/typography";
-
-@import "theme/components/ion-input";
-@import "theme/components/ion-toast";
-@import "theme/components/ion-checkbox";
-@import "theme/components/ion-button";
-
-@import "theme/custom/modals";
-@import "theme/custom/main";
+@import 'theme/general';
+@import 'theme/components';
+@import 'theme/custom';

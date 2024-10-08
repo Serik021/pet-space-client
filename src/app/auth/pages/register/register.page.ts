@@ -85,8 +85,9 @@ export class RegisterPage implements OnInit {
   }
 
   public async createAccount(): Promise<void> {
+    FormUtils.validateForm(this.registerForm);
+
     if (!this.registerForm.valid) {
-      FormUtils.validateForm(this.registerForm);
       return;
     }
 

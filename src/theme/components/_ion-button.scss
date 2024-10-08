@@ -2,6 +2,12 @@ ion-button {
   --border-radius: 14px;
 }
 
+ion-back-button {
+  --background: url('/assets/icons/back.svg') no-repeat 1rem;
+  --background-size: contain;
+  --color: transparent;
+}
+
 .link {
   text-decoration: none;
 }

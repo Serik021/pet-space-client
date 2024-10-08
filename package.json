@@ -10,7 +10,7 @@
     "build": "ng build --configuration production",
     "run-ios": "npx cap run ios",
     "run-android": "npx cap run android",
-    "watch": "ng build --watch --configuration development",
+    "watch": "ng build --watch --configuration dev",
     "test": "ng test",
     "lint": "ng lint",
     "format-code": "npx prettier --write ."

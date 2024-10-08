@@ -11,8 +11,10 @@ export interface AuthAPI {
   externalLogin: string;
   refreshToken: string;
   revokeToken: string;
-  validateEmail: string;
+  verifyEmail: string;
   resendValidationCode: string;
+  forgotPassword: string;
+  resetPassword: string;
 }
 
 export interface API {

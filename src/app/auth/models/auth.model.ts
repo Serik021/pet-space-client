@@ -13,3 +13,9 @@ export interface VerifyEmailPayload {
   email: string;
   code: string;
 }
+
+export interface ResetPasswordPayload {
+  email: string;
+  resetCode: string;
+  newPassword: string;
+}
