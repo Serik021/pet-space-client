@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -17,7 +17,7 @@ import { addIcons } from 'ionicons';
 import { closeCircle } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
-import { NgOtpInputModule } from 'ng-otp-input';
+import { NgOtpInputComponent, NgOtpInputModule } from 'ng-otp-input';
 import { TranslateModule } from '@ngx-translate/core';
 import { Config } from 'ng-otp-input/lib/models/config';
 import { otpInputConfig } from '@shared/configs/otp-input.config';
@@ -54,6 +54,7 @@ export class ForgotPasswordVerificationComponent implements OnInit {
   public config: Config = otpInputConfig;
   public validationCodeControl = new FormControl('');
   public message = signal('');
+  private ngOtpInput = viewChild.required(NgOtpInputComponent);
 
   constructor(
     private navController: NavController,
@@ -73,6 +74,10 @@ export class ForgotPasswordVerificationComponent implements OnInit {
         take(1)
       )
       .subscribe(() => this.submitCode());
+  }
+
+  public async ionViewDidEnter(): Promise<void> {
+    this.ngOtpInput().focusTo(this.ngOtpInput().getBoxId(0));
   }
 
   public async submitCode(): Promise<void> {

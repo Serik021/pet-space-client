@@ -11,7 +11,6 @@
   display: flex;
   align-items: center;
   padding: 0 10px;
-  margin: .25rem 0 .75rem;
 
   ion-icon {
     min-width: 1rem;
@@ -23,6 +22,10 @@
     font-size: 0.75rem;
     color: var(--red-500);
     margin: 0;
+  }
+
+  ion-icon, p {
+    margin-top: .25rem;
   }
 }
 

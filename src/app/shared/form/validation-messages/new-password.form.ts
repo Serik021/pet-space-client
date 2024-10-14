@@ -1,4 +1,6 @@
-export const VALIDATION_MESSAGES = {
+import { ValidationErrors } from '@angular/forms';
+
+export const VALIDATION_MESSAGES: ValidationErrors = {
   password: {
     required: 'new_password_form_password_required',
     pattern: 'new_password_form_password_pattern',

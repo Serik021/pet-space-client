@@ -7,9 +7,6 @@ import {
   IonButton,
   IonContent,
   IonIcon,
-  IonInput,
-  IonItem,
-  IonList,
   IonText,
   LoadingController,
   NavController,
@@ -23,11 +20,12 @@ import { LoginPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { emailPattern } from '@core/helpers/regexp';
-import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/login-form';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
+import { InputComponent } from '@shared/components/input/input.component';
+import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 
 @Component({
   selector: 'app-login',
@@ -41,15 +39,13 @@ import { ServerErrorType } from '@shared/enums/server-error.enum';
     IonButton,
     IonContent,
     IonIcon,
-    IonInput,
-    IonItem,
-    IonList,
     IonText,
     RouterLink,
     ReactiveFormsModule,
     TranslateModule,
-    ValidationErrorComponent,
     TogglePasswordComponent,
+    InputComponent,
+    ValidationErrorDirective,
   ],
 })
 export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {

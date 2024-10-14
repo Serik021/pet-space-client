@@ -9,11 +9,13 @@
     "start-env": "ng serve --configuration=dev --host 0.0.0.0 --port 4200",
     "build": "ng build --configuration production",
     "run-ios": "npx cap run ios",
+    "run-ios-watch": "ionic capacitor run ios -l --external --target=9B72CA27-BCBB-48E5-8ED3-EF825CF84185",
     "run-android": "npx cap run android",
     "watch": "ng build --watch --configuration dev",
     "test": "ng test",
     "lint": "ng lint",
-    "format-code": "npx prettier --write ."
+    "format-code": "npx prettier --write .",
+    "list-devices": "xcrun simctl list devices"
   },
   "private": true,
   "dependencies": {

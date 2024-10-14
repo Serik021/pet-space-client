@@ -1,4 +1,6 @@
-export const VALIDATION_MESSAGES = {
+import { ValidationErrors } from '@angular/forms';
+
+export const VALIDATION_MESSAGES: ValidationErrors = {
   email: {
     required: 'login_form_email_required',
     pattern: 'login_form_email_invalid',

@@ -7,9 +7,6 @@ import {
   IonButton,
   IonContent,
   IonHeader,
-  IonInput,
-  IonItem,
-  IonList,
   IonTitle,
   IonToolbar,
   LoadingController,
@@ -18,13 +15,14 @@ import {
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/forgot-password-form';
-import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 import { emailPattern } from '@core/helpers/regexp';
 import { FormUtils } from '@shared/form/form-utils';
 import { AuthService } from '@auth/services/auth.service';
 import { FORGOT_PASSWORD_EMAIL_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
+import { InputComponent } from '@shared/components/input/input.component';
+import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 
 @Component({
   selector: 'app-forgot-password',
@@ -42,11 +40,9 @@ import { LoggerService } from '@core/logger/logger.service';
     IonToolbar,
     IonTitle,
     FormsModule,
-    IonInput,
-    IonItem,
-    IonList,
     ReactiveFormsModule,
-    ValidationErrorComponent,
+    InputComponent,
+    ValidationErrorDirective,
   ],
 })
 export class ForgotPasswordComponent implements OnInit {

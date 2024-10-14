@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, ContentChild } from '@angular/core';
-import { IonIcon, IonInput } from '@ionic/angular/standalone';
+import { ChangeDetectionStrategy, Component, contentChild } from '@angular/core';
+import { IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { eyeOffOutline, eyeOutline } from 'ionicons/icons';
+import { InputComponent } from '@shared/components/input/input.component';
 
 @Component({
   selector: 'app-toggle-password',
@@ -13,8 +14,7 @@ import { eyeOffOutline, eyeOutline } from 'ionicons/icons';
 })
 export class TogglePasswordComponent {
   public showPassword = false;
-
-  @ContentChild(IonInput) private input!: IonInput;
+  public input = contentChild.required(InputComponent);
 
   constructor() {
     addIcons({ eyeOutline, eyeOffOutline });
@@ -22,6 +22,6 @@ export class TogglePasswordComponent {
 
   public toggleShow(): void {
     this.showPassword = !this.showPassword;
-    this.input.type = this.showPassword ? 'text' : 'password';
+    this.input().inputType.set(this.showPassword ? 'text' : 'password');
   }
 }

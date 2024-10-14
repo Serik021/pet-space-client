@@ -33,6 +33,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
   private formGroupDirective = inject(FormGroupDirective);
   private subscription = new Subscription();
   private blurSubject = new Subject<void>();
+  private controlElement?: Element;
   public controlName = input.required<string>();
   public customErrors = input<ValidationErrors>();
   public control: AbstractControl | null = null;
@@ -82,19 +83,35 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
     }
   }
 
-  private handleOnBlurEvent(): void {
-    this.elementRef.nativeElement.parentElement
-      .querySelector(`[formControlName="${this.controlName()}"]`)
-      .addEventListener('ionBlur', () => this.blurSubject.next());
+  private findControlElement<T extends HTMLElement>(
+    element: T | null | undefined,
+    formParent = false
+  ): Element | undefined {
+    if (formParent || element instanceof HTMLHtmlElement) {
+      this.logger.error('Could not find element');
+    }
+
+    const controlNameElement = element?.querySelector(`[formControlName="${this.controlName()}"]`);
+
+    return controlNameElement
+      ? controlNameElement
+      : this.findControlElement(element?.parentElement, element instanceof HTMLFormElement);
+  }
+
+  private triggerBlurEvent(): void {
+    this.blurSubject.next();
   }
 
   public ngAfterViewInit(): void {
-    this.handleOnBlurEvent();
+    this.controlElement = this.findControlElement(this.elementRef.nativeElement);
+    this.controlElement?.addEventListener('ionBlur', this.triggerBlurEvent.bind(this));
   }
 
   public ngOnDestroy(): void {
     if (this.subscription) {
       this.subscription.unsubscribe();
     }
+
+    this.controlElement?.removeEventListener('ionBlur', this.triggerBlurEvent.bind(this));
   }
 }

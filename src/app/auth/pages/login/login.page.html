@@ -9,41 +9,30 @@
       </ion-text>
     </div>
     <form [formGroup]="loginForm" (keydown.enter)="login()">
-      <ion-list>
-        <ion-item>
-          <ion-input
-            type="email"
-            class="custom"
-            [label]="'login_input_email_placeholder' | translate"
-            labelPlacement="floating"
-            formControlName="email" />
-        </ion-item>
-        <app-validation-error controlName="email" [customErrors]="validationMessages.email" />
+      <app-input
+        type="email"
+        [label]="'login_input_email_placeholder' | translate"
+        formControlName="email"
+        [customErrors]="validationMessages.email" />
 
-        <ion-item>
-          <app-toggle-password>
-            <ion-input
-              type="password"
-              clearOnEdit="false"
-              class="custom"
-              [label]="'login_input_password_placeholder' | translate"
-              labelPlacement="floating"
-              formControlName="password" />
-          </app-toggle-password>
-        </ion-item>
-        <app-validation-error controlName="password" [customErrors]="validationMessages.password" />
+      <app-toggle-password>
+        <app-input
+          type="password"
+          [label]="'login_input_password_placeholder' | translate"
+          formControlName="password"
+          [customErrors]="validationMessages.password" />
+      </app-toggle-password>
 
-        <ion-text class="ion-text-end ion-margin-bottom">
-          <p class="forgot-password">
-            <a class="link text--sm" [routerLink]="['/', 'auth', 'forgot-password']">
-              {{ 'login_forgot_password' | translate }}
-            </a>
-          </p>
-        </ion-text>
-        <ion-button type="button" size="large" color="primary" expand="block" (click)="login()">
-          {{ 'login_button' | translate }}
-        </ion-button>
-      </ion-list>
+      <ion-text class="ion-text-end ion-margin-bottom">
+        <p class="forgot-password">
+          <a class="link text--sm" [routerLink]="['/', 'auth', 'forgot-password']">
+            {{ 'login_forgot_password' | translate }}
+          </a>
+        </p>
+      </ion-text>
+      <ion-button type="button" size="large" color="primary" expand="block" (click)="login()">
+        {{ 'login_button' | translate }}
+      </ion-button>
     </form>
     <ion-text class="ion-text-center ion-margin-top">
       <p class="text text-link">

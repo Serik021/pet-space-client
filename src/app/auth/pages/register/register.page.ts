@@ -6,9 +6,6 @@ import {
   IonButton,
   IonCheckbox,
   IonContent,
-  IonInput,
-  IonItem,
-  IonList,
   IonText,
   LoadingController,
   NavController,
@@ -30,6 +27,8 @@ import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
 import { TranslationMessage } from '@shared/modals/modal.configs';
 import { ModalService } from '@auth/services/modal.service';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
+import { InputComponent } from '@shared/components/input/input.component';
+import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 
 @Component({
   selector: 'app-register',
@@ -42,14 +41,13 @@ import { TogglePasswordComponent } from '@shared/components/toggle-password/togg
     ReactiveFormsModule,
     IonContent,
     IonButton,
-    IonInput,
-    IonItem,
-    IonList,
     IonText,
     TranslateModule,
     IonCheckbox,
     ValidationErrorComponent,
     TogglePasswordComponent,
+    InputComponent,
+    ValidationErrorDirective,
   ],
 })
 export class RegisterPage implements OnInit {

@@ -1,0 +1,11 @@
+<ion-input
+  class="custom"
+  [type]="computedType()"
+  [value]="value"
+  [clearOnEdit]="clearOnEdit()"
+  (ionInput)="onInput($event)"
+  (ionBlur)="onTouched(); validate()"
+  [label]="label()"
+  [labelPlacement]="'floating'"
+  [placeholder]="placeholder()"
+  [disabled]="disabled" />

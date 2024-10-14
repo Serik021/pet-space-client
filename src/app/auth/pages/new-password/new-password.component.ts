@@ -5,9 +5,6 @@ import {
   IonButton,
   IonContent,
   IonHeader,
-  IonInput,
-  IonItem,
-  IonList,
   IonTitle,
   IonToolbar,
   LoadingController,
@@ -16,7 +13,6 @@ import {
 import { finalize } from 'rxjs';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/new-password.form';
 import { passwordPattern } from '@core/helpers/regexp';
 import { passwordMatchValidator } from '@shared/form/validators';
@@ -27,6 +23,8 @@ import { StorageService } from '@auth/services/storage/storage.service';
 import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@auth/services/storage/storage-keys';
 import { Utils } from '@core/helpers/utils';
 import { ModalService } from '@auth/services/modal.service';
+import { InputComponent } from '@shared/components/input/input.component';
+import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 
 @Component({
   selector: 'app-new-password',
@@ -42,13 +40,11 @@ import { ModalService } from '@auth/services/modal.service';
     IonTitle,
     FormsModule,
     IonButton,
-    IonInput,
-    IonItem,
-    IonList,
     ReactiveFormsModule,
     TogglePasswordComponent,
     TranslateModule,
-    ValidationErrorComponent,
+    InputComponent,
+    ValidationErrorDirective,
   ],
 })
 export class NewPasswordComponent implements OnInit {

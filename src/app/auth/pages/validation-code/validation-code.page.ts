@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -38,7 +38,7 @@ import { VerificationType } from '@shared/enums/verification-type.enum';
   imports: [IonContent, CommonModule, IonText, TranslateModule, IonButton, NgOtpInputModule, IonIcon],
 })
 export class ValidationCodePage implements OnInit, ViewDidEnter {
-  @ViewChild(NgOtpInputComponent, { static: false }) private ngOtpInput!: NgOtpInputComponent;
+  private ngOtpInput = viewChild.required(NgOtpInputComponent);
 
   public readonly routeAnimationDuration = 200;
   public validationCodeControl = new FormControl('');
@@ -70,7 +70,7 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
   }
 
   public async ionViewDidEnter(): Promise<void> {
-    this.ngOtpInput.focusTo(this.ngOtpInput.getBoxId(0));
+    this.ngOtpInput().focusTo(this.ngOtpInput().getBoxId(0));
   }
 
   public async submitCode(): Promise<void> {
