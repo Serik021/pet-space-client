@@ -1,12 +1,4 @@
 import { Environment } from './environment.common';
-import { apiLinks } from './common-api';
 
-const baseUrl = 'http://localhost:5080/api';
-
-export const environment: Environment = {
-  production: false,
-  ...apiLinks(baseUrl),
-  featureFlags: {
-    enableConsoleLogger: true,
-  },
-};
+/* Current file would be replaced with the one which depends on environment configuration */
+export const environment: Environment = {} as Environment;
