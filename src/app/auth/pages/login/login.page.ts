@@ -26,6 +26,8 @@ import { TogglePasswordComponent } from '@shared/components/toggle-password/togg
 import { ServerErrorType } from '@shared/enums/server-error.enum';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
+import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
+import { StorageService } from '@auth/services/storage/storage.service';
 
 @Component({
   selector: 'app-login',
@@ -58,7 +60,8 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
     private loadingController: LoadingController,
     private navController: NavController,
     private fb: FormBuilder,
-    private loggerService: LoggerService
+    private loggerService: LoggerService,
+    private storageService: StorageService
   ) {
     addIcons({ logoGoogle, logoApple });
   }
@@ -123,6 +126,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
           this.loggerService.httpFatal('Unable to login: ', error);
 
           if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
+            this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
             this.navController.navigateForward(['/', 'auth', 'validation-code']);
             return;
           }

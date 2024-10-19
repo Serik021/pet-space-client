@@ -18,11 +18,12 @@ import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/forgot-pas
 import { emailPattern } from '@core/helpers/regexp';
 import { FormUtils } from '@shared/form/form-utils';
 import { AuthService } from '@auth/services/auth.service';
-import { FORGOT_PASSWORD_EMAIL_KEY } from '@auth/services/storage/storage-keys';
+import { EMAIL_TO_VERIFY_KEY, FORGOT_PASSWORD_EMAIL_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
+import { ServerErrorType } from '@shared/enums/server-error.enum';
 
 @Component({
   selector: 'app-forgot-password',
@@ -90,6 +91,12 @@ export class ForgotPasswordComponent implements OnInit {
         },
         error: (error: HttpErrorResponse) => {
           this.loggerService.httpFatal('Forgot password error: ', error);
+
+          if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
+            this.storageService.set(EMAIL_TO_VERIFY_KEY, email);
+            this.navController.navigateForward(['/', 'auth', 'validation-code']);
+            return;
+          }
 
           if (error.status === 400) {
             this.forgotPasswordForm.controls.email.setErrors({ doesNotExist: true });
