@@ -19,7 +19,7 @@ import { AuthService } from '@auth/services/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { emailPattern } from '@core/helpers/regexp';
+import { emailPattern } from '@shared/helpers/regexp';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/login-form';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';

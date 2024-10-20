@@ -1,13 +1,16 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>{{ 'account_title' | translate }}</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="content safe-area-content">
+    <div class="profile-wrapper">
+      <ion-img src="assets/images/avatar.svg" alt="profile"></ion-img>
+      <div class="user-name">
+        <p class="text text--semibold">Ester Howard</p>
+        <p class="text">esther.howard&#64;gmail.com</p>
+      </div>
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">{{ 'account_title' | translate }}</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <ion-button fill="outline" expand="block" color="danger" (click)="logout()">
+      <ion-icon slot="start" name="exit-outline"></ion-icon>
+      Logout
+    </ion-button>
+  </div>
 </ion-content>

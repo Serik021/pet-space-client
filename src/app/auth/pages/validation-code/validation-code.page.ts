@@ -19,7 +19,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { NgOtpInputComponent, NgOtpInputModule } from 'ng-otp-input';
 import { Config } from 'ng-otp-input/lib/models/config';
 import { collapse } from '@shared/animations';
-import { Utils } from '@core/helpers/utils';
+import { Utils } from '@shared/helpers/utils';
 import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { ModalService } from '@auth/services/modal.service';

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ModalController } from '@ionic/angular/standalone';
 import { ERROR_MODAL_CONFIG, SUCCESS_MODAL_CONFIG, TranslationMessage } from '@shared/modals/modal.configs';
-import { Utils } from '@core/helpers/utils';
+import { Utils } from '@shared/helpers/utils';
 
 @Injectable({
   providedIn: 'root',

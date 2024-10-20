@@ -5,6 +5,10 @@
   justify-content: center;
 }
 
+.safe-area-content {
+  padding-top: env(safe-area-inset-top);
+}
+
 /*** Form validation error ***/
 
 .validation-error {

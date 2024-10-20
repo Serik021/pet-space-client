@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { NavController } from '@ionic/angular/standalone';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, filter, take, switchMap } from 'rxjs/operators';
 import { AuthService } from '@auth/services/auth.service';
@@ -11,10 +10,7 @@ export class RefreshTokenInterceptor implements HttpInterceptor {
   private refreshTokenInProgress = false;
   private refreshTokenSubject = new BehaviorSubject<string | null>(null);
 
-  constructor(
-    private authService: AuthService,
-    private navController: NavController
-  ) {}
+  constructor(private authService: AuthService) {}
 
   public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
@@ -33,8 +29,6 @@ export class RefreshTokenInterceptor implements HttpInterceptor {
               }),
               catchError((err: Error) => {
                 this.refreshTokenInProgress = false;
-                void this.authService.setAuthState(null);
-                void this.navController.navigateRoot(['/', 'auth', 'login']);
                 return throwError(() => err);
               })
             );

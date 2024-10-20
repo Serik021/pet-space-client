@@ -15,7 +15,7 @@ import {
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/forgot-password-form';
-import { emailPattern } from '@core/helpers/regexp';
+import { emailPattern } from '@shared/helpers/regexp';
 import { FormUtils } from '@shared/form/form-utils';
 import { AuthService } from '@auth/services/auth.service';
 import { EMAIL_TO_VERIFY_KEY, FORGOT_PASSWORD_EMAIL_KEY } from '@auth/services/storage/storage-keys';

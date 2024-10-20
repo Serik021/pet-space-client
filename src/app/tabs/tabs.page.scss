@@ -1,0 +1,31 @@
+ion-tab-bar {
+  ion-tab-button {
+    --padding-top: 4px;
+
+    ion-icon {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  ion-tab-bar {
+    --background: var(--gray-150);
+
+    ion-tab-button {
+      --color: var(--gray-700);
+      --color-selected: var(--blue-700);
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  ion-tab-bar {
+    --background: var(--gray-900);
+
+    ion-tab-button {
+      --color: var(--gray-200);
+      --color-selected: var(--light-blue-700);
+    }
+  }
+}

@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { NavController } from '@ionic/angular/standalone';
 import { BehaviorSubject, catchError, from, Observable, switchMap, throwError } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { filter, map, tap } from 'rxjs/operators';
 import { environment } from '@environment';
 import { AuthSession } from '@auth/models/auth-session.model';
 import { AuthResponse } from '@auth/models/auth-response.model';
@@ -26,13 +27,29 @@ export class AuthService {
     private authMapper: AuthMapper,
     private loggerService: LoggerService,
     private unauthorizedService: UnauthorizedService,
-    private storageService: StorageService
-  ) {}
+    private storageService: StorageService,
+    private navController: NavController
+  ) {
+    this.authSessionSubject.pipe(filter(state => state === null)).subscribe({
+      next: () => this.navController.navigateRoot(['/', 'auth', 'login']),
+    });
+  }
 
   public login(credentials: LoginPayload): Observable<AuthSession> {
     return this.http.post<AuthResponse>(environment.auth.login, credentials).pipe(
       map((authResponse: AuthResponse) => this.authMapper.mapResponse(authResponse)),
       tap((session: AuthSession) => this.setAuthState(session))
+    );
+  }
+
+  public logout(): Observable<void> {
+    return this.token$.pipe(
+      switchMap(token => this.http.post<void>(environment.auth.revokeToken, { token })),
+      tap(() => this.setAuthState(null)),
+      catchError((error: HttpErrorResponse) => {
+        this.setAuthState(null);
+        return throwError(() => error);
+      })
     );
   }
 
@@ -64,7 +81,7 @@ export class AuthService {
           ? this.loggerService.httpFatal(message, error)
           : this.loggerService.fatal(message, error);
 
-        // TODO: Implement logout
+        this.setAuthState(null);
         return throwError(() => error);
       })
     );

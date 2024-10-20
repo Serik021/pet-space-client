@@ -7,6 +7,10 @@
 h1, h2, h3, h4 {
   font-weight: 700;
   font-family: var(--font-family-secondary) sans-serif;
+
+  &.thin {
+    font-weight: 300;
+  }
 }
 
 h1 {

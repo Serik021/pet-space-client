@@ -17,7 +17,7 @@ import { AuthService } from '@auth/services/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { emailPattern, passwordPattern } from '@core/helpers/regexp';
+import { emailPattern, passwordPattern } from '@shared/helpers/regexp';
 import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/register-form';
