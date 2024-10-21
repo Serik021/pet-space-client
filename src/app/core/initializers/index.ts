@@ -5,12 +5,13 @@ import { AuthService } from '@auth/services/auth.service';
 import { CORE_GUARD, coreEnvironmentInitializer } from '@core/initializers/core.initializer';
 import { LoggerService } from '@core/logger/logger.service';
 import { I18nService } from '@core/i18n/i18n.service';
+import { ThemeService } from '@auth/services/theme.service';
 
 export const INITIALIZERS: Provider[] = [
   {
     provide: APP_INITIALIZER,
     useFactory: appInitializer,
-    deps: [Storage, AuthService, LoggerService],
+    deps: [Storage, AuthService, LoggerService, I18nService, ThemeService],
     multi: true,
   },
   {
@@ -21,6 +22,5 @@ export const INITIALIZERS: Provider[] = [
     provide: ENVIRONMENT_INITIALIZER,
     multi: true,
     useFactory: coreEnvironmentInitializer,
-    deps: [I18nService],
   },
 ];

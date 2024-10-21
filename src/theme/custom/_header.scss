@@ -41,14 +41,16 @@ header {
   border-right: 10rem solid transparent;
 }
 
-@media (prefers-color-scheme: light) {
+:root.ios, :root.md {
   .border {
     border-bottom-color: var(--gray-200);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .border {
-    border-bottom-color: var(--gray-700);
+:root.ios, :root.md {
+  .dark-mode {
+    .border {
+      border-bottom-color: var(--gray-700);
+    }
   }
 }

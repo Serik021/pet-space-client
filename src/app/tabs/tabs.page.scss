@@ -8,7 +8,7 @@ ion-tab-bar {
   }
 }
 
-@media (prefers-color-scheme: light) {
+:host {
   ion-tab-bar {
     --background: var(--gray-150);
 
@@ -19,7 +19,7 @@ ion-tab-bar {
   }
 }
 
-@media (prefers-color-scheme: dark) {
+:host-context(.dark-mode) {
   ion-tab-bar {
     --background: var(--gray-900);
 

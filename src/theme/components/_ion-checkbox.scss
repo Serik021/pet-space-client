@@ -11,18 +11,28 @@ ion-checkbox::part(label) {
   margin: .4rem;
 }
 
-@media (prefers-color-scheme: light) {
-  ion-checkbox::part(container) {
-    border: 1px solid var(--gray-300);
+:root.ios, :root.md {
+  ion-checkbox {
+    --checkbox-background: var(--input-background-color-light);
+    --checkbox-background-checked: var(--input-background-color-light);
+    --checkmark-color: var(--gray-500);
+
+    &::part(container) {
+      border: 1px solid var(--gray-300);
+    }
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  ion-checkbox {
-    --checkbox-background-checked: var(--input-background-color);
-  }
+:root.ios, :root.md {
+  .dark-mode {
+    ion-checkbox {
+      --checkbox-background: var(--input-background-color-dark);
+      --checkbox-background-checked: var(--input-background-color-dark);
+      --checkmark-color: var(--gray-000);
 
-  ion-checkbox::part(container) {
-    border: 1px solid var(--gray-700);
+      &::part(container) {
+        border: 1px solid var(--gray-700);
+      }
+    }
   }
 }

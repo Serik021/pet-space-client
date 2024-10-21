@@ -1,17 +1,20 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject, EMPTY, Observable, of, zip } from 'rxjs';
-import { catchError, tap, filter, mergeMap } from 'rxjs/operators';
+import { catchError, filter, mergeMap, tap } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
 import { LoggerService } from '@core/logger/logger.service';
-import { Language } from '@core/i18n/language.enum';
+import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { TranslateHttpLoader } from '@core/i18n/translate-http-loader';
 import { Device } from '@capacitor/device';
+import { StorageService } from '@auth/services/storage/storage.service';
+import { LANGUAGE } from '@auth/services/storage/storage-keys';
 
 @Injectable({
   providedIn: 'root',
 })
 export class I18nService {
+  public selectedLanguageTitle = signal(LanguageTitle[Language.en]);
   private supportedLanguages: Language[] = [Language.en, Language.uk];
   private currentLanguageSubject = new BehaviorSubject<Language>(Language.en);
   private sourceNames = new Set<string>();
@@ -20,7 +23,8 @@ export class I18nService {
   constructor(
     private http: HttpClient,
     private loggerService: LoggerService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    private storageService: StorageService
   ) {
     this.currentLanguageSubject
       .pipe(
@@ -35,10 +39,16 @@ export class I18nService {
   }
 
   public async getDeviceLanguage(): Promise<Language> {
-    const languageCodeResult = await Device.getLanguageCode();
-    const lg = languageCodeResult.value as Language;
+    const selectedLanguage = await this.storageService.get<Language>(LANGUAGE);
 
-    return this.supportedLanguages.includes(lg) ? lg : Language.en;
+    if (!selectedLanguage) {
+      const languageCodeResult = await Device.getLanguageCode();
+      const lg = languageCodeResult.value as Language;
+
+      return this.supportedLanguages.includes(lg) ? lg : Language.en;
+    }
+
+    return selectedLanguage;
   }
 
   private loadSource(sourceName: string): Observable<Record<string, string>> {
@@ -79,10 +89,16 @@ export class I18nService {
   }
 
   public use(language: Language): void {
+    this.selectedLanguageTitle.set(LanguageTitle[language]);
+    void this.storageService.set(LANGUAGE, language);
     this.currentLanguageSubject.next(language);
   }
 
   public addSourceName(sourceName: string): void {
     this.sourceNames.add(sourceName);
+  }
+
+  public instant(key: string): string {
+    return this.translateService.instant(key);
   }
 }

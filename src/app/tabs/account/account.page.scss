@@ -22,20 +22,51 @@
   }
 }
 
-@media (prefers-color-scheme: light) {
+.settings-list-wrapper {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+
+  .settings-option {
+    display: grid;
+    grid-template-columns: 50px 1fr 50px;
+    gap: 8px 0;
+    align-items: center;
+
+    ion-img {
+      width: 34px;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+:host {
   .content {
     .profile-wrapper {
       border-color: var(--gray-200);
       background: var(--gray-000);
     }
+
+    .settings-list-wrapper {
+      background: var(--gray-150);
+    }
   }
 }
 
-@media (prefers-color-scheme: dark) {
+:host-context(.dark-mode) {
   .content {
     .profile-wrapper {
       border-color: var(--gray-700);
-      background: var(--gray-800);
+      background: var(--gray-850);
+    }
+
+    .settings-list-wrapper {
+      background: rgba(255, 255, 255, 0.05);
+      background: var(--gray-850);
     }
   }
 }

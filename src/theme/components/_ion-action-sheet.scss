@@ -1,0 +1,17 @@
+:root.ios, :root.md {
+  ion-action-sheet {
+    --background: var(--ion-background-color);
+    --button-color: var(--ion-text-color);
+    --color: var(--ion-text-color);
+  }
+}
+
+:root.ios, :root.md {
+  .dark-mode {
+    ion-action-sheet {
+      --background: var(--gray-850);
+      --button-color: var(--ion-text-color);
+      --color: var(--ion-text-color);
+    }
+  }
+}

@@ -95,15 +95,16 @@ h4 {
   }
 }
 
-
-@media (prefers-color-scheme: light) {
+:root.ios, :root.md {
   .text {
     color: var(--gray-600);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .text {
-    color: var(--gray-000);
+:root.ios, :root.md {
+  .dark-mode {
+    .text {
+      color: var(--gray-000);
+    }
   }
 }

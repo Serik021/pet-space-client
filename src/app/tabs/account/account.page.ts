@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
+  ActionSheetController,
   IonButton,
   IonContent,
   IonHeader,
@@ -10,12 +11,25 @@ import {
   IonToolbar,
   LoadingController,
 } from '@ionic/angular/standalone';
+import { OverlayEventDetail } from '@ionic/core/dist/types/utils/overlays-interface';
 import { addIcons } from 'ionicons';
 import { exitOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '@auth/services/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
+import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
+import { ThemeService } from '@auth/services/theme.service';
+import { Language, LanguageTitle } from '@core/i18n/language.enum';
+import { I18nService } from '@core/i18n/i18n.service';
+
+interface ThemePayload {
+  theme: Theme;
+}
+
+interface LanguagePayload {
+  language: Language;
+}
 
 @Component({
   selector: 'app-account',
@@ -26,10 +40,16 @@ import { LoggerService } from '@core/logger/logger.service';
   imports: [IonHeader, IonToolbar, IonTitle, IonContent, TranslateModule, IonImg, IonButton, IonIcon],
 })
 export class AccountPage {
+  public selectedTheme = this.themeService.selectedThemeTitle;
+  public selectedLanguage = this.i18nService.selectedLanguageTitle;
+
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
-    private loggerService: LoggerService
+    private loggerService: LoggerService,
+    private actionSheetCtrl: ActionSheetController,
+    private themeService: ThemeService,
+    private i18nService: I18nService
   ) {
     addIcons({ exitOutline });
   }
@@ -44,5 +64,67 @@ export class AccountPage {
       .subscribe({
         error: (error: HttpErrorResponse) => this.loggerService.httpFatal('Unable to logout: ', error),
       });
+  }
+
+  public async presentThemeOptions(): Promise<void> {
+    const actionSheet = await this.actionSheetCtrl.create({
+      header: this.i18nService.instant('settings_theme_title'),
+      buttons: [
+        {
+          text: this.i18nService.instant(ThemeTitle[Theme.Light]),
+          data: {
+            theme: Theme.Light,
+          },
+        },
+        {
+          text: this.i18nService.instant(ThemeTitle[Theme.Dark]),
+          data: {
+            theme: Theme.Dark,
+          },
+        },
+        {
+          text: this.i18nService.instant(ThemeTitle[Theme.System]),
+          data: {
+            theme: Theme.System,
+          },
+        },
+      ],
+    });
+
+    await actionSheet.present();
+
+    void actionSheet.onDidDismiss().then(({ data }: OverlayEventDetail<ThemePayload>) => {
+      if (data) {
+        this.themeService.setTheme(data.theme);
+      }
+    });
+  }
+
+  public async presentLanguageOptions(): Promise<void> {
+    const actionSheet = await this.actionSheetCtrl.create({
+      header: this.i18nService.instant('settings_language_title'),
+      buttons: [
+        {
+          text: this.i18nService.instant(LanguageTitle[Language.en]),
+          data: {
+            language: Language.en,
+          },
+        },
+        {
+          text: this.i18nService.instant(LanguageTitle[Language.uk]),
+          data: {
+            language: Language.uk,
+          },
+        },
+      ],
+    });
+
+    await actionSheet.present();
+
+    void actionSheet.onDidDismiss().then(({ data }: OverlayEventDetail<LanguagePayload>) => {
+      if (data) {
+        this.i18nService.use(data.language);
+      }
+    });
   }
 }

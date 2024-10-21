@@ -12,6 +12,7 @@ import {
   IonToolbar,
   LoadingController,
   NavController,
+  ViewDidEnter,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { closeCircle } from 'ionicons/icons';
@@ -50,7 +51,7 @@ import { VerificationType } from '@shared/enums/verification-type.enum';
     TranslateModule,
   ],
 })
-export class ForgotPasswordVerificationComponent implements OnInit {
+export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter {
   public config: Config = otpInputConfig;
   public validationCodeControl = new FormControl('');
   public message = signal('');

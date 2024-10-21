@@ -5,8 +5,6 @@
 
 /** Ionic CSS Variables **/
 :root {
-  --ion-background-color: var(--light-background);
-  --ion-text-color: var(--gray-800);
   --ion-text-color-rgb: 64, 70, 77;
   --ion-font-family: var(--font-family-primary);
 
@@ -21,9 +19,15 @@
   --ion-color-secondary-contrast-rgb: 255, 255, 255;
 }
 
-@media (prefers-color-scheme: dark) {
-  .ios body, .md body {
+:root.ios, :root.md {
+  --ion-background-color: var(--light-background);
+  --ion-text-color: var(--gray-800);
+}
+
+:root.ios, :root.md {
+  .dark-mode {
     --ion-background-color: var(--dark-background);
+    --ion-text-color: var(--gray-000);
     --ion-item-background: trasparent;
   }
 }

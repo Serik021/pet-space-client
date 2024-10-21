@@ -93,7 +93,7 @@
   }
 }
 
-@media (prefers-color-scheme: light) {
+:host {
   .sa {
     background: var(--light-background);
 
@@ -111,7 +111,7 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
+:host-context(.dark-mode) {
   .sa {
     background: var(--dark-background);
 

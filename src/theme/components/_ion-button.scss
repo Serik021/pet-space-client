@@ -16,19 +16,21 @@ ion-back-button {
   font-size: 1.125rem;
 }
 
-@media (prefers-color-scheme: light) {
+:root.ios, :root.md {
   .link {
     color: var(--blue-500);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .link {
-    color: var(--gray-000);
-  }
+:root.ios, :root.md {
+  .dark-mode {
+    .link {
+      color: var(--gray-000);
+    }
 
-  .button-outline {
-    color: var(--blue-300);
-    --border-color: var(--blue-300);
+    .button-outline {
+      color: var(--blue-300);
+      --border-color: var(--blue-300);
+    }
   }
 }

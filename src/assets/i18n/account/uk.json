@@ -1,3 +1,13 @@
 {
-  "account_title": "Акаунт"
+  "account_title": "Акаунт",
+  "settings_account_title": "Особиста інформація",
+  "settings_account_sub_title": "Доступ до особистої інформації",
+  "settings_theme_title": "Оформлення інтерфейсу",
+  "light_theme_title": "Світле",
+  "dark_theme_title": "Темне",
+  "system_theme_title": "Як у системі",
+  "settings_language_title": "Мова",
+  "english_title": "Англійська",
+  "ukrainian_title": "Українська",
+  "settings_logout_button": "Вийти"
 }

@@ -34,6 +34,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
   private subscription = new Subscription();
   private blurSubject = new Subject<void>();
   private controlElement?: Element;
+  private readonly triggerBlurEventBound: () => void;
   public controlName = input.required<string>();
   public customErrors = input<ValidationErrors>();
   public control: AbstractControl | null = null;
@@ -45,6 +46,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
     private elementRef: ElementRef
   ) {
     addIcons({ closeCircle });
+    this.triggerBlurEventBound = this.triggerBlurEvent.bind(this);
   }
 
   public ngOnInit(): void {
@@ -104,7 +106,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
 
   public ngAfterViewInit(): void {
     this.controlElement = this.findControlElement(this.elementRef.nativeElement);
-    this.controlElement?.addEventListener('ionBlur', this.triggerBlurEvent.bind(this));
+    this.controlElement?.addEventListener('ionBlur', this.triggerBlurEventBound);
   }
 
   public ngOnDestroy(): void {
@@ -112,6 +114,6 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
       this.subscription.unsubscribe();
     }
 
-    this.controlElement?.removeEventListener('ionBlur', this.triggerBlurEvent.bind(this));
+    this.controlElement?.removeEventListener('ionBlur', this.triggerBlurEventBound);
   }
 }

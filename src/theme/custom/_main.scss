@@ -36,8 +36,10 @@
 
 /*** Dark ***/
 
-@media (prefers-color-scheme: dark) {
-  p.text-link {
-    color: var(--gray-500);
+:root.ios, :root.md {
+  .dark-mode {
+    p.text-link {
+      color: var(--gray-500);
+    }
   }
 }

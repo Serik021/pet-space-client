@@ -6,16 +6,18 @@ ion-modal.error-modal {
   --box-shadow: 0 5px 10px rgba(0, 0, 0, .4);
 }
 
-@media (prefers-color-scheme: light) {
+:root.ios, :root.md {
   ion-modal.success-modal,
   ion-modal.error-modal {
     --background: var(--light-background);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  ion-modal.success-modal,
-  ion-modal.error-modal {
-    --background: var(--dark-background);
+:root.ios, :root.md {
+  .dark-mode {
+    ion-modal.success-modal,
+    ion-modal.error-modal {
+      --background: var(--dark-background);
+    }
   }
 }

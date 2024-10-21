@@ -12,24 +12,27 @@ ng-otp-input {
   }
 }
 
-@media (prefers-color-scheme: light) {
+:root.ios, :root.md {
   ng-otp-input {
     .ng-otp-input-wrapper {
       .otp-input {
         border: 1px solid var(--gray-200);
         color: var(--gray-600);
+        background-color: var(--input-background-color-light);
       }
     }
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  ng-otp-input {
-    .ng-otp-input-wrapper {
-      .otp-input {
-        border: 1px solid var(--gray-700);
-        color: var(--gray-000);
-        background-color: var(--input-background-color);
+:root.ios, :root.md {
+  .dark-mode {
+    ng-otp-input {
+      .ng-otp-input-wrapper {
+        .otp-input {
+          border: 1px solid var(--gray-700);
+          color: var(--gray-000);
+          background-color: var(--input-background-color-dark);
+        }
       }
     }
   }

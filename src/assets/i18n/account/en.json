@@ -1,3 +1,13 @@
 {
-  "account_title": "Account"
+  "account_title": "Account",
+  "settings_account_title": "Account Information",
+  "settings_account_sub_title": "Access to your personal information",
+  "settings_theme_title": "Theme",
+  "light_theme_title": "Light",
+  "dark_theme_title": "Dark",
+  "system_theme_title": "System",
+  "settings_language_title": "Language",
+  "english_title": "English",
+  "ukrainian_title": "Ukrainian",
+  "settings_logout_button": "Logout"
 }
