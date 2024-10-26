@@ -3,7 +3,7 @@ import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
 import { ModalService } from '@auth/services/modal.service';
 import { StorageService } from '@auth/services/storage/storage.service';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { mockInjectionContext } from '@shared/helpers/mock-injection-context';
 import { ValidationCodePage } from './validation-code.page';

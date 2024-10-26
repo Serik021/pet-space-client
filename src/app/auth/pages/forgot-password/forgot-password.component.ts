@@ -17,7 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/forgot-password-form';
 import { emailPattern } from '@shared/helpers/regexp';
 import { FormUtils } from '@shared/form/form-utils';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { EMAIL_TO_VERIFY_KEY, FORGOT_PASSWORD_EMAIL_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
@@ -56,7 +56,7 @@ export class ForgotPasswordComponent implements OnInit {
     private loadingController: LoadingController,
     private authService: AuthService,
     private storageService: StorageService,
-    private loggerService: LoggerService
+    private logger: LoggerService
   ) {}
 
   public ngOnInit(): void {
@@ -90,7 +90,7 @@ export class ForgotPasswordComponent implements OnInit {
           void this.navController.navigateForward(['/', 'auth', 'forgot-password-verification']);
         },
         error: (error: HttpErrorResponse) => {
-          this.loggerService.httpFatal('Forgot password error: ', error);
+          this.logger.httpFatal('Forgot password error: ', error);
 
           if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
             this.storageService.set(EMAIL_TO_VERIFY_KEY, email);

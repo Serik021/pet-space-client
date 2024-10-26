@@ -7,7 +7,14 @@
   "dark_theme_title": "Dark",
   "system_theme_title": "System",
   "settings_language_title": "Language",
-  "english_title": "English",
-  "ukrainian_title": "Ukrainian",
-  "settings_logout_button": "Logout"
+  "settings_logout_button": "Logout",
+  "profile_title": "Personal Information",
+  "profile_contact_information_title": "Contact Information",
+  "profile_name_label": "Name",
+  "profile_email_label": "Email",
+  "profile_location_title": "Location",
+  "profile_country_label": "Country",
+  "profile_city_label": "City",
+  "autocomplete_search_placeholder": "Search",
+  "autocomplete_no_results_placeholder": "No results"
 }

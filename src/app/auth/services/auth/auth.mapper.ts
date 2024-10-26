@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AuthResponse } from '@auth/models/auth-response.model';
-import { AuthSession } from '@auth/models/auth-session.model';
+import { AuthSession } from '@auth/models/auth-session';
 import { validateSync } from 'class-validator';
 import { mapErrorListToString } from '@shared/helpers/class-validator';
 

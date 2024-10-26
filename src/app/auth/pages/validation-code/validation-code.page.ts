@@ -24,7 +24,7 @@ import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { ModalService } from '@auth/services/modal.service';
 import { ValidationCodePayload } from '@auth/pages/validation-code/validation-code.model';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { VerificationType } from '@shared/enums/verification-type.enum';
 
@@ -55,7 +55,7 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
     private storageService: StorageService,
     private modalService: ModalService,
     private authService: AuthService,
-    private loggerService: LoggerService
+    private logger: LoggerService
   ) {
     addIcons({ closeCircleOutline, closeCircle, checkmarkOutline });
   }
@@ -103,7 +103,7 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
           ]);
         },
         error: (error: HttpErrorResponse) => {
-          this.loggerService.httpFatal('Verification code error: ', error);
+          this.logger.httpFatal('Verification code error: ', error);
 
           if (error.status === 400) {
             this.message.set('validation_code_not_valid');
@@ -123,7 +123,7 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
         next: () => void this.modalService.success([{ key: 'resend_code_message' }]),
-        error: (error: HttpErrorResponse) => this.loggerService.httpFatal('Resend verification code error: ', error),
+        error: (error: HttpErrorResponse) => this.logger.httpFatal('Resend verification code error: ', error),
       });
   }
 }

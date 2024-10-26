@@ -17,8 +17,14 @@ export interface AuthAPI {
   resetPassword: string;
 }
 
+export interface PlacesAPI {
+  countries: string;
+  cities: string;
+}
+
 export interface API {
   auth: AuthAPI;
+  places: PlacesAPI;
 }
 
 export interface FeatureFlags {

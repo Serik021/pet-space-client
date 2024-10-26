@@ -1,5 +1,5 @@
 import { ControlContainer } from '@angular/forms';
-import { Provider } from '@angular/core';
+import { ChangeDetectorRef, Provider } from '@angular/core';
 import { MockService } from 'ng-mocks';
 import { mockInjectionContext } from '@shared/helpers/mock-injection-context';
 import { InputComponent } from './input.component';
@@ -12,7 +12,7 @@ describe('InputComponent', () => {
     const context = mockInjectionContext(providers);
 
     context(() => {
-      component = new InputComponent(MockService(ControlContainer));
+      component = new InputComponent(MockService(ControlContainer), MockService(ChangeDetectorRef));
     });
   });
 

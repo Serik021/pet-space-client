@@ -13,7 +13,7 @@ import {
 import { addIcons } from 'ionicons';
 import { checkmarkOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
@@ -58,7 +58,7 @@ export class RegisterPage implements OnInit {
     private authService: AuthService,
     private loadingController: LoadingController,
     private fb: FormBuilder,
-    private loggerService: LoggerService,
+    private logger: LoggerService,
     private navController: NavController,
     private storageService: StorageService,
     private modalService: ModalService
@@ -103,7 +103,7 @@ export class RegisterPage implements OnInit {
           this.navController.navigateForward(['/', 'auth', 'validation-code']);
         },
         error: (error: HttpErrorResponse) => {
-          this.loggerService.httpFatal('Registration error: ', error);
+          this.logger.httpFatal('Registration error: ', error);
 
           if (error.status === 400) {
             const message: string = error.error?.metadata?.message;

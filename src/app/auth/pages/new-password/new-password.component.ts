@@ -18,7 +18,7 @@ import { passwordPattern } from '@shared/helpers/regexp';
 import { passwordMatchValidator } from '@shared/form/validators';
 import { FormUtils } from '@shared/form/form-utils';
 import { ResetPasswordPayload } from '@auth/models/auth.model';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@auth/services/storage/storage-keys';
 import { Utils } from '@shared/helpers/utils';

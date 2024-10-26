@@ -7,7 +7,14 @@
   "dark_theme_title": "Темне",
   "system_theme_title": "Як у системі",
   "settings_language_title": "Мова",
-  "english_title": "Англійська",
-  "ukrainian_title": "Українська",
-  "settings_logout_button": "Вийти"
+  "settings_logout_button": "Вийти",
+  "profile_title": "Персональна інформація",
+  "profile_contact_information_title": "Контактна інформація",
+  "profile_name_label": "Імʼя",
+  "profile_email_label": "Email",
+  "profile_location_title": "Розташування",
+  "profile_country_label": "Країна",
+  "profile_city_label": "Місто",
+  "autocomplete_search_placeholder": "Пошук",
+  "autocomplete_no_results_placeholder": "Немає результатів"
 }

@@ -1,0 +1,104 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <header>
+        <div class="right-slot">
+          <ion-back-button default-href="/tabs/account" icon="assets/icons/back.svg"></ion-back-button>
+        </div>
+        <div class="title-wrapper">
+          <h4 class="ion-no-margin">{{ 'profile_title' | translate }}</h4>
+        </div>
+        <div class="left-slot">
+          @if (!editMode) {
+            <ion-icon name="create-outline" (click)="enableEditMode()"></ion-icon>
+          } @else {
+            <ion-icon name="checkmark-outline" (click)="save()"></ion-icon>
+          }
+        </div>
+      </header>
+    </ion-title>
+  </ion-toolbar>
+  <div class="border"></div>
+</ion-header>
+<ion-content class="ion-padding">
+  <form [formGroup]="accountInformationForm">
+    <div class="block profile-wrapper ion-margin-bottom">
+      <img src="assets/images/avatar.svg" alt="profile" />
+    </div>
+
+    <div class="block ion-margin-bottom">
+      <p class="text text--lg text--semibold title">{{ 'profile_contact_information_title' | translate }}</p>
+      <div class="list">
+        <div class="list-item">
+          <svg-icon [class.edit-mode]="editMode" src="assets/icons/user.svg"></svg-icon>
+          @if (editMode) {
+            <app-input type="text" [label]="'profile_name_label' | translate" formControlName="name" />
+          } @else {
+            <div class="text-wrapper">
+              <p class="text text--lg text--semibold">{{ 'profile_name_label' | translate }}</p>
+              <p class="text text--sub">{{ accountInformationForm.value?.name }}</p>
+            </div>
+          }
+        </div>
+        <div class="list-item">
+          <svg-icon [class.edit-mode]="editMode" src="assets/icons/email.svg"></svg-icon>
+          @if (editMode) {
+            <app-input type="email" [label]="'profile_email_label' | translate" formControlName="email" />
+          } @else {
+            <div class="text-wrapper">
+              <p class="text text--lg text--semibold">{{ 'profile_email_label' | translate }}</p>
+              <p class="text text--sub">{{ accountInformationForm.value?.email }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="text text--lg text--semibold title">{{ 'profile_location_title' | translate }}</p>
+      <div class="list">
+        <div class="list-item">
+          <svg-icon [class.edit-mode]="editMode" src="assets/icons/world-map.svg"></svg-icon>
+          @if (editMode) {
+            <ng-container formGroupName="country">
+              <app-input
+                type="text"
+                [label]="'profile_country_label' | translate"
+                formControlName="name"
+                [enableBackdrop]="true"
+                (click)="openCountryAutocomplete()" />
+            </ng-container>
+          } @else {
+            <div class="text-wrapper">
+              <p class="text text--lg text--semibold">{{ 'profile_country_label' | translate }}</p>
+
+              @if (accountInformationForm.value?.country?.name) {
+                <p class="text text--sub">{{ accountInformationForm.value?.country?.name }}</p>
+              }
+            </div>
+          }
+        </div>
+        <div class="list-item">
+          <svg-icon [class.edit-mode]="editMode" src="assets/icons/city.svg"></svg-icon>
+          @if (editMode) {
+            <ng-container formGroupName="city">
+              <app-input
+                type="text"
+                [label]="'profile_city_label' | translate"
+                formControlName="name"
+                [enableBackdrop]="true"
+                (click)="openCityAutocomplete()" />
+            </ng-container>
+          } @else {
+            <div class="text-wrapper">
+              <p class="text text--lg text--semibold">{{ 'profile_city_label' | translate }}</p>
+              @if (accountInformationForm.value?.city?.name) {
+                <p class="text text--sub">{{ accountInformationForm.value?.city?.name }}</p>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </form>
+</ion-content>

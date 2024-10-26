@@ -1,4 +1,7 @@
 ion-header {
+  padding-inline-start: 8px;
+  padding-inline-end: 8px;
+
   &.header-md {
     box-shadow: none;
   }
@@ -27,11 +30,21 @@ header {
     align-items: center;
   }
 
+  .left-slot {
+    justify-self: flex-end;
+  }
+
   .title-wrapper {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+  }
+
+  ion-icon {
+    font-size: 1.5rem;
+    color: var(--header-icon-color);
+    margin-top: -2px;
   }
 }
 

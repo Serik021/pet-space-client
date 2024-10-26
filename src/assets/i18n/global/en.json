@@ -13,5 +13,7 @@
   "form_field_max": "The field value should be not more than {{max}}",
   "internal_server_error": "Internal server error",
   "something_went_wrong": "Something went wrong",
-  "forbidden_access": "Forbidden access"
+  "forbidden_access": "Forbidden access",
+  "english_title": "English",
+  "ukrainian_title": "Українська"
 }

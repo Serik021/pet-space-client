@@ -1,7 +1,7 @@
 import { FormBuilder } from '@angular/forms';
 import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { LoginPage } from './login.page';

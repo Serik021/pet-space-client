@@ -2,6 +2,7 @@
   display: block;
   width: 100%;
   margin: 0 0 .75rem;
+  position: relative;
 }
 
 ion-item::part(native) {
@@ -27,7 +28,7 @@ ion-input {
 }
 
 :host {
-  background-color: var(--light-background);
+  background-color: transparent;
 
   ion-input {
     border-color: var(--gray-200);
@@ -40,7 +41,7 @@ ion-input {
 }
 
 :host-context(.dark-mode) {
-  background-color: var(--dark-background);
+  background-color: transparent;
 
   ion-input {
     border-color: var(--gray-700);

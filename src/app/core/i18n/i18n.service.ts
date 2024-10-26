@@ -22,7 +22,7 @@ export class I18nService {
 
   constructor(
     private http: HttpClient,
-    private loggerService: LoggerService,
+    private logger: LoggerService,
     private translateService: TranslateService,
     private storageService: StorageService
   ) {
@@ -67,7 +67,7 @@ export class I18nService {
           this.loadedSources.set(translationsKey, translations);
         }),
         catchError(error => {
-          this.loggerService.error(`Translations with path ${path} failed to load`, error);
+          this.logger.error(`Translations with path ${path} failed to load`, error);
           return EMPTY;
         })
       );

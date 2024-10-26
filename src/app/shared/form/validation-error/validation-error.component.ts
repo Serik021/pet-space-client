@@ -8,9 +8,10 @@ import {
   OnInit,
   signal,
   AfterViewInit,
+  Signal,
 } from '@angular/core';
 import { AbstractControl, FormGroupDirective, ValidationErrors } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
+import { IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { closeCircle } from 'ionicons/icons';
 import { merge, Subject, Subscription } from 'rxjs';
@@ -26,7 +27,7 @@ import { collapse } from '@shared/animations';
   styleUrls: ['./validation-error.component.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonicModule, TranslateModule],
+  imports: [IonIcon, TranslateModule],
   animations: [collapse],
 })
 export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewInit {
@@ -36,6 +37,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
   private controlElement?: Element;
   private readonly triggerBlurEventBound: () => void;
   public controlName = input.required<string>();
+  public fullControlName!: Signal<string>;
   public customErrors = input<ValidationErrors>();
   public control: AbstractControl | null = null;
   public readonly errors = inject(FORM_ERRORS);
@@ -51,7 +53,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
 
   public ngOnInit(): void {
     if (this.formGroupDirective) {
-      this.control = this.formGroupDirective.control.get(this.controlName());
+      this.control = this.formGroupDirective.form.get(this.fullControlName());
 
       if (this.control) {
         this.subscription = merge(

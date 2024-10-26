@@ -8,4 +8,8 @@
   [label]="label()"
   [labelPlacement]="'floating'"
   [placeholder]="placeholder()"
-  [disabled]="disabled" />
+  [disabled]="disabled()" />
+
+@if (enableBackdrop()) {
+  <div class="backdrop"></div>
+}

@@ -1,46 +1,55 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <header>
+        <div class="right-slot"></div>
+        <div class="title-wrapper">
+          <h4 class="ion-no-margin">{{ 'account_title' | translate }}</h4>
+        </div>
+        <div class="left-slot"></div>
+      </header>
+    </ion-title>
+  </ion-toolbar>
+  <div class="border"></div>
+</ion-header>
 <ion-content [fullscreen]="true" class="ion-padding">
-  <div class="content safe-area-content">
-    <div class="profile-wrapper">
-      <ion-img src="assets/images/avatar.svg" alt="profile"></ion-img>
-      <div class="user-name">
-        <p class="text text--semibold">Ester Howard</p>
-        <p class="text">esther.howard&#64;gmail.com</p>
+  <div class="content">
+    <img src="assets/images/rb_1661.png" alt="account-info" />
+    <div class="bottom-container">
+      <div class="settings-list-wrapper">
+        <div class="settings-option" routerLink="/tabs/account/profile">
+          <ion-img src="assets/icons/user-information.png" alt="user-information"></ion-img>
+          <div>
+            <p class="text text--semibold">{{ 'settings_account_title' | translate }}</p>
+            <p class="text text--sm">{{ 'settings_account_sub_title' | translate }}</p>
+          </div>
+        </div>
+
+        <div class="border"></div>
+
+        <div class="settings-option" (click)="presentLanguageOptions()">
+          <ion-img src="assets/icons/language.svg" alt="language"></ion-img>
+          <div>
+            <p class="text text--semibold">{{ 'settings_language_title' | translate }}</p>
+            <p class="text text--sm">{{ selectedLanguage() | translate }}</p>
+          </div>
+        </div>
+
+        <div class="border"></div>
+
+        <div class="settings-option" (click)="presentThemeOptions()">
+          <ion-img src="assets/icons/theme-mode.svg" alt="theme-mode"></ion-img>
+          <div>
+            <p class="text text--semibold">{{ 'settings_theme_title' | translate }}</p>
+            <p class="text text--sm">{{ selectedTheme() | translate }}</p>
+          </div>
+        </div>
       </div>
+
+      <ion-button fill="outline" expand="block" color="danger" (click)="logout()">
+        <ion-icon slot="start" name="exit-outline"></ion-icon>
+        {{ 'settings_logout_button' | translate }}
+      </ion-button>
     </div>
-
-    <div class="settings-list-wrapper">
-      <div class="settings-option">
-        <ion-img src="assets/icons/user-information.png" alt="user-information"></ion-img>
-        <div>
-          <p class="text text--semibold">{{ 'settings_account_title' | translate }}</p>
-          <p class="text text--sm">{{ 'settings_account_sub_title' | translate }}</p>
-        </div>
-      </div>
-
-      <div class="border"></div>
-
-      <div class="settings-option" (click)="presentLanguageOptions()">
-        <ion-img src="assets/icons/language.svg" alt="language"></ion-img>
-        <div>
-          <p class="text text--semibold">{{ 'settings_language_title' | translate }}</p>
-          <p class="text text--sm">{{ selectedLanguage() | translate }}</p>
-        </div>
-      </div>
-
-      <div class="border"></div>
-
-      <div class="settings-option" (click)="presentThemeOptions()">
-        <ion-img src="assets/icons/theme-mode.svg" alt="theme-mode"></ion-img>
-        <div>
-          <p class="text text--semibold">{{ 'settings_theme_title' | translate }}</p>
-          <p class="text text--sm">{{ selectedTheme() | translate }}</p>
-        </div>
-      </div>
-    </div>
-
-    <ion-button fill="outline" expand="block" color="danger" (click)="logout()">
-      <ion-icon slot="start" name="exit-outline"></ion-icon>
-      {{ 'settings_logout_button' | translate }}
-    </ion-button>
   </div>
 </ion-content>

@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 import {
   ActionSheetController,
+  IonBackButton,
   IonButton,
   IonContent,
   IonHeader,
@@ -16,7 +18,7 @@ import { addIcons } from 'ionicons';
 import { exitOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
 import { ThemeService } from '@auth/services/theme.service';
@@ -37,7 +39,18 @@ interface LanguagePayload {
   styleUrls: ['account.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, TranslateModule, IonImg, IonButton, IonIcon],
+  imports: [
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    TranslateModule,
+    IonImg,
+    IonButton,
+    IonIcon,
+    RouterLink,
+    IonBackButton,
+  ],
 })
 export class AccountPage {
   public selectedTheme = this.themeService.selectedThemeTitle;
@@ -46,7 +59,7 @@ export class AccountPage {
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
-    private loggerService: LoggerService,
+    private logger: LoggerService,
     private actionSheetCtrl: ActionSheetController,
     private themeService: ThemeService,
     private i18nService: I18nService
@@ -62,7 +75,7 @@ export class AccountPage {
       .logout()
       .pipe(finalize(async () => await loading.dismiss()))
       .subscribe({
-        error: (error: HttpErrorResponse) => this.loggerService.httpFatal('Unable to logout: ', error),
+        error: (error: HttpErrorResponse) => this.logger.httpFatal('Unable to logout: ', error),
       });
   }
 

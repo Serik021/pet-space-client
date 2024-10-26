@@ -2,10 +2,10 @@ import { MissingTranslationHandler, MissingTranslationHandlerParams } from '@ngx
 import { LoggerService } from '@core/logger/logger.service';
 
 export class CustomMissingTranslationHandler implements MissingTranslationHandler {
-  constructor(private loggerService: LoggerService) {}
+  constructor(private logger: LoggerService) {}
 
   public handle(params: MissingTranslationHandlerParams): string {
-    this.loggerService.warn(`Missing translation for key: ${params.key}`);
+    this.logger.warn(`Missing translation for key: ${params.key}`);
 
     return params.key;
   }

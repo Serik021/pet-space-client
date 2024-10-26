@@ -12,4 +12,8 @@ export const apiLinks = (baseUrl: string): API => ({
     forgotPassword: baseUrl + '/auth/forgot-password',
     resetPassword: baseUrl + '/auth/reset-password',
   },
+  places: {
+    countries: baseUrl + '/places/countries',
+    cities: baseUrl + '/places/cities',
+  },
 });

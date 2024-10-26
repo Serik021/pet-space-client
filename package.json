@@ -41,6 +41,7 @@
     "@ionic/storage-angular": "4.0.0",
     "@ngx-translate/core": "^15.0.0",
     "@ngx-translate/http-loader": "^8.0.0",
+    "angular-svg-icon": "^18.0.2",
     "class-validator": "0.14.1",
     "ionicons": "7.4.0",
     "ng-mocks": "14.13.1",

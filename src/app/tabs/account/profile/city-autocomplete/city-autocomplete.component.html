@@ -1,0 +1,38 @@
+<ion-content>
+  <div class="searchbar">
+    <ion-searchbar
+      [placeholder]="'autocomplete_search_placeholder' | translate"
+      showClearButton="never"
+      debounce="500"
+      (ionFocus)="disablePreventBlur = false"
+      (ionInput)="handleInput($event)"
+      (ionBlur)="preventBlur($event)" />
+    <div class="icon-wrapper" (click)="dismiss()">
+      <ion-icon name="close-outline"></ion-icon>
+    </div>
+  </div>
+
+  <ion-list>
+    @if (cities$ | async; as cities) {
+      @for (city of cities; track city.id) {
+        <ion-item (click)="dismiss(city)">
+          <ion-avatar slot="start">
+            <svg-icon src="assets/icons/world-map.svg"></svg-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ city.name }}</h2>
+
+            @if (city.name !== city.fullName) {
+              <p class="text--sub">{{ city.fullName }}</p>
+            }
+          </ion-label>
+        </ion-item>
+      } @empty {
+        <div class="empty">
+          <svg-icon src="assets/icons/open-box.svg"></svg-icon>
+          <div>{{ 'autocomplete_no_results_placeholder' | translate }}</div>
+        </div>
+      }
+    }
+  </ion-list>
+</ion-content>

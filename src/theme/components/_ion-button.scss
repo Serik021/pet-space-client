@@ -3,9 +3,12 @@ ion-button {
 }
 
 ion-back-button {
-  --background: url('/assets/icons/back.svg') no-repeat 1rem;
-  --background-size: contain;
   --color: transparent;
+  --icon-font-size: 1.35rem;
+
+  &::part(icon) {
+    padding-left: 3px;
+  }
 }
 
 .link {

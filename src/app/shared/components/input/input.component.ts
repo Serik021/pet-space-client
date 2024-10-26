@@ -1,7 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input, OnInit, signal } from '@angular/core';
-import { AbstractControl, ControlContainer, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { NgClass } from '@angular/common';
-import { IonInput, IonItem, IonLabel } from '@ionic/angular/standalone';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  computed,
+  forwardRef,
+  input,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IonInput } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-input',
@@ -16,25 +24,29 @@ import { IonInput, IonItem, IonLabel } from '@ionic/angular/standalone';
       multi: true,
     },
   ],
-  imports: [IonItem, IonLabel, IonInput, NgClass],
+  imports: [IonInput],
 })
-export class InputComponent implements OnInit {
+export class InputComponent implements ControlValueAccessor, OnInit {
   public label = input<string>();
   public placeholder = input<string>();
   public type = input<string>('text');
   public inputType = signal<string | null>(null);
+  public disabled = signal<boolean>(false);
   public computedType = computed(() => (this.inputType() ? this.inputType() : this.type()));
   public clearOnEdit = input<boolean>(false);
   public formControlName = input<string>();
+  public enableBackdrop = input<boolean>(false);
 
   public value: string = '';
-  public disabled: boolean = false;
 
   public onTouched: () => void = () => {};
   private onChange: (value: string) => void = () => {};
   private control?: AbstractControl | null;
 
-  constructor(private controlContainer: ControlContainer) {}
+  constructor(
+    private controlContainer: ControlContainer,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   public ngOnInit(): void {
     const formControlName = this.formControlName();
@@ -46,6 +58,7 @@ export class InputComponent implements OnInit {
 
   public writeValue(value: string): void {
     this.value = value;
+    this.cdr.markForCheck();
   }
 
   public registerOnChange(fn: (value: string) => void): void {
@@ -57,7 +70,8 @@ export class InputComponent implements OnInit {
   }
 
   public setDisabledState(isDisabled: boolean): void {
-    this.disabled = isDisabled;
+    this.disabled.set(isDisabled);
+    this.cdr.markForCheck();
   }
 
   public onInput(event: Event): void {

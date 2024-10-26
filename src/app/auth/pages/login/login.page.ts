@@ -15,7 +15,7 @@ import {
 import { addIcons } from 'ionicons';
 import { logoApple, logoGoogle } from 'ionicons/icons';
 import { finalize, Subscription } from 'rxjs';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
@@ -60,7 +60,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
     private loadingController: LoadingController,
     private navController: NavController,
     private fb: FormBuilder,
-    private loggerService: LoggerService,
+    private logger: LoggerService,
     private storageService: StorageService
   ) {
     addIcons({ logoGoogle, logoApple });
@@ -123,7 +123,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
       .subscribe({
         next: () => this.navController.navigateRoot(['/', 'tabs', 'account']),
         error: (error: HttpErrorResponse) => {
-          this.loggerService.httpFatal('Unable to login: ', error);
+          this.logger.httpFatal('Unable to login: ', error);
 
           if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
             this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);

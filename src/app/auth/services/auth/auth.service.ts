@@ -4,9 +4,9 @@ import { NavController } from '@ionic/angular/standalone';
 import { BehaviorSubject, catchError, finalize, from, Observable, switchMap, throwError } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { environment } from '@environment';
-import { AuthSession } from '@auth/models/auth-session.model';
+import { AuthSession } from '@auth/models/auth-session';
 import { AuthResponse } from '@auth/models/auth-response.model';
-import { AuthMapper } from '@auth/auth.mapper';
+import { AuthMapper } from '@auth/services/auth/auth.mapper';
 import { LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { UnauthorizedService } from '@core/services/unauthorized.service';
@@ -25,7 +25,7 @@ export class AuthService {
   constructor(
     private http: HttpClient,
     private authMapper: AuthMapper,
-    private loggerService: LoggerService,
+    private logger: LoggerService,
     private unauthorizedService: UnauthorizedService,
     private storageService: StorageService,
     private navController: NavController
@@ -73,9 +73,7 @@ export class AuthService {
       catchError(error => {
         const message = 'Unable to refresh token: ';
 
-        error instanceof HttpErrorResponse
-          ? this.loggerService.httpFatal(message, error)
-          : this.loggerService.fatal(message, error);
+        error instanceof HttpErrorResponse ? this.logger.httpFatal(message, error) : this.logger.fatal(message, error);
 
         this.setAuthState(null, true);
         return throwError(() => error);

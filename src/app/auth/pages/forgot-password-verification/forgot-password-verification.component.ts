@@ -26,7 +26,7 @@ import { collapse } from '@shared/animations';
 import { ValidationCodePayload } from '@auth/pages/validation-code/validation-code.model';
 import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
-import { AuthService } from '@auth/services/auth.service';
+import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { ModalService } from '@auth/services/modal.service';
 import { VerificationType } from '@shared/enums/verification-type.enum';
@@ -62,7 +62,7 @@ export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter
     private loadingController: LoadingController,
     private storageService: StorageService,
     private authService: AuthService,
-    private loggerService: LoggerService,
+    private logger: LoggerService,
     private modalService: ModalService
   ) {
     addIcons({ closeCircle });
@@ -106,7 +106,7 @@ export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter
           void this.navController.navigateForward(['/', 'auth', 'new-password']);
         },
         error: (error: HttpErrorResponse) => {
-          this.loggerService.httpFatal('Forgot password verification code error: ', error);
+          this.logger.httpFatal('Forgot password verification code error: ', error);
 
           if (error.status === 400) {
             this.message.set('forgot_password_validation_code_not_valid');
@@ -127,7 +127,7 @@ export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter
       .subscribe({
         next: () => void this.modalService.success([{ key: 'forgot_password_verification_resend_code_message' }]),
         error: (error: HttpErrorResponse) =>
-          this.loggerService.httpFatal('Forgot password verification resend code error: ', error),
+          this.logger.httpFatal('Forgot password verification resend code error: ', error),
       });
   }
 }

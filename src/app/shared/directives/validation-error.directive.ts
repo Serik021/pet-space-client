@@ -1,5 +1,5 @@
-import { ElementRef, OnInit, Directive, ViewContainerRef, input } from '@angular/core';
-import { ValidationErrors } from '@angular/forms';
+import { ElementRef, OnInit, Directive, ViewContainerRef, input, inject, computed } from '@angular/core';
+import { ControlContainer, ValidationErrors } from '@angular/forms';
 import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 
 @Directive({
@@ -11,6 +11,12 @@ export class ValidationErrorDirective implements OnInit {
   public formControlName = input.required<string>();
   public customErrors = input<ValidationErrors>();
   public useHostContainer = input<boolean>(false);
+  private controlContainer = inject(ControlContainer);
+  private controlName = computed(() => {
+    return this.controlContainer.name
+      ? this.controlContainer.name + '.' + this.formControlName()
+      : this.formControlName();
+  });
 
   constructor(
     private elementRef: ElementRef,
@@ -25,6 +31,7 @@ export class ValidationErrorDirective implements OnInit {
     const componentRef = this.vcr.createComponent(ValidationErrorComponent);
 
     componentRef.instance.controlName = this.formControlName;
+    componentRef.instance.fullControlName = this.controlName;
     componentRef.instance.customErrors = this.customErrors;
 
     if (!this.useHostContainer()) {

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { I18nResolver } from '@core/i18n/i18n.resolver';
+import { accountProviders } from '@tabs/account/account.providers';
 import { TabsPage } from './tabs.page';
 
 export const routes: Routes = [
@@ -9,11 +10,12 @@ export const routes: Routes = [
     children: [
       {
         path: 'account',
-        loadComponent: () => import('./account/account.page').then(m => m.AccountPage),
+        loadChildren: () => import('./account/account.routes').then(m => m.routes),
         resolve: { i18n: I18nResolver },
         data: {
           i18nSourceName: 'account',
         },
+        providers: accountProviders,
       },
       {
         path: 'pet',

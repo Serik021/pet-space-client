@@ -13,5 +13,7 @@
   "form_field_max": "Значення не повинне бути більше ніж {{max}}",
   "internal_server_error": "Помилка сервера",
   "something_went_wrong": "От халепа, щось пішло не так",
-  "forbidden_access": "Доступ заборонено"
+  "forbidden_access": "Доступ заборонено",
+  "english_title": "English",
+  "ukrainian_title": "Українська"
 }
