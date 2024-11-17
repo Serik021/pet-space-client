@@ -7,6 +7,7 @@ export interface CustomValidationErrors {
   pattern: () => string;
   authError: () => string;
   notMatch: () => string;
+  invalidPhoneNumber: () => string;
   min: (args: { min: number }) => string;
   max: (args: { max: number }) => string;
 }
@@ -17,6 +18,7 @@ const defaultErrors = (translate: TranslateService): CustomValidationErrors => (
   minlength: ({ requiredLength }) => translate.instant('form_field_min_length', { requiredLength }),
   authError: () => translate.instant('auth_error'),
   notMatch: () => translate.instant('passwords_not_match'),
+  invalidPhoneNumber: () => translate.instant('invalid_phone_number'),
   min: ({ min }) => translate.instant('form_field_min', { min }),
   max: ({ max }) => translate.instant('form_field_max', { max }),
 });

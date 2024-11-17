@@ -1,0 +1,38 @@
+<app-stepper #stepper>
+  <app-step title="create_profile_photo_title">
+    <ng-template>
+      <div class="photo-container ion-margin-vertical" [formGroup]="photoForm">
+        <div class="circle circle-outer">
+          <div class="circle">
+            <app-photo [formGroup]="photoForm" [editMode]="true"></app-photo>
+          </div>
+        </div>
+      </div>
+      <div class="navigation-buttons">
+        <ion-button fill="outline" expand="block" size="large" (click)="stepper.nextStep()">
+          {{ 'create_profile_continue_btn' | translate }}
+        </ion-button>
+      </div>
+    </ng-template>
+  </app-step>
+  <app-step title="create_profile_contact_information_title">
+    <ng-template>
+      <app-contact-information [formGroup]="contactInformationForm" [editMode]="true" />
+      <div class="navigation-buttons">
+        <ion-button fill="outline" expand="block" size="large" (click)="nextStep(contactInformationForm)">
+          {{ 'create_profile_continue_btn' | translate }}
+        </ion-button>
+      </div>
+    </ng-template>
+  </app-step>
+  <app-step title="create_profile_location_title">
+    <ng-template>
+      <app-location [formGroup]="locationForm" [editMode]="true" />
+      <div class="navigation-buttons">
+        <ion-button fill="outline" expand="block" size="large" (click)="createProfile(locationForm)">
+          {{ 'create_profile_create_profile_btn' | translate }}
+        </ion-button>
+      </div>
+    </ng-template>
+  </app-step>
+</app-stepper>

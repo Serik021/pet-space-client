@@ -1,0 +1,126 @@
+@if (isLoading()) {
+  <ng-container *ngTemplateOutlet="contactInformationLoadingBlock"></ng-container>
+} @else {
+  <div class="block" [formGroup]="formGroup()">
+    <p class="text text--lg text--semibold title">{{ 'profile_contact_information_title' | translate }}</p>
+    <div class="list">
+      <div class="list-item">
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/user.svg" />
+        @if (editMode()) {
+          <div class="list-item-split">
+            <app-input
+              type="text"
+              [label]="'profile_first_name_label' | translate"
+              formControlName="firstName"
+              [customErrors]="validationMessages.firstName" />
+            <app-input
+              type="text"
+              [label]="'profile_last_name_label' | translate"
+              formControlName="lastName"
+              [customErrors]="validationMessages.lastName" />
+          </div>
+        } @else {
+          <div class="text-wrapper">
+            <p class="text text text--semibold">{{ 'profile_first_name_label' | translate }}</p>
+            @if (formGroup().value?.firstName) {
+              <p class="text text--sm text--sub">
+                {{ formGroup().value?.firstName }} {{ formGroup().value?.lastName }}
+              </p>
+            }
+          </div>
+        }
+      </div>
+      <div class="list-item">
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/email.svg"></svg-icon>
+        @if (editMode()) {
+          <app-input
+            type="email"
+            [label]="'profile_email_label' | translate"
+            formControlName="email"
+            [customErrors]="validationMessages.email" />
+        } @else {
+          <div class="text-wrapper">
+            <p class="text text text--semibold">{{ 'profile_email_label' | translate }}</p>
+            @if (formGroup().getRawValue()?.email) {
+              <p class="text text--sm text--sub">{{ formGroup().getRawValue()?.email }}</p>
+            }
+          </div>
+        }
+      </div>
+      <div class="list-item">
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/phone.svg"></svg-icon>
+        @if (editMode()) {
+          <app-phone-input
+            type="text"
+            [label]="'profile_phone_number_label' | translate"
+            formControlName="phoneNumber"
+            [selectedCountryCode]="formGroup().controls.countryCode.value"
+            (countryCode)="setCountryCode($event)"
+            [customErrors]="validationMessages.phoneNumber" />
+        } @else {
+          <div class="text-wrapper">
+            <p class="text text--semibold">{{ 'profile_phone_number_label' | translate }}</p>
+            @if (formGroup().value?.phoneNumber) {
+              <p class="text text--sm text--sub">{{ formGroup().value?.phoneNumber }}</p>
+            }
+          </div>
+        }
+      </div>
+      <div class="list-item">
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/date.svg" />
+        @if (editMode()) {
+          <app-datetime
+            formControlName="dateOfBirth"
+            [presentation]="'date'"
+            [preferWheel]="true"
+            [customErrors]="validationMessages.dateOfBirth" />
+        } @else {
+          <div class="text-wrapper">
+            <p class="text text--semibold">{{ 'profile_birthday_label' | translate }}</p>
+            @if (formGroup().value?.dateOfBirth) {
+              <p class="text text--sm text--sub">
+                {{ formGroup().value?.dateOfBirth | isoDate }}
+              </p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<ng-template #contactInformationLoadingBlock>
+  <div class="block">
+    <ion-skeleton-text [animated]="true" class="skeleton--title" />
+    <div class="list">
+      <div class="list-item">
+        <ion-skeleton-text [animated]="true" class="skeleton--icon" />
+        <div class="text-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--text1" />
+          <ion-skeleton-text [animated]="true" class="skeleton--text2" />
+        </div>
+      </div>
+      <div class="list-item">
+        <ion-skeleton-text [animated]="true" class="skeleton--icon" />
+        <div class="text-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--text1" />
+          <ion-skeleton-text [animated]="true" class="skeleton--text2" />
+        </div>
+      </div>
+      <div class="list-item">
+        <ion-skeleton-text [animated]="true" class="skeleton--icon" />
+        <div class="text-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--text1" />
+          <ion-skeleton-text [animated]="true" class="skeleton--text2" />
+        </div>
+      </div>
+      <div class="list-item">
+        <ion-skeleton-text [animated]="true" class="skeleton--icon" />
+        <div class="text-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--text1" />
+          <ion-skeleton-text [animated]="true" class="skeleton--text2" />
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

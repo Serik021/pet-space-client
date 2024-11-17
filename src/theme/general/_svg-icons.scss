@@ -1,5 +1,5 @@
 :root.ios, :root.md {
-  svg-icon {
+  svg-icon.default {
     * {
       fill: var(--gray-500)
     }
@@ -8,7 +8,7 @@
 
 :root.ios, :root.md {
   .dark-mode {
-    svg-icon {
+    svg-icon.default {
       * {
         fill: var(--ion-text-color)
       }

@@ -1,0 +1,15 @@
+<ion-datetime-button datetime="datetime"></ion-datetime-button>
+
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime
+      id="datetime"
+      [value]="value"
+      [presentation]="presentation()"
+      [preferWheel]="preferWheel()"
+      [disabled]="disabledState()"
+      [locale]="localCode()"
+      (ionChange)="changeInput($event)"
+      (ionBlur)="onTouched(); validate()" />
+  </ng-template>
+</ion-modal>

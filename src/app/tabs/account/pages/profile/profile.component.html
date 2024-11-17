@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <header>
+        <div class="right-slot">
+          <ion-back-button default-href="/tabs/account" icon="assets/icons/back.svg"></ion-back-button>
+        </div>
+        <div class="title-wrapper">
+          <h4 class="ion-no-margin">{{ 'profile_title' | translate }}</h4>
+        </div>
+        @if (!isLoading()) {
+          <div class="left-slot">
+            @if (!editMode()) {
+              <ion-icon name="create-outline" (click)="enableEditMode()"></ion-icon>
+            } @else {
+              <ion-icon name="checkmark-outline" (click)="updateUserProfile()"></ion-icon>
+            }
+          </div>
+        }
+      </header>
+    </ion-title>
+  </ion-toolbar>
+  <div class="border"></div>
+</ion-header>
+<ion-content class="ion-padding">
+  <form [formGroup]="accountInformationForm">
+    <div class="block profile-wrapper ion-margin-bottom">
+      <app-photo [formGroup]="accountInformationForm" [editMode]="editMode()" [isLoading]="isLoading()"></app-photo>
+    </div>
+
+    <app-contact-information
+      [formGroup]="accountInformationForm"
+      [editMode]="editMode()"
+      [isLoading]="isLoading()"
+      class="margin-bottom" />
+
+    <app-location [formGroup]="accountInformationForm" [editMode]="editMode()" [isLoading]="isLoading()" />
+  </form>
+</ion-content>

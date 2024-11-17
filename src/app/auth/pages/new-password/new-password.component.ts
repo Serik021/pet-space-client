@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {
   IonBackButton,
   IonButton,
@@ -14,7 +14,6 @@ import { finalize } from 'rxjs';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/new-password.form';
-import { passwordPattern } from '@shared/helpers/regexp';
 import { passwordMatchValidator } from '@shared/form/validators';
 import { FormUtils } from '@shared/form/form-utils';
 import { ResetPasswordPayload } from '@auth/models/auth.model';
@@ -25,6 +24,7 @@ import { Utils } from '@shared/helpers/utils';
 import { ModalService } from '@auth/services/modal.service';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
+import { NewPasswordControls } from '@auth/form-controls/new-password.controls';
 
 @Component({
   selector: 'app-new-password',
@@ -53,7 +53,6 @@ export class NewPasswordComponent implements OnInit {
   public readonly routeAnimationDuration = 200;
 
   constructor(
-    private fb: FormBuilder,
     private loadingController: LoadingController,
     private authService: AuthService,
     private storageService: StorageService,
@@ -66,13 +65,7 @@ export class NewPasswordComponent implements OnInit {
   }
 
   private buildForm(): void {
-    this.newPasswordForm = this.fb.group(
-      {
-        password: [null, [Validators.required, Validators.pattern(passwordPattern)]],
-        confirmPassword: [null, [Validators.required]],
-      },
-      { validators: passwordMatchValidator() }
-    );
+    this.newPasswordForm = FormUtils.buildForm(NewPasswordControls, { validators: passwordMatchValidator() });
   }
 
   public async setNewPassword(): Promise<void> {

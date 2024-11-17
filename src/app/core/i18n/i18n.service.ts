@@ -9,12 +9,14 @@ import { TranslateHttpLoader } from '@core/i18n/translate-http-loader';
 import { Device } from '@capacitor/device';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { LANGUAGE } from '@auth/services/storage/storage-keys';
+import { LocaleCode, LocaleCodes } from '@shared/enums/locale-code';
 
 @Injectable({
   providedIn: 'root',
 })
 export class I18nService {
   public selectedLanguageTitle = signal(LanguageTitle[Language.en]);
+  public localCode = signal(LocaleCode.EN);
   private supportedLanguages: Language[] = [Language.en, Language.uk];
   private currentLanguageSubject = new BehaviorSubject<Language>(Language.en);
   private sourceNames = new Set<string>();
@@ -90,6 +92,7 @@ export class I18nService {
 
   public use(language: Language): void {
     this.selectedLanguageTitle.set(LanguageTitle[language]);
+    this.localCode.set(LocaleCodes[language]);
     void this.storageService.set(LANGUAGE, language);
     this.currentLanguageSubject.next(language);
   }

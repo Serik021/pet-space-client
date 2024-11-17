@@ -1,0 +1,26 @@
+ion-datetime-button {
+  border-radius: 14px;
+  border: 1px solid;
+  padding: 8px;
+
+  &::part(native) {
+    background: transparent;
+    width: 100%;
+  }
+}
+
+:root.ios, :root.md {
+  ion-datetime-button {
+    border-color: var(--gray-200);
+    background-color: var(--input-background-color-light);
+  }
+}
+
+:root.ios, :root.md {
+  .dark-mode {
+    ion-datetime-button {
+      border-color: var(--gray-700);
+      background-color: var(--input-background-color-dark);
+    }
+  }
+}

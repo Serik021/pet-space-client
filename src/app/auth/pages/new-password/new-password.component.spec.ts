@@ -1,4 +1,3 @@
-import { FormBuilder } from '@angular/forms';
 import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth/auth.service';
@@ -11,7 +10,6 @@ describe('NewPasswordComponent', () => {
 
   beforeEach(() => {
     component = new NewPasswordComponent(
-      MockService(FormBuilder),
       MockService(LoadingController),
       MockService(AuthService),
       MockService(StorageService),

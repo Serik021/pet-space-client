@@ -1,0 +1,6 @@
+:host.ng-touched.ng-invalid {
+  ion-datetime-button {
+    border-color: var(--red-900);
+    border-width: 2px;
+  }
+}

@@ -1,0 +1,26 @@
+<ion-content class="ion-padding">
+  <div class="searchbar">
+    <ion-searchbar
+      [placeholder]="'country_list_search_placeholder' | translate"
+      showClearButton="never"
+      (ionInput)="searchbarInput($event)" />
+    <div class="icon-wrapper" (click)="dismiss()">
+      <ion-icon name="close-outline"></ion-icon>
+    </div>
+  </div>
+
+  <ion-list id="modal-list" [inset]="true">
+    @for (country of filteredItems; track country.title) {
+      <ion-item (click)="select(country)">
+        <svg-icon [src]="country.icon"></svg-icon>
+        {{ country.title }}
+        ({{ country.countryCode }})
+      </ion-item>
+    } @empty {
+      <div class="empty">
+        <svg-icon src="assets/icons/open-box.svg" class="default" />
+        <div>{{ 'autocomplete_no_results_placeholder' | translate }}</div>
+      </div>
+    }
+  </ion-list>
+</ion-content>

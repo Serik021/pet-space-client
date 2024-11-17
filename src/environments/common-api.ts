@@ -16,4 +16,10 @@ export const apiLinks = (baseUrl: string): API => ({
     countries: baseUrl + '/places/countries',
     cities: baseUrl + '/places/cities',
   },
+  userProfile: {
+    userProfile: baseUrl + '/user-profile',
+  },
+  images: {
+    userProfile: baseUrl + '/images/user-profile',
+  },
 });

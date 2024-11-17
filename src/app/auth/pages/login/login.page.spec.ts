@@ -1,9 +1,9 @@
-import { FormBuilder } from '@angular/forms';
 import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { StorageService } from '@auth/services/storage/storage.service';
+import { UserService } from '@tabs/account/services/user/user.service';
 import { LoginPage } from './login.page';
 
 describe('LoginPage', () => {
@@ -14,9 +14,9 @@ describe('LoginPage', () => {
       MockService(AuthService),
       MockService(LoadingController),
       MockService(NavController),
-      MockService(FormBuilder),
       MockService(LoggerService),
-      MockService(StorageService)
+      MockService(StorageService),
+      MockService(UserService)
     );
   });
 

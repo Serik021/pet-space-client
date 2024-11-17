@@ -1,8 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, OnInit, OnDestroy } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs, IonTitle } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chatboxEllipses, medkit, paw, personCircle, storefront } from 'ionicons/icons';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
+import { LayoutService } from '@core/services/layout.service';
+import { collapse } from '@shared/animations';
 
 interface Tab {
   id: string;
@@ -17,9 +22,13 @@ interface Tab {
   styleUrls: ['tabs.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  animations: [collapse],
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonTitle, TranslateModule],
 })
-export class TabsPage {
+export class TabsPage implements OnInit, OnDestroy {
+  private subscription = new Subscription();
+
+  public hideTabs = this.layoutService.hideTabs;
   public readonly tabs = signal<Tab[]>([
     {
       id: 'pet',
@@ -53,7 +62,27 @@ export class TabsPage {
     },
   ]);
 
-  constructor() {
+  constructor(
+    private layoutService: LayoutService,
+    private router: Router
+  ) {
     addIcons({ personCircle, paw, storefront, medkit, chatboxEllipses });
+  }
+
+  public ngOnInit(): void {
+    this.tabsHandler();
+  }
+
+  private tabsHandler(): void {
+    this.subscription.add(
+      this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: NavigationEnd) => {
+        const isRoot = this.tabs().filter(tab => tab.link === event.url).length !== 0;
+        this.layoutService.hideTabs.set(!isRoot);
+      })
+    );
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

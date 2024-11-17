@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -14,12 +14,11 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { logoApple, logoGoogle } from 'ionicons/icons';
-import { finalize, Subscription } from 'rxjs';
+import { finalize, Subscription, switchMap } from 'rxjs';
 import { AuthService } from '@auth/services/auth/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { emailPattern } from '@shared/helpers/regexp';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/login-form';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
@@ -28,6 +27,9 @@ import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
+import { LoginControls } from '@auth/form-controls/login.controls';
+import { UserService } from '@tabs/account/services/user/user.service';
+import { User } from '@tabs/account/models/user';
 
 @Component({
   selector: 'app-login',
@@ -59,9 +61,9 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
     private authService: AuthService,
     private loadingController: LoadingController,
     private navController: NavController,
-    private fb: FormBuilder,
     private logger: LoggerService,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private userService: UserService
   ) {
     addIcons({ logoGoogle, logoApple });
   }
@@ -76,10 +78,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   }
 
   private buildForm(): void {
-    this.loginForm = this.fb.group({
-      email: [null, [Validators.required, Validators.pattern(emailPattern)]],
-      password: [null, [Validators.required]],
-    });
+    this.loginForm = FormUtils.buildForm(LoginControls);
   }
 
   private resetAuthErrorOnInputChange(): void {
@@ -119,9 +118,18 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
 
     this.authService
       .login(payload)
-      .pipe(finalize(async () => await loading.dismiss()))
+      .pipe(
+        switchMap(() => this.userService.getUserProfile()),
+        finalize(async () => await loading.dismiss())
+      )
       .subscribe({
-        next: () => this.navController.navigateRoot(['/', 'tabs', 'account']),
+        next: (user: User) => {
+          user.firstName
+            ? this.navController.navigateRoot(['/', 'tabs', 'pet'])
+            : this.navController.navigateRoot(['/', 'tabs', 'account', 'create-profile'], {
+                state: { email: user.email },
+              });
+        },
         error: (error: HttpErrorResponse) => {
           this.logger.httpFatal('Unable to login: ', error);
 

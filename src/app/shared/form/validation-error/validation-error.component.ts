@@ -14,7 +14,7 @@ import { AbstractControl, FormGroupDirective, ValidationErrors } from '@angular/
 import { IonIcon } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { closeCircle } from 'ionicons/icons';
-import { merge, Subject, Subscription } from 'rxjs';
+import { merge, startWith, Subject, Subscription } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { CustomValidationErrors, FORM_ERRORS } from '@shared/form/default-errors';
 import { LoggerService } from '@core/logger/logger.service';
@@ -62,7 +62,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
           this.blurSubject.asObservable(),
           this.formGroupDirective.ngSubmit
         )
-          .pipe(distinctUntilChanged())
+          .pipe(distinctUntilChanged(), startWith(null))
           .subscribe(() => {
             const controlErrors = this.control?.errors;
 

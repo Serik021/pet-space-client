@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonBackButton,
@@ -15,7 +15,6 @@ import {
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/forgot-password-form';
-import { emailPattern } from '@shared/helpers/regexp';
 import { FormUtils } from '@shared/form/form-utils';
 import { AuthService } from '@auth/services/auth/auth.service';
 import { EMAIL_TO_VERIFY_KEY, FORGOT_PASSWORD_EMAIL_KEY } from '@auth/services/storage/storage-keys';
@@ -24,6 +23,7 @@ import { LoggerService } from '@core/logger/logger.service';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
+import { ForgotPasswordControls } from '@auth/form-controls/forgot-password.controls';
 
 @Component({
   selector: 'app-forgot-password',
@@ -51,7 +51,6 @@ export class ForgotPasswordComponent implements OnInit {
   protected readonly validationMessages = VALIDATION_MESSAGES;
 
   constructor(
-    private fb: FormBuilder,
     private navController: NavController,
     private loadingController: LoadingController,
     private authService: AuthService,
@@ -64,9 +63,7 @@ export class ForgotPasswordComponent implements OnInit {
   }
 
   private buildForm(): void {
-    this.forgotPasswordForm = this.fb.group({
-      email: [null, [Validators.required, Validators.pattern(emailPattern)]],
-    });
+    this.forgotPasswordForm = FormUtils.buildForm(ForgotPasswordControls);
   }
 
   public async send(): Promise<void> {

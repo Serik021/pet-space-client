@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonButton,
@@ -17,7 +17,6 @@ import { AuthService } from '@auth/services/auth/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { emailPattern, passwordPattern } from '@shared/helpers/regexp';
 import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/register-form';
@@ -29,6 +28,7 @@ import { ModalService } from '@auth/services/modal.service';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
+import { RegisterControls } from '@auth/form-controls/register.controls';
 
 @Component({
   selector: 'app-register',
@@ -57,7 +57,6 @@ export class RegisterPage implements OnInit {
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
-    private fb: FormBuilder,
     private logger: LoggerService,
     private navController: NavController,
     private storageService: StorageService,
@@ -71,15 +70,7 @@ export class RegisterPage implements OnInit {
   }
 
   private buildForm(): void {
-    this.registerForm = this.fb.group(
-      {
-        email: [null, [Validators.required, Validators.pattern(emailPattern)]],
-        password: [null, [Validators.required, Validators.pattern(passwordPattern)]],
-        confirmPassword: [null, [Validators.required]],
-        termsAndConditions: [false, [Validators.requiredTrue]],
-      },
-      { validators: passwordMatchValidator() }
-    );
+    this.registerForm = FormUtils.buildForm(RegisterControls, { validators: passwordMatchValidator() });
   }
 
   public async createAccount(): Promise<void> {

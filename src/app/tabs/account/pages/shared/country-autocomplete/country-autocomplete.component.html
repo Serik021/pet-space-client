@@ -1,0 +1,38 @@
+<ion-content>
+  <div class="searchbar">
+    <ion-searchbar
+      [placeholder]="'autocomplete_search_placeholder' | translate"
+      showClearButton="never"
+      debounce="500"
+      (ionFocus)="disablePreventBlur = false"
+      (ionInput)="handleInput($event)"
+      (ionBlur)="preventBlur($event)" />
+    <div class="icon-wrapper" (click)="dismiss()">
+      <ion-icon name="close-outline"></ion-icon>
+    </div>
+  </div>
+
+  <ion-list>
+    @if (countries$ | async; as countries) {
+      @for (country of countries; track country.id) {
+        <ion-item (click)="dismiss(country)">
+          <ion-avatar slot="start">
+            <svg-icon src="assets/icons/world-map.svg" class="default"></svg-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ country.name }}</h2>
+
+            @if (country.name !== country.fullName) {
+              <p class="text--sub">{{ country.fullName }}</p>
+            }
+          </ion-label>
+        </ion-item>
+      } @empty {
+        <div class="empty">
+          <svg-icon src="assets/icons/open-box.svg" class="default" />
+          <div>{{ 'autocomplete_no_results_placeholder' | translate }}</div>
+        </div>
+      }
+    }
+  </ion-list>
+</ion-content>

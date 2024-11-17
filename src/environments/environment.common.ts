@@ -5,6 +5,17 @@ export type EnvironmentCommon = {
   featureFlags: FeatureFlags;
 };
 
+export interface API {
+  auth: AuthAPI;
+  places: PlacesAPI;
+  userProfile: UserProfileAPI;
+  images: ImagesAPI;
+}
+
+export interface FeatureFlags {
+  enableConsoleLogger: boolean;
+}
+
 export interface AuthAPI {
   login: string;
   register: string;
@@ -22,11 +33,10 @@ export interface PlacesAPI {
   cities: string;
 }
 
-export interface API {
-  auth: AuthAPI;
-  places: PlacesAPI;
+export interface UserProfileAPI {
+  userProfile: string;
 }
 
-export interface FeatureFlags {
-  enableConsoleLogger: boolean;
+export interface ImagesAPI {
+  userProfile: string;
 }

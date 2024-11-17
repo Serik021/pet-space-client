@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  width: 100%;
+  margin: 0 0 .75rem;
+  position: relative;
+}
+
+ion-item::part(native) {
+  padding: 0;
+  --inner-padding-end: 0;
+  --inner-border-width: 0;
+}
+
+ion-input.custom {
+  font-family: var(--font-family-input), sans-serif;
+}
+
+ion-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid;
+  --padding-start: 12px;
+  --padding-end: 12px;
+
+  ::ng-deep label.input-wrapper {
+    transform: translateY(-3px);
+  }
+}
+
+svg-icon {
+  height: 25px;
+}
+
+.icon-wrapper {
+  display: grid;
+  grid-template-columns: 25px 15px;
+  grid-gap: 5px;
+  align-items: center;
+}
+
+:host {
+  background-color: transparent;
+
+  ion-input {
+    border-color: var(--gray-200);
+    background-color: var(--input-background-color-light);
+
+    ::ng-deep label.input-wrapper .label-text {
+      color: var(--gray-600);
+    }
+  }
+}
+
+:host-context(.dark-mode) {
+  background-color: transparent;
+
+  ion-input {
+    border-color: var(--gray-700);
+    background-color: var(--input-background-color-dark);
+
+    ::ng-deep label.input-wrapper .label-text {
+      color: var(--gray-000);
+    }
+  }
+}
+
+:host.ng-touched.ng-invalid {
+  ion-input {
+    border-color: var(--red-900);
+    border-width: 2px;
+  }
+}

@@ -1,0 +1,70 @@
+@if (isLoading()) {
+  <ng-container *ngTemplateOutlet="locationLoadingBlock"></ng-container>
+} @else {
+  <div class="block" [formGroup]="formGroup()">
+    <p class="text text--lg text--semibold title">{{ 'profile_location_title' | translate }}</p>
+    <div class="list" formGroupName="address">
+      <div class="list-item">
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/world-map.svg"></svg-icon>
+        @if (editMode()) {
+          <app-input
+            type="text"
+            [label]="'profile_country_label' | translate"
+            formControlName="country"
+            [enableBackdrop]="true"
+            (click)="openCountryAutocomplete()"
+            [customErrors]="validationMessages.country" />
+        } @else {
+          <div class="text-wrapper">
+            <p class="text text--semibold">{{ 'profile_country_label' | translate }}</p>
+
+            @if (formGroup().value?.address?.country) {
+              <p class="text text--sm text--sub">{{ formGroup().value?.address?.country }}</p>
+            }
+          </div>
+        }
+      </div>
+      <div class="list-item">
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/city.svg"></svg-icon>
+        @if (editMode()) {
+          <app-input
+            type="text"
+            [label]="'profile_city_label' | translate"
+            formControlName="city"
+            [enableBackdrop]="true"
+            (click)="openCityAutocomplete()"
+            [customErrors]="validationMessages.city" />
+        } @else {
+          <div class="text-wrapper">
+            <p class="text text--semibold">{{ 'profile_city_label' | translate }}</p>
+            @if (formGroup().value?.address?.city) {
+              <p class="text text--sm text--sub">{{ formGroup().value?.address?.city }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<ng-template #locationLoadingBlock>
+  <div class="block">
+    <ion-skeleton-text [animated]="true" class="skeleton--title"></ion-skeleton-text>
+    <div class="list">
+      <div class="list-item">
+        <ion-skeleton-text [animated]="true" class="skeleton--icon"></ion-skeleton-text>
+        <div class="text-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--text1"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton--text2"></ion-skeleton-text>
+        </div>
+      </div>
+      <div class="list-item">
+        <ion-skeleton-text [animated]="true" class="skeleton--icon"></ion-skeleton-text>
+        <div class="text-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--text1"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton--text2"></ion-skeleton-text>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

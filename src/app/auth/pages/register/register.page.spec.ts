@@ -1,4 +1,3 @@
-import { FormBuilder } from '@angular/forms';
 import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth/auth.service';
@@ -14,7 +13,6 @@ describe('RegisterPage', () => {
     component = new RegisterPage(
       MockService(AuthService),
       MockService(LoadingController),
-      MockService(FormBuilder),
       MockService(LoggerService),
       MockService(NavController),
       MockService(StorageService),
