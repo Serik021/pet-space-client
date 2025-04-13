@@ -18,14 +18,12 @@ import {
 import { LocationComponent } from '@tabs/account/pages/shared/location/location.component';
 import { User } from '@tabs/account/models/user';
 import { UserService } from '@tabs/account/services/user/user.service';
-import { SvgIconComponent } from 'angular-svg-icon';
 import { LoggerService } from '@core/logger/logger.service';
 
 @Component({
   selector: 'app-create-profile',
   templateUrl: './create-profile.component.html',
   styleUrls: ['./create-profile.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     StepperComponent,
@@ -36,7 +34,6 @@ import { LoggerService } from '@core/logger/logger.service';
     LocationComponent,
     IonButton,
     ReactiveFormsModule,
-    SvgIconComponent,
   ],
 })
 export class CreateProfileComponent implements OnInit {

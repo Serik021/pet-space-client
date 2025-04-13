@@ -30,7 +30,6 @@ import { NewPasswordControls } from '@auth/form-controls/new-password.controls';
   selector: 'app-new-password',
   templateUrl: './new-password.component.html',
   styleUrls: ['./new-password.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     IonBackButton,

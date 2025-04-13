@@ -25,7 +25,6 @@ import { countries, defaultCountry } from '@shared/components/phone-input/countr
   selector: 'app-phone-input',
   templateUrl: './phone-input.component.html',
   styleUrls: ['./phone-input.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

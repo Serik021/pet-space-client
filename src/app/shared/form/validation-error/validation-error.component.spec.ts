@@ -1,9 +1,9 @@
 import { waitForAsync } from '@angular/core/testing';
 import { ElementRef, Injector } from '@angular/core';
-import { FormGroupDirective } from '@angular/forms';
-import { MockService } from 'ng-mocks';
+import { FormGroup, FormGroupDirective } from '@angular/forms';
 import { FORM_ERRORS } from '@shared/form/default-errors';
 import { LoggerService } from '@core/logger/logger.service';
+import { mockElementRef } from '@shared/testing-utils';
 import { ValidationErrorComponent } from './validation-error.component';
 
 describe('ValidationErrorComponent', () => {
@@ -13,9 +13,19 @@ describe('ValidationErrorComponent', () => {
     component = Injector.create({
       providers: [
         { provide: ValidationErrorComponent },
-        { provide: LoggerService, useValue: MockService(LoggerService) },
-        { provide: ElementRef, useValue: MockService(ElementRef) },
-        { provide: FormGroupDirective, useValue: MockService(FormGroupDirective) },
+        { provide: LoggerService, useValue: jasmine.createSpyObj<LoggerService>(['error']) },
+        {
+          provide: ElementRef,
+          useValue: jasmine.createSpyObj<ElementRef>([], {
+            nativeElement: mockElementRef({ querySelector: jasmine.createSpy() }),
+          }),
+        },
+        {
+          provide: FormGroupDirective,
+          useValue: jasmine.createSpyObj<FormGroupDirective>([], {
+            form: { get: jasmine.createSpy() } as unknown as FormGroup,
+          }),
+        },
         { provide: FORM_ERRORS, useValue: FORM_ERRORS },
       ],
     }).get(ValidationErrorComponent);

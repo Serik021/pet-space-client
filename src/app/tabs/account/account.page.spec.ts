@@ -1,9 +1,11 @@
 import { ActionSheetController, LoadingController } from '@ionic/angular/standalone';
-import { MockService } from 'ng-mocks';
 import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { ThemeService } from '@auth/services/theme.service';
 import { I18nService } from '@core/i18n/i18n.service';
+import { mockSignal } from '@shared/testing-utils';
+import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
+import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { AccountPage } from './account.page';
 
 describe('AccountPage', () => {
@@ -11,12 +13,14 @@ describe('AccountPage', () => {
 
   beforeEach(async () => {
     component = new AccountPage(
-      MockService(AuthService),
-      MockService(LoadingController),
-      MockService(LoggerService),
-      MockService(ActionSheetController),
-      MockService(ThemeService),
-      MockService(I18nService)
+      jasmine.createSpyObj<AuthService>(['logout']),
+      jasmine.createSpyObj<LoadingController>(['create']),
+      jasmine.createSpyObj<LoggerService>(['httpFatal']),
+      jasmine.createSpyObj<ActionSheetController>(['create']),
+      jasmine.createSpyObj<ThemeService>(['setTheme'], { selectedThemeTitle: mockSignal(ThemeTitle[Theme.System]) }),
+      jasmine.createSpyObj<I18nService>(['instant', 'use'], {
+        selectedLanguageTitle: mockSignal(LanguageTitle[Language.en]),
+      })
     );
   });
 

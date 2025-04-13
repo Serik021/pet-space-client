@@ -17,7 +17,6 @@ import { AuthService } from '@auth/services/auth/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { ValidationErrorComponent } from '@shared/form/validation-error/validation-error.component';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/register-form';
 import { passwordMatchValidator } from '@shared/form/validators';
@@ -34,7 +33,6 @@ import { RegisterControls } from '@auth/form-controls/register.controls';
   selector: 'app-register',
   templateUrl: './register.page.html',
   styleUrls: ['./register.page.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
@@ -44,7 +42,6 @@ import { RegisterControls } from '@auth/form-controls/register.controls';
     IonText,
     TranslateModule,
     IonCheckbox,
-    ValidationErrorComponent,
     TogglePasswordComponent,
     InputComponent,
     ValidationErrorDirective,

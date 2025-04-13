@@ -20,7 +20,6 @@ import { ValidationErrorDirective } from '@shared/directives/validation-error.di
   selector: 'app-location',
   templateUrl: './location.component.html',
   styleUrls: ['./location.component.scss', '../../profile/profile-styles.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     SvgIconComponent,

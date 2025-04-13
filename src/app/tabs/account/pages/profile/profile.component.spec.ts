@@ -1,5 +1,4 @@
 import { LoadingController } from '@ionic/angular/standalone';
-import { MockService } from 'ng-mocks';
 import { UserService } from '@tabs/account/services/user/user.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { ProfileComponent } from './profile.component';
@@ -9,9 +8,9 @@ describe('ProfileComponent', () => {
 
   beforeEach(() => {
     component = new ProfileComponent(
-      MockService(UserService),
-      MockService(LoadingController),
-      MockService(LoggerService)
+      jasmine.createSpyObj<UserService>(['getProfileImage', 'getUserProfile', 'updateUserProfile']),
+      jasmine.createSpyObj<LoadingController>(['create']),
+      jasmine.createSpyObj<LoggerService>(['httpFatal'])
     );
   });
 

@@ -1,6 +1,6 @@
 import { AfterContentInit, ChangeDetectionStrategy, Component, computed, contentChildren, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IonButton, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
 import { StepComponent } from '@shared/components/stepper/step/step.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
@@ -9,19 +9,8 @@ import { SvgIconComponent } from 'angular-svg-icon';
   selector: 'app-stepper',
   templateUrl: './stepper.component.html',
   styleUrls: ['./stepper.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    NgTemplateOutlet,
-    IonButton,
-    IonIcon,
-    TranslateModule,
-    IonTitle,
-    IonToolbar,
-    IonHeader,
-    SvgIconComponent,
-    IonContent,
-  ],
+  imports: [NgTemplateOutlet, TranslateModule, IonTitle, IonToolbar, IonHeader, SvgIconComponent, IonContent],
 })
 export class StepperComponent implements AfterContentInit {
   public steps = contentChildren(StepComponent);

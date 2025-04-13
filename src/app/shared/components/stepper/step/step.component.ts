@@ -4,7 +4,6 @@ import { ChangeDetectionStrategy, Component, contentChild, input, signal, Signal
   selector: 'app-step',
   templateUrl: './step.component.html',
   styleUrls: ['./step.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepComponent {

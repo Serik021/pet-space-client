@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal, OnInit, OnDestroy } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs, IonTitle } from '@ionic/angular/standalone';
+import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chatboxEllipses, medkit, paw, personCircle, storefront } from 'ionicons/icons';
 import { Subscription } from 'rxjs';
@@ -20,10 +20,9 @@ interface Tab {
   selector: 'app-tabs',
   templateUrl: 'tabs.page.html',
   styleUrls: ['tabs.page.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [collapse],
-  imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonTitle, TranslateModule],
+  imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, TranslateModule],
 })
 export class TabsPage implements OnInit, OnDestroy {
   private subscription = new Subscription();

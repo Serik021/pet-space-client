@@ -6,7 +6,6 @@ import {
   IonButton,
   IonContent,
   IonIcon,
-  IonText,
   LoadingController,
   NavController,
   ViewDidEnter,
@@ -32,10 +31,9 @@ import { VerificationType } from '@shared/enums/verification-type.enum';
   selector: 'app-validation-code',
   templateUrl: './validation-code.page.html',
   styleUrls: ['./validation-code.page.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [collapse],
-  imports: [IonContent, CommonModule, IonText, TranslateModule, IonButton, NgOtpInputModule, IonIcon],
+  imports: [IonContent, CommonModule, TranslateModule, IonButton, NgOtpInputModule, IonIcon],
 })
 export class ValidationCodePage implements OnInit, ViewDidEnter {
   private ngOtpInput = viewChild.required(NgOtpInputComponent);

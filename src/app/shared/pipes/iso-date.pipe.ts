@@ -3,7 +3,6 @@ import { I18nService } from '@core/i18n/i18n.service';
 
 @Pipe({
   name: 'isoDate',
-  standalone: true,
 })
 export class IsoDatePipe implements PipeTransform {
   constructor(private i18nService: I18nService) {}

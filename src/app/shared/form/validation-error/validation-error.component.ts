@@ -25,7 +25,6 @@ import { collapse } from '@shared/animations';
   selector: 'app-validation-error',
   templateUrl: './validation-error.component.html',
   styleUrls: ['./validation-error.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IonIcon, TranslateModule],
   animations: [collapse],

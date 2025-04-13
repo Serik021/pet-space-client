@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, OnInit, signal, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -35,14 +34,12 @@ import { VerificationType } from '@shared/enums/verification-type.enum';
   selector: 'app-forgot-password-verification',
   templateUrl: './forgot-password-verification.component.html',
   styleUrls: ['./forgot-password-verification.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [collapse],
   imports: [
     IonContent,
     IonBackButton,
     IonButton,
-    RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,

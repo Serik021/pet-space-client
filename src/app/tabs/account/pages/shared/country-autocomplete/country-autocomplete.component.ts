@@ -25,7 +25,6 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-country-autocomplete',
   templateUrl: './country-autocomplete.component.html',
   styleUrls: ['./country-autocomplete.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     IonSearchbar,

@@ -10,13 +10,11 @@ import { PhoneInputComponent } from '@shared/components/phone-input/phone-input.
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
-import { MaskitoDirective } from '@maskito/angular';
 
 @Component({
   selector: 'app-contact-information',
   templateUrl: './contact-information.component.html',
   styleUrls: ['./contact-information.component.scss', '../../profile/profile-styles.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DatetimeComponent,
@@ -27,7 +25,6 @@ import { MaskitoDirective } from '@maskito/angular';
     SvgIconComponent,
     TranslateModule,
     ValidationErrorDirective,
-    MaskitoDirective,
     IonSkeletonText,
     NgTemplateOutlet,
   ],

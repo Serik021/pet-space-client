@@ -15,10 +15,9 @@ import {
   NG_VALUE_ACCESSOR,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { IonDatetime, IonDatetimeButton, IonInput, IonModal } from '@ionic/angular/standalone';
+import { IonDatetime, IonDatetimeButton, IonModal } from '@ionic/angular/standalone';
 import { DatetimeChangeEventDetail } from '@ionic/angular';
 import { IonDatetimeCustomEvent } from '@ionic/core';
-import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { I18nService } from '@core/i18n/i18n.service';
 import { Presentation } from '@shared/components/datetime/datetime.model';
 
@@ -26,7 +25,6 @@ import { Presentation } from '@shared/components/datetime/datetime.model';
   selector: 'app-datetime',
   templateUrl: './datetime.component.html',
   styleUrls: ['./datetime.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
@@ -35,7 +33,7 @@ import { Presentation } from '@shared/components/datetime/datetime.model';
       multi: true,
     },
   ],
-  imports: [IonDatetime, IonDatetimeButton, IonModal, ReactiveFormsModule, ValidationErrorDirective, IonInput],
+  imports: [IonDatetime, IonDatetimeButton, IonModal, ReactiveFormsModule],
 })
 export class DatetimeComponent implements ControlValueAccessor, OnInit {
   public localCode = this.i18nService.localCode;

@@ -5,7 +5,6 @@ import { ValidationErrorComponent } from '@shared/form/validation-error/validati
 @Directive({
   // eslint-disable-next-line @angular-eslint/directive-selector
   selector: '[formControlName]',
-  standalone: true,
 })
 export class ValidationErrorDirective implements OnInit {
   public formControlName = input.required<string>();

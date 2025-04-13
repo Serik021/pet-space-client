@@ -1,6 +1,5 @@
 import { Provider } from '@angular/core';
 import { ModalController } from '@ionic/angular/standalone';
-import { MockService } from 'ng-mocks';
 import { PlacesService } from '@tabs/account/services/places/places.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { mockInjectionContext } from '@shared/helpers/mock-injection-context';
@@ -11,18 +10,18 @@ describe('LocationComponent', () => {
 
   beforeEach(() => {
     const providers: Provider[] = [
-      { provide: ModalController, useValue: MockService(ModalController) },
-      { provide: PlacesService, useValue: MockService(PlacesService) },
-      { provide: LoggerService, useValue: MockService(LoggerService) },
+      { provide: ModalController, useValue: jasmine.createSpyObj<ModalController>(['create']) },
+      { provide: PlacesService, useValue: jasmine.createSpyObj<PlacesService>(['getCountries', 'getCities']) },
+      { provide: LoggerService, useValue: jasmine.createSpyObj<LoggerService>(['httpFatal']) },
     ];
 
     const context = mockInjectionContext(providers);
 
     context(() => {
       component = new LocationComponent(
-        MockService(ModalController),
-        MockService(PlacesService),
-        MockService(LoggerService)
+        jasmine.createSpyObj<ModalController>(['create']),
+        jasmine.createSpyObj<PlacesService>(['getCountries', 'getCities']),
+        jasmine.createSpyObj<LoggerService>(['httpFatal'])
       );
     });
   });

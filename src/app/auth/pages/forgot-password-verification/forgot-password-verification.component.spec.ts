@@ -1,6 +1,5 @@
 import { Provider } from '@angular/core';
 import { LoadingController, NavController } from '@ionic/angular/standalone';
-import { MockService } from 'ng-mocks';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
@@ -13,24 +12,24 @@ describe('ForgotPasswordVerificationComponent', () => {
 
   beforeEach(() => {
     const providers: Provider[] = [
-      { provide: NavController, useValue: MockService(NavController) },
-      { provide: LoadingController, useValue: MockService(LoadingController) },
-      { provide: StorageService, useValue: MockService(StorageService) },
-      { provide: AuthService, useValue: MockService(AuthService) },
-      { provide: LoggerService, useValue: MockService(LoggerService) },
-      { provide: ModalService, useValue: MockService(ModalService) },
+      { provide: NavController, useValue: jasmine.createSpyObj<NavController>(['navigateForward']) },
+      { provide: LoadingController, useValue: jasmine.createSpyObj<LoadingController>(['create']) },
+      { provide: StorageService, useValue: jasmine.createSpyObj<StorageService>(['set']) },
+      { provide: AuthService, useValue: jasmine.createSpyObj<AuthService>(['resendVerificationCode']) },
+      { provide: LoggerService, useValue: jasmine.createSpyObj<LoggerService>(['httpFatal']) },
+      { provide: ModalService, useValue: jasmine.createSpyObj<ModalService>(['success']) },
     ];
 
     const context = mockInjectionContext(providers);
 
     context(() => {
       component = new ForgotPasswordVerificationComponent(
-        MockService(NavController),
-        MockService(LoadingController),
-        MockService(StorageService),
-        MockService(AuthService),
-        MockService(LoggerService),
-        MockService(ModalService)
+        jasmine.createSpyObj<NavController>(['navigateForward']),
+        jasmine.createSpyObj<LoadingController>(['create']),
+        jasmine.createSpyObj<StorageService>(['set']),
+        jasmine.createSpyObj<AuthService>(['resendVerificationCode']),
+        jasmine.createSpyObj<LoggerService>(['httpFatal']),
+        jasmine.createSpyObj<ModalService>(['success'])
       );
     });
   });

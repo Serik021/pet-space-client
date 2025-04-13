@@ -13,7 +13,6 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-country-list-modal',
   templateUrl: './country-list-modal.component.html',
   styleUrls: ['./country-list-modal.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IonSearchbar, SvgIconComponent, IonIcon, TranslateModule, IonList, IonContent, IonItem],
 })

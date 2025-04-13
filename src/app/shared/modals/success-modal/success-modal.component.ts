@@ -6,7 +6,6 @@ import { TranslationMessage } from '@shared/modals/modal.configs';
   selector: 'app-success-modal',
   templateUrl: './success-modal.component.html',
   styleUrls: ['./success-modal.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslateModule],
 })

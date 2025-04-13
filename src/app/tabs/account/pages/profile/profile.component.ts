@@ -28,7 +28,6 @@ import { PhotoComponent } from '@tabs/account/pages/shared/photo/photo.component
   selector: 'app-profile',
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss', './profile-styles.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     IonBackButton,

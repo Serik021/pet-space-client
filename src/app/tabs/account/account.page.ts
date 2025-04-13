@@ -3,7 +3,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import {
   ActionSheetController,
-  IonBackButton,
   IonButton,
   IonContent,
   IonHeader,
@@ -37,20 +36,8 @@ interface LanguagePayload {
   selector: 'app-account',
   templateUrl: 'account.page.html',
   styleUrls: ['account.page.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    TranslateModule,
-    IonImg,
-    IonButton,
-    IonIcon,
-    RouterLink,
-    IonBackButton,
-  ],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, TranslateModule, IonImg, IonButton, IonIcon, RouterLink],
 })
 export class AccountPage {
   public selectedTheme = this.themeService.selectedThemeTitle;

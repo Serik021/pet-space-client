@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -29,14 +28,12 @@ import { ForgotPasswordControls } from '@auth/form-controls/forgot-password.cont
   selector: 'app-forgot-password',
   templateUrl: './forgot-password.component.html',
   styleUrls: ['./forgot-password.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     IonContent,
     IonBackButton,
     IonButton,
     TranslateModule,
-    RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,

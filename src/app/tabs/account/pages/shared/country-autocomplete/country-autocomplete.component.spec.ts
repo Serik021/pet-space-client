@@ -1,6 +1,5 @@
 import { Provider } from '@angular/core';
 import { ModalController } from '@ionic/angular/standalone';
-import { MockService } from 'ng-mocks';
 import { mockInjectionContext } from '@shared/helpers/mock-injection-context';
 import { CountryAutocompleteComponent } from './country-autocomplete.component';
 
@@ -8,11 +7,13 @@ describe('CountryAutocompleteComponent', () => {
   let component: CountryAutocompleteComponent;
 
   beforeEach(() => {
-    const providers: Provider[] = [{ provide: ModalController, useValue: MockService(ModalController) }];
+    const providers: Provider[] = [
+      { provide: ModalController, useValue: jasmine.createSpyObj<ModalController>(['dismiss']) },
+    ];
     const context = mockInjectionContext(providers);
 
     context(() => {
-      component = new CountryAutocompleteComponent(MockService(ModalController));
+      component = new CountryAutocompleteComponent(jasmine.createSpyObj<ModalController>(['dismiss']));
     });
   });
 

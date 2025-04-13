@@ -8,7 +8,6 @@ import { InputComponent } from '@shared/components/input/input.component';
   selector: 'app-toggle-password',
   templateUrl: './toggle-password.component.html',
   styleUrls: ['./toggle-password.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IonIcon],
 })

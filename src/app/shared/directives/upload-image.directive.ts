@@ -11,7 +11,6 @@ export interface Image {
 
 @Directive({
   selector: '[appUploadImage]',
-  standalone: true,
 })
 export class UploadImageDirective {
   public selectedImage = output<Image>();

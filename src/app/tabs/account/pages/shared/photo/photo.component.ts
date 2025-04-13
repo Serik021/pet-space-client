@@ -14,7 +14,6 @@ import { LoggerService } from '@core/logger/logger.service';
   selector: 'app-photo',
   templateUrl: './photo.component.html',
   styleUrls: ['./photo.component.scss'],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [UploadImageDirective, SvgIconComponent, ReactiveFormsModule, IonIcon, IonSkeletonText],
 })
