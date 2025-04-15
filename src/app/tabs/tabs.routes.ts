@@ -19,7 +19,7 @@ export const routes: Routes = [
       },
       {
         path: 'pet',
-        loadComponent: () => import('./pet/pet.page').then(m => m.PetPage),
+        loadChildren: () => import('./pet/pet.routes').then(m => m.routes),
         resolve: { i18n: I18nResolver },
         data: {
           i18nSourceName: 'pet',

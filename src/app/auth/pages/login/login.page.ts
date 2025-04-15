@@ -28,7 +28,7 @@ import { ValidationErrorDirective } from '@shared/directives/validation-error.di
 import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { LoginControls } from '@auth/form-controls/login.controls';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 import { User } from '@tabs/account/models/user';
 
 @Component({

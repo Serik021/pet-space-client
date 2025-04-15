@@ -2,7 +2,7 @@ import { LoadingController, NavController } from '@ionic/angular/standalone';
 import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { StorageService } from '@auth/services/storage/storage.service';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 import { LoginPage } from './login.page';
 
 describe('LoginPage', () => {

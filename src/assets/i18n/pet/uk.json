@@ -1,3 +1,6 @@
 {
-  "pet_title": "Улюбленець"
+  "pet_title": "Улюбленець",
+  "pet_no_profiles_title":  "О ні",
+  "pet_no_profiles_description": "Схоже, у вас ще немає профілів, додайте свого улюбленця зараз",
+  "pet_add_profile_button": "Добавити профіль улюблеця"
 }

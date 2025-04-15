@@ -7,7 +7,7 @@ import { finalize, Subscription } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { Image, UploadImageDirective } from '@shared/directives/upload-image.directive';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 import { LoggerService } from '@core/logger/logger.service';
 
 @Component({

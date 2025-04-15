@@ -15,7 +15,7 @@ import { finalize } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/account-information-form';
 import { AccountControls } from '@tabs/account/form-controls/account-controls';
 import { LocationComponent } from '@tabs/account/pages/shared/location/location.component';

@@ -1,5 +1,5 @@
 import { LoadingController } from '@ionic/angular/standalone';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { ProfileComponent } from './profile.component';
 

@@ -1,7 +1,7 @@
 import { Provider } from '@angular/core';
 import { LoadingController } from '@ionic/angular/standalone';
 import { mockInjectionContext } from '@shared/helpers/mock-injection-context';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { PhotoComponent } from './photo.component';
 

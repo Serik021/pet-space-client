@@ -3,7 +3,7 @@ import { ElementRef, Injector } from '@angular/core';
 import { FormGroup, FormGroupDirective } from '@angular/forms';
 import { FORM_ERRORS } from '@shared/form/default-errors';
 import { LoggerService } from '@core/logger/logger.service';
-import { mockElementRef } from '@shared/testing-utils';
+import { mockElementRef } from '@shared/helpers/testing-utils';
 import { ValidationErrorComponent } from './validation-error.component';
 
 describe('ValidationErrorComponent', () => {

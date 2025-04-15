@@ -1,7 +1,7 @@
 import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import { LayoutService } from '@core/services/layout.service';
-import { mockSignal } from '@shared/testing-utils';
+import { mockSignal } from '@shared/helpers/testing-utils';
 import { TabsPage } from './tabs.page';
 
 describe('TabsPage', () => {

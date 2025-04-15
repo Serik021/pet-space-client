@@ -1,3 +1,6 @@
 {
-  "pet_title": "Pet"
+  "pet_title": "Pet",
+  "pet_no_profiles_title":  "Oh no",
+  "pet_no_profiles_description": "Looks like you have no profiles set up at this moment, add your pet now",
+  "pet_add_profile_button": "Add pet profile"
 }

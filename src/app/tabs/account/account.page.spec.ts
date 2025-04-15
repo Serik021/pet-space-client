@@ -3,7 +3,7 @@ import { AuthService } from '@auth/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { ThemeService } from '@auth/services/theme.service';
 import { I18nService } from '@core/i18n/i18n.service';
-import { mockSignal } from '@shared/testing-utils';
+import { mockSignal } from '@shared/helpers/testing-utils';
 import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
 import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { AccountPage } from './account.page';

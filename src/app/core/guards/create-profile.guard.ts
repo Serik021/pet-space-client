@@ -2,7 +2,7 @@ import { ActivatedRouteSnapshot, CanActivateFn, RouterStateSnapshot, UrlTree } f
 import { inject } from '@angular/core';
 import { NavController } from '@ionic/angular/standalone';
 import { map, Observable } from 'rxjs';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 
 export const CreateProfileGuard: CanActivateFn = (
   _: ActivatedRouteSnapshot,

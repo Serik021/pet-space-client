@@ -75,7 +75,7 @@ export class TabsPage implements OnInit, OnDestroy {
   private tabsHandler(): void {
     this.subscription.add(
       this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: NavigationEnd) => {
-        const isRoot = this.tabs().filter(tab => tab.link === event.url).length !== 0;
+        const isRoot = this.tabs().filter(tab => tab.link === event.urlAfterRedirects).length !== 0;
         this.layoutService.hideTabs.set(!isRoot);
       })
     );

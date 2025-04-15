@@ -17,7 +17,7 @@ import {
 } from '@tabs/account/form-controls/account-controls';
 import { LocationComponent } from '@tabs/account/pages/shared/location/location.component';
 import { User } from '@tabs/account/models/user';
-import { UserService } from '@tabs/account/services/user/user.service';
+import { UserService } from '@core/services/user/user.service';
 import { LoggerService } from '@core/logger/logger.service';
 
 @Component({

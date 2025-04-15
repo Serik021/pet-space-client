@@ -1,6 +1,4 @@
 import { Routes } from '@angular/router';
-import { UserService } from '@tabs/account/services/user/user.service';
-import { UserMapper } from '@tabs/account/services/user/user.mapper';
 
 export const routes: Routes = [
   {
@@ -11,7 +9,6 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage),
-    providers: [UserService, UserMapper],
   },
   {
     path: 'register',
