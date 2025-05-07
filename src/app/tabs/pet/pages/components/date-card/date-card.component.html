@@ -1,0 +1,32 @@
+<div class="date-wrapper">
+  <div class="icon-wrapper">
+    <svg-icon [src]="icon()" />
+  </div>
+  <div class="date-info">
+    <p class="text text--sm">{{ label() | translate }}</p>
+    <ion-datetime-button #datetimeButton [datetime]="datetimeId" [style.display]="!value ? 'none' : 'inline-block'" />
+  </div>
+
+  @if (displayAge()) {
+    <div class="separator"></div>
+    <div class="age">
+      <span class="text--lg text--semibold">{{ $any(value) | age }}</span>
+      <span class="text"> {{ 'create_pet_profile_age_label' | translate }}</span>
+    </div>
+  }
+</div>
+
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime
+      [id]="datetimeId"
+      [value]="value"
+      [max]="today"
+      [presentation]="presentation()"
+      [preferWheel]="preferWheel()"
+      [disabled]="disabledState()"
+      [locale]="localCode()"
+      (ionChange)="changeInput($event)"
+      (ionBlur)="onTouched(); validate()" />
+  </ng-template>
+</ion-modal>

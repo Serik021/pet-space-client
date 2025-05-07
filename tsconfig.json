@@ -17,9 +17,9 @@
     "experimentalDecorators": true,
     "moduleResolution": "node",
     "importHelpers": true,
-    "target": "es2022",
+    "target": "ES2022",
     "module": "es2020",
-    "lib": ["es2018", "dom"],
+    "lib": ["ES2022", "dom"],
     "useDefineForClassFields": false,
     "paths": {
       "@environment": ["src/environments/index"],

@@ -1,0 +1,124 @@
+:host {
+  width: 100%
+}
+
+:host.ng-touched.ng-invalid {
+  ion-datetime-button {
+    border-color: var(--red-900);
+    border-width: 2px;
+  }
+}
+
+ion-datetime-button {
+  border: none;
+  padding: 0;
+
+  &::part(native) {
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    font-weight: 600;
+  }
+}
+
+.date-wrapper {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto auto;
+  width: 100%;
+  border-radius: 16px;
+  padding: 1rem;
+
+  & + & {
+    margin-top: 1rem;
+  }
+
+  ion-img {
+    width: 20px;
+  }
+
+  .date-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .icon-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 0.6875rem;
+    background: coral;
+    border-radius: 12px;
+    width: fit-content;
+    margin-right: 16px;
+  }
+
+  .separator {
+    width: 1px;
+    height: 100%;
+    margin: 1rem;
+  }
+}
+
+:host {
+  .date-wrapper {
+    background-color: var(--gray-000);
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.05);
+
+    .icon-wrapper {
+      background-color: color-mix(in srgb, var(--blue-500), transparent 70%);
+
+      svg-icon {
+        * {
+          stroke: var(--blue-500);
+        }
+      }
+    }
+
+    .separator {
+      background-color: var(--gray-150);
+    }
+  }
+}
+
+:host-context(.dark-mode) {
+  .date-wrapper {
+    background-color: var(--gray-850);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, .1);
+
+    .icon-wrapper {
+      background-color: color-mix(in srgb, var(--blue-100), transparent 80%);
+
+      svg-icon {
+        * {
+          stroke: var(--blue-100);
+        }
+      }
+    }
+
+    .separator {
+      background-color: var(--gray-700);
+    }
+  }
+}
+
+:root.ios, :root.md {
+  ion-datetime-button {
+    border-color: var(--gray-200);
+    background-color: var(--input-background-color-light);
+  }
+}
+
+:root.ios, :root.md {
+  .dark-mode {
+    ion-datetime-button {
+      border-color: var(--gray-700);
+      background-color: var(--input-background-color-dark);
+    }
+  }
+}
+

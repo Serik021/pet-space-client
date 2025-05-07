@@ -8,7 +8,7 @@ export class TimeBasedCache<T> {
   private cacheTTL = 10 * 60 * 1000; // 10 minutes in milliseconds
 
   public set(key: string, params: string, value: T): void {
-    this.cache.set(key + params, {
+    this.cache.set(`${key}:${params}`, {
       value,
       timestamp: Date.now(),
     });

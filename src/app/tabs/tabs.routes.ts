@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { I18nResolver } from '@core/i18n/i18n.resolver';
 import { accountProviders } from '@tabs/account/account.providers';
+import { petProviders } from '@tabs/pet/pet.providers';
 import { TabsPage } from './tabs.page';
 
 export const routes: Routes = [
@@ -24,6 +25,7 @@ export const routes: Routes = [
         data: {
           i18nSourceName: 'pet',
         },
+        providers: petProviders,
       },
       {
         path: 'shop',

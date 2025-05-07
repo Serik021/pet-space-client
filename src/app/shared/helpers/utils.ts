@@ -10,4 +10,8 @@ export class Utils {
       }, ms)
     );
   }
+
+  public static isValueDefined(value: unknown | undefined | null): boolean {
+    return value !== undefined && value !== null;
+  }
 }

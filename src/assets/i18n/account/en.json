@@ -18,7 +18,6 @@
   "profile_location_title": "Location",
   "profile_country_label": "Country",
   "profile_city_label": "City",
-  "autocomplete_search_placeholder": "Search",
   "autocomplete_no_results_placeholder": "No results",
   "country_list_search_placeholder": "Search",
   "invalid_phone_number": "Invalid phone number format",

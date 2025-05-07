@@ -1,44 +1,35 @@
-import { Inject, Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map, tap } from 'rxjs/operators';
 import { environment } from '@environment';
 import { UserProfile } from '@tabs/account/models/user-profile.model';
 import { UserMapper } from '@core/services/user/user.mapper';
 import { User } from '@tabs/account/models/user';
 import { AuthService } from '@auth/services/auth/auth.service';
-import { TimeBasedCache } from '@core/cache/time-based-cache';
+import { HttpCache } from '@core/cache/http-cache.decorator';
 
 @Injectable()
 export class UserService {
   private user = new BehaviorSubject<User | null>(null);
   public user$ = this.user.asObservable();
-  private userProfileCacheKey = 'user-profile';
+  private static readonly USER_CACHE = 'user';
 
   constructor(
     private http: HttpClient,
     private userMapper: UserMapper,
-    private authService: AuthService,
-    @Inject('UserCache') private cache: TimeBasedCache<User>
+    private authService: AuthService
   ) {
     this.authService.isLoggedIn$
       .pipe(filter(isLoggedIn => !isLoggedIn))
       .subscribe({ next: () => this.user.next(null) });
   }
 
+  @HttpCache.cache(UserService.USER_CACHE, () => environment.userProfile.userProfile)
   public getUserProfile(): Observable<User> {
-    const cacheEntry = this.cache.get(environment.userProfile.userProfile, this.userProfileCacheKey);
-
-    if (cacheEntry) {
-      return of(cacheEntry);
-    }
-
     return this.http.get<UserProfile>(environment.userProfile.userProfile).pipe(
       map(user => this.userMapper.mapResponse(user)),
-      tap(user => {
-        this.cache.set(environment.userProfile.userProfile, this.userProfileCacheKey, user);
-        this.user.next(user);
-      })
+      tap(user => this.user.next(user))
     );
   }
 
@@ -46,7 +37,7 @@ export class UserService {
     return this.http.put<UserProfile>(environment.userProfile.userProfile, payload).pipe(
       map(user => this.userMapper.mapResponse(user)),
       tap(user => {
-        this.cache.set(environment.userProfile.userProfile, this.userProfileCacheKey, user);
+        HttpCache.setCache(UserService.USER_CACHE, environment.userProfile.userProfile, user);
         this.user.next(user);
       })
     );

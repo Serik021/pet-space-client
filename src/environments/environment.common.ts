@@ -1,3 +1,5 @@
+import { PetTypes } from '@tabs/pet/models/pet-types.enum';
+
 export type Environment = EnvironmentCommon & API;
 
 export type EnvironmentCommon = {
@@ -9,6 +11,7 @@ export interface API {
   auth: AuthAPI;
   places: PlacesAPI;
   userProfile: UserProfileAPI;
+  pet: PetAPI;
   images: ImagesAPI;
 }
 
@@ -35,6 +38,14 @@ export interface PlacesAPI {
 
 export interface UserProfileAPI {
   userProfile: string;
+}
+
+export interface PetAPI {
+  petProfile: string;
+  petTypes: string;
+  petBreeds: (petType: PetTypes) => string;
+  petGenders: (petType: PetTypes) => string;
+  petColors: (petType: PetTypes) => string;
 }
 
 export interface ImagesAPI {

@@ -1,14 +1,20 @@
-import { ChangeDetectionStrategy, Component, input, AfterContentInit, signal, OnDestroy, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  AfterContentInit,
+  signal,
+  OnDestroy,
+  OnInit,
+  output,
+} from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { IonIcon, IonSkeletonText, LoadingController } from '@ionic/angular/standalone';
+import { IonIcon, IonSkeletonText } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { pencil } from 'ionicons/icons';
-import { finalize, Subscription } from 'rxjs';
-import { take } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 import { Image, UploadImageDirective } from '@shared/directives/upload-image.directive';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { UserService } from '@core/services/user/user.service';
-import { LoggerService } from '@core/logger/logger.service';
 
 @Component({
   selector: 'app-photo',
@@ -21,15 +27,13 @@ export class PhotoComponent implements OnInit, AfterContentInit, OnDestroy {
   private subscription = new Subscription();
 
   public formGroup = input.required<FormGroup>();
-  public profileImage = signal<string | null>(null);
   public editMode = input<boolean>(false);
   public isLoading = input<boolean>(false);
+  public placeholder = input.required<string>();
+  public profileImage = signal<string | null>(null);
+  public imageChange = output<Image>();
 
-  constructor(
-    private userService: UserService,
-    private logger: LoggerService,
-    private loadingController: LoadingController
-  ) {
+  constructor() {
     addIcons({ pencil });
   }
 
@@ -46,23 +50,7 @@ export class PhotoComponent implements OnInit, AfterContentInit, OnDestroy {
   }
 
   public onImageChange(image: Image): void {
-    void this.submitPhoto(image);
-  }
-
-  public async submitPhoto(image: Image): Promise<void> {
-    const loading = await this.loadingController.create();
-    await loading.present();
-
-    this.userService
-      .uploadProfileImage(image.formData)
-      .pipe(
-        take(1),
-        finalize(() => loading.dismiss())
-      )
-      .subscribe({
-        next: () => this.formGroup().patchValue({ profileImage: image.sourceUrl }),
-        error: error => this.logger.httpFatal('Upload profile image error: ', error),
-      });
+    this.imageChange.emit(image);
   }
 
   public ngOnDestroy(): void {

@@ -7,7 +7,7 @@ import { filter, take } from 'rxjs/operators';
 import { StepperComponent } from '@shared/components/stepper/stepper.component';
 import { StepComponent } from '@shared/components/stepper/step/step.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { PhotoComponent } from '@tabs/account/pages/shared/photo/photo.component';
+import { PhotoComponent } from '@shared/components/photo/photo.component';
 import { ContactInformationComponent } from '@tabs/account/pages/shared/contact-information/contact-information.component';
 import { FormUtils } from '@shared/form/form-utils';
 import {
@@ -19,6 +19,7 @@ import { LocationComponent } from '@tabs/account/pages/shared/location/location.
 import { User } from '@tabs/account/models/user';
 import { UserService } from '@core/services/user/user.service';
 import { LoggerService } from '@core/logger/logger.service';
+import { Image } from '@shared/directives/upload-image.directive';
 
 @Component({
   selector: 'app-create-profile',
@@ -110,6 +111,22 @@ export class CreateProfileComponent implements OnInit {
         next: () => {
           this.navController.navigateRoot('/tabs/pet');
         },
+      });
+  }
+
+  public async submitPhoto(image: Image): Promise<void> {
+    const loading = await this.loadingController.create();
+    await loading.present();
+
+    this.userService
+      .uploadProfileImage(image.formData)
+      .pipe(
+        take(1),
+        finalize(() => loading.dismiss())
+      )
+      .subscribe({
+        next: () => this.photoForm.patchValue({ profileImage: image.sourceUrl }),
+        error: error => this.logger.httpFatal('Upload profile image error: ', error),
       });
   }
 }

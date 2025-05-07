@@ -1,6 +1,15 @@
-import { AfterContentInit, ChangeDetectionStrategy, Component, computed, contentChildren, signal } from '@angular/core';
+import {
+  AfterContentInit,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  input,
+  signal,
+} from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { UrlTree } from '@angular/router';
+import { IonContent, IonHeader, IonTitle, IonToolbar, NavController } from '@ionic/angular/standalone';
 import { StepComponent } from '@shared/components/stepper/step/step.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { SvgIconComponent } from 'angular-svg-icon';
@@ -16,10 +25,13 @@ export class StepperComponent implements AfterContentInit {
   public steps = contentChildren(StepComponent);
   public step = signal(0);
 
+  public backNavigationLink = input<string | string[] | UrlTree | undefined>();
   public currentStepComponent = computed(() => this.steps()[this.step()]);
   public title = computed(() => this.currentStepComponent().title());
   public currentStepTemplate = computed(() => this.currentStepComponent().templateRef());
   public currentProgress = computed(() => ((this.step() + 1) / this.steps().length) * 100);
+
+  constructor(private navController: NavController) {}
 
   public ngAfterContentInit(): void {
     this.updateActiveStep();
@@ -43,5 +55,9 @@ export class StepperComponent implements AfterContentInit {
 
   private updateActiveStep(): void {
     this.steps().forEach((stepComponent, index) => stepComponent.setActiveState(index === this.step()));
+  }
+
+  public navigateToPreviousScreen(): void {
+    void this.navController.navigateBack(this.backNavigationLink()!);
   }
 }

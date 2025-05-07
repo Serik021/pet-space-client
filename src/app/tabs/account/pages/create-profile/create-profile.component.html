@@ -4,7 +4,11 @@
       <div class="photo-container ion-margin-vertical" [formGroup]="photoForm">
         <div class="circle circle-outer">
           <div class="circle">
-            <app-photo [formGroup]="photoForm" [editMode]="true"></app-photo>
+            <app-photo
+              [formGroup]="photoForm"
+              [editMode]="true"
+              (imageChange)="submitPhoto($event)"
+              [placeholder]="'assets/icons/user-profile.svg'"></app-photo>
           </div>
         </div>
       </div>

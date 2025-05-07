@@ -25,7 +25,12 @@
 <ion-content class="ion-padding">
   <form [formGroup]="accountInformationForm">
     <div class="block profile-wrapper ion-margin-bottom">
-      <app-photo [formGroup]="accountInformationForm" [editMode]="editMode()" [isLoading]="isLoading()"></app-photo>
+      <app-photo
+        [formGroup]="accountInformationForm"
+        [editMode]="editMode()"
+        [isLoading]="isLoading()"
+        [placeholder]="'assets/icons/user-profile.svg'"
+        (imageChange)="submitPhoto($event)"></app-photo>
     </div>
 
     <app-contact-information

@@ -22,7 +22,8 @@ import { LocationComponent } from '@tabs/account/pages/shared/location/location.
 import { ContactInformationComponent } from '@tabs/account/pages/shared/contact-information/contact-information.component';
 import { User } from '@tabs/account/models/user';
 import { LoggerService } from '@core/logger/logger.service';
-import { PhotoComponent } from '@tabs/account/pages/shared/photo/photo.component';
+import { PhotoComponent } from '@shared/components/photo/photo.component';
+import { Image } from '@shared/directives/upload-image.directive';
 
 @Component({
   selector: 'app-profile',
@@ -122,5 +123,21 @@ export class ProfileComponent implements OnInit {
   public enableEditMode(): void {
     this.editMode.set(true);
     this.stateBeforeEdit = JSON.stringify(this.accountInformationForm.value);
+  }
+
+  public async submitPhoto(image: Image): Promise<void> {
+    const loading = await this.loadingController.create();
+    await loading.present();
+
+    this.userService
+      .uploadProfileImage(image.formData)
+      .pipe(
+        take(1),
+        finalize(() => loading.dismiss())
+      )
+      .subscribe({
+        next: () => this.accountInformationForm.patchValue({ profileImage: image.sourceUrl }),
+        error: error => this.logger.httpFatal('Upload profile image error: ', error),
+      });
   }
 }

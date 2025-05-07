@@ -1,0 +1,94 @@
+.pet-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  p {
+    text-align: center;
+  }
+
+  .text-p {
+    margin: 0;
+  }
+}
+
+.photo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .circle {
+    border-radius: 50%;
+
+    &-outer {
+      position: relative;
+    }
+  }
+
+  &--md {
+    width: 300px;
+    height: 300px;
+
+    .circle {
+      padding: 1.5625rem;
+    }
+  }
+
+  &--sm {
+    width: 200px;
+    height: 200px;
+
+    .circle {
+      padding: 1.25rem;
+    }
+  }
+}
+
+app-photo {
+  display: block;
+
+  ::ng-deep svg-icon {
+    * {
+      fill: transparent !important;
+      stroke: var(--gray-500);
+    }
+  }
+}
+
+app-date-card + app-date-card {
+  margin-top: 1rem;
+}
+
+.skeleton--select {
+  width: 100%;
+  height: 58px;
+  border-radius: 12px;
+
+  &:not(:first-child) {
+    margin: .75rem 0 0;
+  }
+}
+
+:host {
+  .circle {
+    border: 1px solid var(--gray-150);
+  }
+
+  ion-segment {
+    --background: var(--blue-300);
+  }
+}
+
+:host-context(.dark-mode) {
+  .circle {
+    border: 1px solid var(--gray-700);
+  }
+
+  ion-segment {
+    --background: var(--gray-850);
+
+    ion-segment-button {
+      --indicator-color: var(--blue-500);
+    }
+  }
+}

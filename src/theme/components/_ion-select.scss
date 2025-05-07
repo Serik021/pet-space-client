@@ -1,0 +1,33 @@
+ion-select {
+  border: 1px solid;
+  padding: 6px 12px;
+  border-radius: 12px;
+
+  &:not(:first-child) {
+    margin: .75rem 0 0;
+  }
+}
+
+:root.ios ion-select.ng-invalid.ng-touched,
+:root.md ion-select.ng-invalid.ng-touched {
+  border-color: var(--red-900);
+  border-width: 2px;
+}
+
+:root.ios, :root.md {
+  ion-select {
+    border-color: var(--gray-200);
+    background-color: var(--input-background-color-light);
+    color: var(--gray-600);
+  }
+}
+
+:root.ios, :root.md {
+  .dark-mode {
+    ion-select {
+      border-color: var(--gray-700);
+      background-color: var(--input-background-color-dark);
+      color: var(--gray-000);
+    }
+  }
+}

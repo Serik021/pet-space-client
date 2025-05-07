@@ -1,0 +1,23 @@
+<div class="container">
+  <input
+    #inputElement
+    type="text"
+    inputmode="numeric"
+    [value]="inputValue"
+    (input)="onInputChange($event)"
+    (blur)="onTouched(); validate(); inputFocus()"
+    [step]="step"
+    [min]="min"
+    [max]="max" />
+
+  <ion-range
+    [min]="min"
+    [max]="max"
+    [step]="step"
+    [value]="inputValue"
+    (ionInput)="onRangeChange($event)"
+    (ionBlur)="onTouched(); validate()"
+    snaps="true"
+    ticks="false"
+    pin="false" />
+</div>

@@ -15,5 +15,8 @@
   "something_went_wrong": "От халепа, щось пішло не так",
   "forbidden_access": "Доступ заборонено",
   "english_title": "English",
-  "ukrainian_title": "Українська"
+  "ukrainian_title": "Українська",
+  "kg_metric_abbr": "кг",
+  "lb_metric_abbr": "фн",
+  "autocomplete_search_placeholder": "Пошук"
 }

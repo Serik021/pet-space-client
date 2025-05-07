@@ -15,5 +15,8 @@
   "something_went_wrong": "Something went wrong",
   "forbidden_access": "Forbidden access",
   "english_title": "English",
-  "ukrainian_title": "Українська"
+  "ukrainian_title": "Українська",
+  "kg_metric_abbr": "kg",
+  "lb_metric_abbr": "lb",
+  "autocomplete_search_placeholder": "Search"
 }

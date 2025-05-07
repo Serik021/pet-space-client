@@ -1,0 +1,32 @@
+:host {
+  width: 100%;
+}
+
+.container {
+  position: relative;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input {
+  font-size: 48px;
+  font-weight: bold;
+  color: #4285f4;
+  border: none;
+  text-align: center;
+  background: transparent;
+  margin-bottom: 20px;
+  outline: none;
+  width: 100%;
+  caret-color: transparent;
+  user-select: none;
+}
+
+ion-range {
+  width: 100%;
+  --bar-background: #ccc;
+  --bar-background-active: #4285f4;
+  --knob-background: #4285f4;
+}
