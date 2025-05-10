@@ -18,11 +18,17 @@ export class PetService {
   private static readonly BREEDS_CACHE = 'pet-breeds';
   private static readonly GENDERS_CACHE = 'pet-genders';
   private static readonly COLORS_CACHE = 'pet-colors';
+  private static readonly PROFILES_CACHE = 'pet-profiles';
 
   constructor(
     private http: HttpClient,
     private petMapper: PetMapper
   ) {}
+
+  @HttpCache.cache<Pet[]>(PetService.PROFILES_CACHE, () => environment.pet.myPets)
+  public getPetProfiles(): Observable<Pet[]> {
+    return this.http.get<PetDTO[]>(environment.pet.myPets).pipe(map(pets => this.petMapper.mapResponseList(pets)));
+  }
 
   public createPetProfile(petPayload: PetPayload, profileImage?: FormData): Observable<Pet> {
     const params = buildQueryParams(petPayload);

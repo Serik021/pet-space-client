@@ -4,6 +4,7 @@ export type Environment = EnvironmentCommon & API;
 
 export type EnvironmentCommon = {
   production: boolean;
+  baseUrl: string;
   featureFlags: FeatureFlags;
 };
 
@@ -46,8 +47,10 @@ export interface PetAPI {
   petBreeds: (petType: PetTypes) => string;
   petGenders: (petType: PetTypes) => string;
   petColors: (petType: PetTypes) => string;
+  myPets: string;
 }
 
 export interface ImagesAPI {
   userProfile: string;
+  imageById: (imageId: string) => string;
 }

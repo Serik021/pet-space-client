@@ -12,3 +12,88 @@
 .text-message {
   text-align: center;
 }
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.profiles-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h3 {
+    margin: .75rem 0;
+  }
+
+  .active-profiles {
+    display: flex;
+    align-items: center;
+
+    .badge {
+      margin-left: .25rem
+    }
+  }
+
+  .add-pet-profile-button {
+    width: 1.8rem;
+  }
+}
+
+.skeleton {
+  &--h3 {
+    width: 70%;
+    height: 1.96875rem;
+    margin: .75rem 0;
+    border-radius: 0.5rem;
+  }
+
+  &--add-profile {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+  }
+
+  &--carousel {
+    height: 130px;
+    border-radius: 0.5rem;
+  }
+
+  &--indicators {
+    width: 160px;
+    height: 9px;
+    margin: 1.25rem auto 0;
+    border-radius: 9px;
+  }
+}
+
+:host {
+  .badge {
+    background-color: var(--gray-150);
+    color: var(--gray-700);
+  }
+
+  .profiles-info {
+    .add-pet-profile-button {
+      * {
+        fill: var(--gray-700);
+      }
+    }
+  }
+}
+
+:host-context(.dark-mode) {
+  .badge {
+    background-color: var(--gray-700);
+    color: var(--gray-200);
+  }
+
+  .profiles-info {
+    .add-pet-profile-button {
+      * {
+        fill: var(--gray-200);
+      }
+    }
+  }
+}

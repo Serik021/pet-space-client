@@ -1,0 +1,23 @@
+<div class="profile-card">
+  <div class="content">
+    <div class="profile-info">
+      <h1 class="profile-name">{{ petProfile().name }}</h1>
+      <p class="profile-details">Dog | {{ petProfile().breed }}</p>
+    </div>
+
+    @switch (imageRequestState()) {
+      @case (RequestState.Success) {
+        <ion-img [src]="petProfileImage()" [alt]="petProfile().name" class="profile-image" />
+      }
+      @case (RequestState.Loading) {
+        <ion-skeleton-text [animated]="true" class="skeleton--profile-image"></ion-skeleton-text>
+      }
+      @default {
+        <svg-icon src="assets/icons/pet-placeholder.svg" class="profile-image" />
+      }
+    }
+  </div>
+  <div class="circle-big"></div>
+  <div class="circle-medium"></div>
+  <div class="circle-small"></div>
+</div>

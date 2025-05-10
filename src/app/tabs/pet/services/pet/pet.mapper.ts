@@ -12,7 +12,7 @@ export class PetMapper {
 
   public mapResponse(petDTO: PetDTO): Pet {
     if (!petDTO) {
-      throw new TypeError('Not valid response type');
+      throw new TypeError('Not valid pet response type');
     }
 
     const pet = new Pet(petDTO);
@@ -23,6 +23,32 @@ export class PetMapper {
     }
 
     return pet;
+  }
+
+  public mapResponseList(petDTOs: PetDTO[]): Pet[] {
+    try {
+      if (!petDTOs || !Array.isArray(petDTOs)) {
+        new TypeError('Not valid pet list response type');
+      }
+
+      const validPets: Pet[] = [];
+
+      petDTOs.forEach((petDTO: PetDTO) => {
+        const pet = new Pet(petDTO);
+        const errors = validateSync(pet);
+
+        if (errors.length) {
+          throw new TypeError('Pet Validation Error: ' + mapErrorListToString(errors));
+        }
+
+        validPets.push(pet);
+      });
+
+      return validPets;
+    } catch (error) {
+      this.logger.error(`PetMapper error: ${error}`);
+      return [];
+    }
   }
 
   public mapPetTypesResponse(petTypesDTO: PetTypeDTO[]): PetType[] {

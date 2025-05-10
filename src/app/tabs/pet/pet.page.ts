@@ -1,9 +1,18 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonContent, IonHeader, IonImg, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonHeader, IonSkeletonText, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
+import { CarouselComponent } from '@shared/components/carousel/carousel.component';
+import { PetService } from '@tabs/pet/services/pet/pet.service';
+import { PetProfileCardComponent } from '@tabs/pet/components/pet-profile-card/pet-profile-card.component';
+import { Pet } from '@tabs/pet/models/pet';
+import { CarouselSlideComponent } from '@shared/components/carousel/carousel-slide/carousel-slide.component';
+import { RequestState } from '@shared/enums/request-state';
+import { SvgIconComponent } from 'angular-svg-icon';
 
 @Component({
   selector: 'app-pet',
@@ -18,11 +27,23 @@ import { TranslateModule } from '@ngx-translate/core';
     CommonModule,
     FormsModule,
     TranslateModule,
-    IonImg,
     IonButton,
     RouterLink,
+    CarouselComponent,
+    PetProfileCardComponent,
+    CarouselSlideComponent,
+    IonSkeletonText,
+    SvgIconComponent,
   ],
 })
-export class PetPage {
-  constructor() {}
+export class PetPage implements OnInit {
+  public petProfiles$!: Observable<Pet[]>;
+  public requestState = signal(RequestState.Loading);
+  public readonly RequestState = RequestState;
+
+  constructor(private petService: PetService) {}
+
+  public ngOnInit(): void {
+    this.petProfiles$ = this.petService.getPetProfiles().pipe(tap(() => this.requestState.set(RequestState.Success)));
+  }
 }

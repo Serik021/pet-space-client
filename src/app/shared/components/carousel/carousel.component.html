@@ -1,0 +1,18 @@
+<div class="carousel-container">
+  <div class="carousel-content" [@slideAnimation]="activeSlide()">
+    @if (currentSlideTemplate()) {
+      <ng-container *ngTemplateOutlet="currentSlideTemplate()"></ng-container>
+    }
+
+    @if (enableNavigationButtons()) {
+      <button class="nav-button prev" (click)="prevSlide()">&#10094;</button>
+      <button class="nav-button next" (click)="nextSlide()">&#10095;</button>
+    }
+  </div>
+
+  <div class="carousel-indicators">
+    @for (slide of slideIndexes(); let i = $index; track i) {
+      <div class="indicator" [class.active]="slide === activeSlide()" (click)="goToSlide(i)"></div>
+    }
+  </div>
+</div>

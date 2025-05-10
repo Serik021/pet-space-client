@@ -1,0 +1,50 @@
+import { ChangeDetectionStrategy, Component, input, OnDestroy, OnInit, signal } from '@angular/core';
+import { IonImg, IonSkeletonText } from '@ionic/angular/standalone';
+import { Subscription } from 'rxjs';
+import { Pet } from '@tabs/pet/models/pet';
+import { ImagesService } from '@core/services/images.service';
+import { RequestState } from '@shared/enums/request-state';
+import { SvgIconComponent } from 'angular-svg-icon';
+
+@Component({
+  selector: 'app-pet-profile-card',
+  templateUrl: './pet-profile-card.component.html',
+  styleUrls: ['./pet-profile-card.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [IonImg, IonSkeletonText, SvgIconComponent],
+})
+export class PetProfileCardComponent implements OnInit, OnDestroy {
+  public petProfile = input.required<Pet>();
+  public petProfileImage = signal<string | undefined>(undefined);
+  public imageRequestState = signal<RequestState>(RequestState.Initial);
+  public readonly RequestState = RequestState;
+  private subscription = new Subscription();
+
+  constructor(private imagesService: ImagesService) {}
+
+  public ngOnInit(): void {
+    this.getPetImage();
+  }
+
+  public getPetImage(): void {
+    const imageId = this.petProfile().imageId;
+
+    if (imageId) {
+      this.imageRequestState.set(RequestState.Loading);
+
+      this.subscription.add(
+        this.imagesService.getImageById(imageId).subscribe({
+          next: image => {
+            this.petProfileImage.set(image);
+            this.imageRequestState.set(RequestState.Success);
+          },
+          error: () => this.imageRequestState.set(RequestState.Error),
+        })
+      );
+    }
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+}

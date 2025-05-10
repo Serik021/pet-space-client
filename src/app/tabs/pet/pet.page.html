@@ -6,13 +6,42 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ng-container *ngTemplateOutlet="emptyTemplate"></ng-container>
+  @let petProfiles = petProfiles$ | async;
+
+  @switch (requestState()) {
+    @case (RequestState.Loading) {
+      <ng-container *ngTemplateOutlet="loading"></ng-container>
+    }
+    @case (RequestState.Success) {
+      @if (petProfiles?.length) {
+        <div class="profiles-info">
+          <div class="active-profiles">
+            <h3>Active pet profiles</h3>
+            <span class="badge">{{ petProfiles?.length }}</span>
+          </div>
+          <svg-icon routerLink="create-profile" src="assets/icons/plus-circle.svg" class="add-pet-profile-button" />
+        </div>
+
+        <app-carousel>
+          @for (petProfile of petProfiles; track petProfile.id) {
+            <app-carousel-slide>
+              <ng-template>
+                <app-pet-profile-card [petProfile]="petProfile" />
+              </ng-template>
+            </app-carousel-slide>
+          }
+        </app-carousel>
+      } @else {
+        <ng-container *ngTemplateOutlet="emptyTemplate"></ng-container>
+      }
+    }
+  }
 </ion-content>
 
 <ng-template #emptyTemplate>
   <div class="content">
     <div>
-      <ion-img src="assets/images/no-pet-profiles.svg" alt="no-pet-profiles"></ion-img>
+      <svg-icon src="assets/images/no-pet-profiles.svg" class="add-pet-profile-button" />
 
       <div class="text-message">
         <h2>{{ 'pet_no_profiles_title' | translate }}</h2>
@@ -24,4 +53,13 @@
       {{ 'pet_add_profile_button' | translate }}
     </ion-button>
   </div>
+</ng-template>
+
+<ng-template #loading>
+  <div class="profiles-info">
+    <ion-skeleton-text [animated]="true" class="skeleton--h3"></ion-skeleton-text>
+    <ion-skeleton-text [animated]="true" class="skeleton--add-profile"></ion-skeleton-text>
+  </div>
+  <ion-skeleton-text [animated]="true" class="skeleton--carousel"></ion-skeleton-text>
+  <ion-skeleton-text [animated]="true" class="skeleton--indicators"></ion-skeleton-text>
 </ng-template>
