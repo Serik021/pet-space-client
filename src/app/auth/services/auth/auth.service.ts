@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { NavController } from '@ionic/angular/standalone';
 import { BehaviorSubject, catchError, finalize, from, Observable, switchMap, throwError } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
@@ -13,6 +13,7 @@ import { UnauthorizedService } from '@core/services/unauthorized.service';
 import { StorageService } from '@auth/services/storage/storage.service';
 import { AUTH_SESSION_KEY } from '@auth/services/storage/storage-keys';
 import { VerificationType } from '@shared/enums/verification-type.enum';
+import { ApiService } from '@core/services/api.service';
 
 @Injectable({
   providedIn: 'root',
@@ -23,7 +24,7 @@ export class AuthService {
   public token$ = this.authSessionSubject.pipe(map(session => session?.token));
 
   constructor(
-    private http: HttpClient,
+    private apiService: ApiService,
     private authMapper: AuthMapper,
     private logger: LoggerService,
     private unauthorizedService: UnauthorizedService,
@@ -32,7 +33,7 @@ export class AuthService {
   ) {}
 
   public login(credentials: LoginPayload): Observable<AuthSession> {
-    return this.http.post<AuthResponse>(environment.auth.login, credentials).pipe(
+    return this.apiService.post<AuthResponse>(environment.auth.login, credentials).pipe(
       map((authResponse: AuthResponse) => this.authMapper.mapResponse(authResponse)),
       tap((session: AuthSession) => this.setAuthState(session))
     );
@@ -40,13 +41,13 @@ export class AuthService {
 
   public logout(): Observable<void> {
     return from(this.storageService.get<AuthSession>(AUTH_SESSION_KEY)).pipe(
-      switchMap(session => this.http.post<void>(environment.auth.revokeToken, { token: session.refreshToken })),
+      switchMap(session => this.apiService.post<void>(environment.auth.revokeToken, { token: session.refreshToken })),
       finalize(() => this.setAuthState(null, true))
     );
   }
 
   public register(registerPayload: RegisterPayload): Observable<void> {
-    return this.http.post<void>(environment.auth.register, registerPayload);
+    return this.apiService.post<void>(environment.auth.register, registerPayload);
   }
 
   public setAuthState(session: AuthSession | null, navigateToLoginPage = false): void {
@@ -82,21 +83,21 @@ export class AuthService {
   }
 
   public verifyEmail(verifyEmailPayload: VerifyEmailPayload, verificationType: VerificationType): Observable<void> {
-    return this.http.post<void>(environment.auth.verifyEmail, {
+    return this.apiService.post<void>(environment.auth.verifyEmail, {
       ...verifyEmailPayload,
       verificationType,
     });
   }
 
   public resendVerificationCode(email: string, verificationType: VerificationType): Observable<void> {
-    return this.http.post<void>(environment.auth.resendValidationCode, { email, verificationType });
+    return this.apiService.post<void>(environment.auth.resendValidationCode, { email, verificationType });
   }
 
   public forgotPassword(email: string): Observable<void> {
-    return this.http.post<void>(environment.auth.forgotPassword, { email });
+    return this.apiService.post<void>(environment.auth.forgotPassword, { email });
   }
 
   public resetPassword(resetPasswordPayload: ResetPasswordPayload): Observable<void> {
-    return this.http.post<void>(environment.auth.resetPassword, resetPasswordPayload);
+    return this.apiService.post<void>(environment.auth.resetPassword, resetPasswordPayload);
   }
 }

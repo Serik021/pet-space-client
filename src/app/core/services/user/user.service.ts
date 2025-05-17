@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map, tap } from 'rxjs/operators';
 import { environment } from '@environment';
@@ -8,6 +7,7 @@ import { UserMapper } from '@core/services/user/user.mapper';
 import { User } from '@tabs/account/models/user';
 import { AuthService } from '@auth/services/auth/auth.service';
 import { HttpCache } from '@core/cache/http-cache.decorator';
+import { ApiService } from '@core/services/api.service';
 
 @Injectable()
 export class UserService {
@@ -16,7 +16,7 @@ export class UserService {
   private static readonly USER_CACHE = 'user';
 
   constructor(
-    private http: HttpClient,
+    private apiService: ApiService,
     private userMapper: UserMapper,
     private authService: AuthService
   ) {
@@ -27,14 +27,14 @@ export class UserService {
 
   @HttpCache.cache(UserService.USER_CACHE, () => environment.userProfile.userProfile)
   public getUserProfile(): Observable<User> {
-    return this.http.get<UserProfile>(environment.userProfile.userProfile).pipe(
+    return this.apiService.get<UserProfile>(environment.userProfile.userProfile).pipe(
       map(user => this.userMapper.mapResponse(user)),
       tap(user => this.user.next(user))
     );
   }
 
   public updateUserProfile(payload: Partial<User>): Observable<User> {
-    return this.http.put<UserProfile>(environment.userProfile.userProfile, payload).pipe(
+    return this.apiService.put<UserProfile>(environment.userProfile.userProfile, payload).pipe(
       map(user => this.userMapper.mapResponse(user)),
       tap(user => {
         HttpCache.setCache(UserService.USER_CACHE, environment.userProfile.userProfile, user);
@@ -44,12 +44,12 @@ export class UserService {
   }
 
   public getProfileImage(): Observable<string> {
-    return this.http
-      .get<ArrayBuffer>(environment.images.userProfile, { responseType: 'arraybuffer' as 'json' })
+    return this.apiService
+      .getArrayBuffer(environment.images.userProfile)
       .pipe(map(image => URL.createObjectURL(new Blob([image]))));
   }
 
   public uploadProfileImage(formData: FormData): Observable<void> {
-    return this.http.post<void>(environment.images.userProfile, formData);
+    return this.apiService.post<void>(environment.images.userProfile, formData);
   }
 }
