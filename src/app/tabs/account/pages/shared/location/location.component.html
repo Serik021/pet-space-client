@@ -1,11 +1,11 @@
 @if (isLoading()) {
-  <ng-container *ngTemplateOutlet="locationLoadingBlock"></ng-container>
+  <ng-container *ngTemplateOutlet="locationLoadingBlock" />
 } @else {
   <div class="block" [formGroup]="formGroup()">
     <p class="text text--lg text--semibold title">{{ 'profile_location_title' | translate }}</p>
     <div class="list" formGroupName="address">
       <div class="list-item">
-        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/world-map.svg"></svg-icon>
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/world-map.svg" />
         @if (editMode()) {
           <app-input
             type="text"
@@ -25,7 +25,7 @@
         }
       </div>
       <div class="list-item">
-        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/city.svg"></svg-icon>
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/city.svg" />
         @if (editMode()) {
           <app-input
             type="text"
@@ -49,20 +49,20 @@
 
 <ng-template #locationLoadingBlock>
   <div class="block">
-    <ion-skeleton-text [animated]="true" class="skeleton--title"></ion-skeleton-text>
+    <ion-skeleton-text [animated]="true" class="skeleton--title" />
     <div class="list">
       <div class="list-item">
-        <ion-skeleton-text [animated]="true" class="skeleton--icon"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" class="skeleton--icon" />
         <div class="text-wrapper">
-          <ion-skeleton-text [animated]="true" class="skeleton--text1"></ion-skeleton-text>
-          <ion-skeleton-text [animated]="true" class="skeleton--text2"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton--text1" />
+          <ion-skeleton-text [animated]="true" class="skeleton--text2" />
         </div>
       </div>
       <div class="list-item">
-        <ion-skeleton-text [animated]="true" class="skeleton--icon"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" class="skeleton--icon" />
         <div class="text-wrapper">
-          <ion-skeleton-text [animated]="true" class="skeleton--text1"></ion-skeleton-text>
-          <ion-skeleton-text [animated]="true" class="skeleton--text2"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton--text1" />
+          <ion-skeleton-text [animated]="true" class="skeleton--text2" />
         </div>
       </div>
     </div>

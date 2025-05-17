@@ -10,13 +10,13 @@
 
   @switch (requestState()) {
     @case (RequestState.Loading) {
-      <ng-container *ngTemplateOutlet="loading"></ng-container>
+      <ng-container *ngTemplateOutlet="loading" />
     }
     @case (RequestState.Success) {
       @if (petProfiles?.length) {
         <div class="profiles-info">
           <div class="active-profiles">
-            <h3>Active pet profiles</h3>
+            <h3>{{ 'pet_active_profiles' | translate }}</h3>
             <span class="badge">{{ petProfiles?.length }}</span>
           </div>
           <svg-icon routerLink="create-profile" src="assets/icons/plus-circle.svg" class="add-pet-profile-button" />
@@ -32,7 +32,7 @@
           }
         </app-carousel>
       } @else {
-        <ng-container *ngTemplateOutlet="emptyTemplate"></ng-container>
+        <ng-container *ngTemplateOutlet="emptyTemplate" />
       }
     }
   }
@@ -57,9 +57,9 @@
 
 <ng-template #loading>
   <div class="profiles-info">
-    <ion-skeleton-text [animated]="true" class="skeleton--h3"></ion-skeleton-text>
-    <ion-skeleton-text [animated]="true" class="skeleton--add-profile"></ion-skeleton-text>
+    <ion-skeleton-text [animated]="true" class="skeleton--h3" />
+    <ion-skeleton-text [animated]="true" class="skeleton--add-profile" />
   </div>
-  <ion-skeleton-text [animated]="true" class="skeleton--carousel"></ion-skeleton-text>
-  <ion-skeleton-text [animated]="true" class="skeleton--indicators"></ion-skeleton-text>
+  <ion-skeleton-text [animated]="true" class="skeleton--carousel" />
+  <ion-skeleton-text [animated]="true" class="skeleton--indicators" />
 </ng-template>

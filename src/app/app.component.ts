@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
-import { ThemeService } from '@auth/services/theme.service';
-import { PlatformService } from '@auth/services/platform.service';
+import { ThemeService } from '@core/services/theme.service';
+import { PlatformService } from '@core/services/platform.service';
 
 @Component({
   selector: 'app-root',

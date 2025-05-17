@@ -3,9 +3,7 @@ import { Injectable } from '@angular/core';
 import { defaultIfEmpty, Observable } from 'rxjs';
 import { I18nService } from '@core/i18n/i18n.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class I18nResolver {
   constructor(private i18nService: I18nService) {}
 

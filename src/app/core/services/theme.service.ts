@@ -1,13 +1,11 @@
 import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
-import { StorageService } from '@auth/services/storage/storage.service';
-import { THEME } from '@auth/services/storage/storage-keys';
-import { PlatformService } from '@auth/services/platform.service';
+import { StorageService } from '@core/services/storage/storage.service';
+import { THEME } from '@core/services/storage/storage-keys';
+import { PlatformService } from '@core/services/platform.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class ThemeService {
   public selectedThemeTitle = signal(ThemeTitle[Theme.System]);
   public darkMode$ = new BehaviorSubject<boolean>(false);

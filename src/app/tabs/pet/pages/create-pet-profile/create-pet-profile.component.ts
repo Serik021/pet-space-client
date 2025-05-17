@@ -39,10 +39,11 @@ import { MetricSystem } from '@tabs/pet/pages/create-pet-profile/metric-system.m
 import { MetricConverter } from '@shared/helpers/metric-converter';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 import { PetType } from '@tabs/pet/models/pet-type';
-import { PetTypes } from '@tabs/pet/models/pet-types.enum';
+import { PetMaxWeightMapper, PetTypeMapper, PetTypes } from '@tabs/pet/models/pet-types.enum';
 import { Utils } from '@shared/helpers/utils';
 import { PetPayload } from '@tabs/pet/models/pet.model';
 import { IonSelectValidationDirective } from '@shared/directives/select-validation.diretive';
+import { HttpCache } from '@core/cache/http-cache.decorator';
 
 @Component({
   selector: 'app-create-profile',
@@ -85,6 +86,8 @@ export class CreatePetProfileComponent implements OnInit {
   public breeds$!: Observable<string[]>;
   public genders$!: Observable<string[]>;
   public colors$!: Observable<string[]>;
+  public readonly petTypesMapper = PetTypeMapper;
+  public readonly petMaxWeightMapper = PetMaxWeightMapper;
 
   constructor(
     private router: Router,
@@ -136,6 +139,7 @@ export class CreatePetProfileComponent implements OnInit {
       .pipe(finalize(() => loading.dismiss()))
       .subscribe({
         next: () => {
+          HttpCache.clear(PetService.PROFILES_CACHE);
           this.navController.navigateRoot('/tabs/pet');
         },
       });

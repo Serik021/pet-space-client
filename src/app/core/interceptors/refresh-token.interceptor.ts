@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, filter, take, switchMap } from 'rxjs/operators';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 import { AuthSession } from '@auth/models/auth-session';
 
 @Injectable()

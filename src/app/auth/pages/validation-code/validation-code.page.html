@@ -1,6 +1,6 @@
 <ion-content [fullscreen]="true" class="ion-padding">
   <div class="content-center">
-    <img src="assets/icons/validation.svg" alt="validation-icon" />
+    <svg-icon src="assets/icons/validation.svg" />
     <h2 class="ion-text-center">{{ 'validation_code_title' | translate }}</h2>
     <p class="text text--lg text--medium ion-text-center ion-no-margin">
       {{ 'validation_code_info' | translate }}
@@ -10,9 +10,9 @@
       (onInputChange)="message.set('')"
       class="ion-text-center ion-margin-vertical"
       (keydown.enter)="submitCode()"
-      [config]="config"></ng-otp-input>
+      [config]="config" />
     <div class="validation-error ion-justify-content-center" [@collapse]="message() ? 'visible' : 'hidden'">
-      <ion-icon name="close-circle"></ion-icon>
+      <ion-icon name="close-circle" />
       <p class="text--xs">{{ message() | translate }}</p>
     </div>
     <ion-button class="ion-margin-top" type="button" color="primary" expand="block" size="large" (click)="submitCode()">

@@ -6,18 +6,16 @@ import { map, tap } from 'rxjs/operators';
 import { environment } from '@environment';
 import { AuthSession } from '@auth/models/auth-session';
 import { AuthResponse } from '@auth/models/auth-response.model';
-import { AuthMapper } from '@auth/services/auth/auth.mapper';
+import { AuthMapper } from '@core/services/auth/auth.mapper';
 import { LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { UnauthorizedService } from '@core/services/unauthorized.service';
-import { StorageService } from '@auth/services/storage/storage.service';
-import { AUTH_SESSION_KEY } from '@auth/services/storage/storage-keys';
+import { StorageService } from '@core/services/storage/storage.service';
+import { AUTH_SESSION_KEY } from '@core/services/storage/storage-keys';
 import { VerificationType } from '@shared/enums/verification-type.enum';
 import { ApiService } from '@core/services/api.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class AuthService {
   private authSessionSubject = new BehaviorSubject<AuthSession | null>(null);
   public isLoggedIn$ = this.authSessionSubject.pipe(map(session => !!session?.token));

@@ -4,9 +4,7 @@ import { AuthSession } from '@auth/models/auth-session';
 import { validateSync } from 'class-validator';
 import { mapErrorListToString } from '@shared/helpers/class-validator';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class AuthMapper {
   public mapResponse(response: AuthResponse): AuthSession {
     if (!response) {

@@ -23,12 +23,13 @@ import { Config } from 'ng-otp-input/lib/models/config';
 import { otpInputConfig } from '@shared/configs/otp-input.config';
 import { collapse } from '@shared/animations';
 import { ValidationCodePayload } from '@auth/pages/validation-code/validation-code.model';
-import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@auth/services/storage/storage-keys';
-import { StorageService } from '@auth/services/storage/storage.service';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@core/services/storage/storage-keys';
+import { StorageService } from '@core/services/storage/storage.service';
+import { AuthService } from '@core/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
-import { ModalService } from '@auth/services/modal.service';
+import { ModalService } from '@core/services/modal.service';
 import { VerificationType } from '@shared/enums/verification-type.enum';
+import { SvgIconComponent } from 'angular-svg-icon';
 
 @Component({
   selector: 'app-forgot-password-verification',
@@ -46,6 +47,7 @@ import { VerificationType } from '@shared/enums/verification-type.enum';
     IonIcon,
     NgOtpInputModule,
     TranslateModule,
+    SvgIconComponent,
   ],
 })
 export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter {

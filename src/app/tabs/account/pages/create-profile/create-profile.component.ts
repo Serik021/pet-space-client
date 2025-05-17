@@ -14,7 +14,7 @@ import {
   ContactInformationControls,
   LocationControls,
   PhotoControls,
-} from '@tabs/account/form-controls/account-controls';
+} from '@tabs/account/pages/create-profile/account-controls';
 import { LocationComponent } from '@tabs/account/pages/shared/location/location.component';
 import { User } from '@tabs/account/models/user';
 import { UserService } from '@core/services/user/user.service';

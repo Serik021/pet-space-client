@@ -12,8 +12,8 @@
   [placeholder]="selectedCountry().placeholder"
   [disabled]="disabled()">
   <div slot="start" class="icon-wrapper" (click)="$event.preventDefault()">
-    <svg-icon [src]="selectedCountry().icon" id="select-country"></svg-icon>
-    <ion-icon name="chevron-down-outline"></ion-icon>
+    <svg-icon [src]="selectedCountry().icon" id="select-country" />
+    <ion-icon name="chevron-down-outline" />
   </div>
 </ion-input>
 

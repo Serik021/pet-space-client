@@ -2,7 +2,7 @@ import { ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, Url
 import { inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 
 export const AuthGuard: CanActivateFn = (
   _: ActivatedRouteSnapshot,

@@ -8,7 +8,7 @@
       (ionInput)="handleInput($event)"
       (ionBlur)="preventBlur($event)" />
     <div class="icon-wrapper" (click)="dismiss()">
-      <ion-icon name="close-outline"></ion-icon>
+      <ion-icon name="close-outline" />
     </div>
   </div>
 
@@ -17,7 +17,7 @@
       @for (city of cities; track city.id) {
         <ion-item (click)="dismiss(city)">
           <ion-avatar slot="start">
-            <svg-icon src="assets/icons/world-map.svg" class="default"></svg-icon>
+            <svg-icon src="assets/icons/world-map.svg" class="default" />
           </ion-avatar>
           <ion-label>
             <h2>{{ city.name }}</h2>

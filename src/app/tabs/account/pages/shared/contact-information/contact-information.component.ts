@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { IonSkeletonText } from '@ionic/angular/standalone';
-import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/account-information-form';
+import { VALIDATION_MESSAGES } from '@tabs/account/validation-messages/account-information-form';
 import { DatetimeComponent } from '@shared/components/datetime/datetime.component';
 import { InputComponent } from '@shared/components/input/input.component';
 import { IsoDatePipe } from '@shared/pipes/iso-date.pipe';

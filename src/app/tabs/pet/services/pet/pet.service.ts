@@ -14,11 +14,11 @@ import { buildQueryParams } from '@shared/helpers/query-params';
 @Injectable()
 export class PetService {
   // Cache namespaces
-  private static readonly TYPES_CACHE = 'pet-types';
-  private static readonly BREEDS_CACHE = 'pet-breeds';
-  private static readonly GENDERS_CACHE = 'pet-genders';
-  private static readonly COLORS_CACHE = 'pet-colors';
-  private static readonly PROFILES_CACHE = 'pet-profiles';
+  public static readonly TYPES_CACHE = 'pet-types';
+  public static readonly BREEDS_CACHE = 'pet-breeds';
+  public static readonly GENDERS_CACHE = 'pet-genders';
+  public static readonly COLORS_CACHE = 'pet-colors';
+  public static readonly PROFILES_CACHE = 'pet-profiles';
 
   constructor(
     private apiService: ApiService,

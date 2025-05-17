@@ -2,7 +2,9 @@
   <div class="content">
     <div class="profile-info">
       <h1 class="profile-name">{{ petProfile().name }}</h1>
-      <p class="profile-details">Dog | {{ petProfile().breed }}</p>
+      <p class="profile-details">
+        {{ petTypesMapper.get(petProfile().petType) ?? '' | translate }} | {{ petProfile().breed }}
+      </p>
     </div>
 
     @switch (imageRequestState()) {
@@ -10,7 +12,7 @@
         <ion-img [src]="petProfileImage()" [alt]="petProfile().name" class="profile-image" />
       }
       @case (RequestState.Loading) {
-        <ion-skeleton-text [animated]="true" class="skeleton--profile-image"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" class="skeleton--profile-image" />
       }
       @default {
         <svg-icon src="assets/icons/pet-placeholder.svg" class="profile-image" />

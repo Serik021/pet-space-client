@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonContent, IonHeader, IonSkeletonText, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import {
+  IonButton,
+  IonContent,
+  IonHeader,
+  IonSkeletonText,
+  IonTitle,
+  IonToolbar,
+  ViewDidEnter,
+} from '@ionic/angular/standalone';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
@@ -36,14 +44,19 @@ import { SvgIconComponent } from 'angular-svg-icon';
     SvgIconComponent,
   ],
 })
-export class PetPage implements OnInit {
+export class PetPage implements ViewDidEnter {
   public petProfiles$!: Observable<Pet[]>;
   public requestState = signal(RequestState.Loading);
   public readonly RequestState = RequestState;
 
-  constructor(private petService: PetService) {}
+  constructor(
+    private petService: PetService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
-  public ngOnInit(): void {
+  public ionViewDidEnter(): void {
+    this.requestState.set(RequestState.Loading);
     this.petProfiles$ = this.petService.getPetProfiles().pipe(tap(() => this.requestState.set(RequestState.Success)));
+    this.cdr.markForCheck();
   }
 }

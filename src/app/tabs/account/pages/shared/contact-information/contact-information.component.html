@@ -1,5 +1,5 @@
 @if (isLoading()) {
-  <ng-container *ngTemplateOutlet="contactInformationLoadingBlock"></ng-container>
+  <ng-container *ngTemplateOutlet="contactInformationLoadingBlock" />
 } @else {
   <div class="block" [formGroup]="formGroup()">
     <p class="text text--lg text--semibold title">{{ 'profile_contact_information_title' | translate }}</p>
@@ -31,7 +31,7 @@
         }
       </div>
       <div class="list-item">
-        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/email.svg"></svg-icon>
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/email.svg" />
         @if (editMode()) {
           <app-input
             type="email"
@@ -48,7 +48,7 @@
         }
       </div>
       <div class="list-item">
-        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/phone.svg"></svg-icon>
+        <svg-icon [class.edit-mode]="editMode()" src="assets/icons/phone.svg" />
         @if (editMode()) {
           <app-phone-input
             type="text"

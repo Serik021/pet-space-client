@@ -7,20 +7,20 @@ import { LoggerService } from '@core/logger/logger.service';
 import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { TranslateHttpLoader } from '@core/i18n/translate-http-loader';
 import { Device } from '@capacitor/device';
-import { StorageService } from '@auth/services/storage/storage.service';
-import { LANGUAGE } from '@auth/services/storage/storage-keys';
+import { StorageService } from '@core/services/storage/storage.service';
+import { LANGUAGE } from '@core/services/storage/storage-keys';
 import { LocaleCode, LocaleCodes } from '@shared/enums/locale-code';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class I18nService {
-  public selectedLanguageTitle = signal(LanguageTitle[Language.en]);
-  public localCode = signal(LocaleCode.EN);
   private supportedLanguages: Language[] = [Language.en, Language.uk];
   private currentLanguageSubject = new BehaviorSubject<Language>(Language.en);
   private sourceNames = new Set<string>();
   private loadedSources = new Map<string, Record<string, string>>();
+
+  public selectedLanguageTitle = signal(LanguageTitle[Language.en]);
+  public localCode = signal(LocaleCode.EN);
+  public currentLanguage$ = this.currentLanguageSubject.asObservable();
 
   constructor(
     private http: HttpClient,

@@ -15,19 +15,19 @@ import {
 import { addIcons } from 'ionicons';
 import { logoApple, logoGoogle } from 'ionicons/icons';
 import { finalize, Subscription, switchMap } from 'rxjs';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
-import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/login-form';
+import { VALIDATION_MESSAGES } from '@auth/pages/login/login-form';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
-import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
-import { StorageService } from '@auth/services/storage/storage.service';
-import { LoginControls } from '@auth/form-controls/login.controls';
+import { EMAIL_TO_VERIFY_KEY } from '@core/services/storage/storage-keys';
+import { StorageService } from '@core/services/storage/storage.service';
+import { LoginControls } from '@auth/pages/login/login.controls';
 import { UserService } from '@core/services/user/user.service';
 import { User } from '@tabs/account/models/user';
 

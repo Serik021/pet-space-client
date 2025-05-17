@@ -2,9 +2,7 @@ import { Injectable } from '@angular/core';
 import { createAnimation } from '@ionic/angular';
 import { Animation } from '@ionic/core';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class ModalAnimationService {
   public static enterAnimation(baseEl: HTMLElement): Animation {
     const root = baseEl.shadowRoot!;

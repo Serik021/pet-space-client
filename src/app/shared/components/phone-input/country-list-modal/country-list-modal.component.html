@@ -5,14 +5,14 @@
       showClearButton="never"
       (ionInput)="searchbarInput($event)" />
     <div class="icon-wrapper" (click)="dismiss()">
-      <ion-icon name="close-outline"></ion-icon>
+      <ion-icon name="close-outline" />
     </div>
   </div>
 
   <ion-list id="modal-list" [inset]="true">
     @for (country of filteredItems; track country.title) {
       <ion-item (click)="select(country)">
-        <svg-icon [src]="country.icon"></svg-icon>
+        <svg-icon [src]="country.icon" />
         {{ country.title }}
         ({{ country.countryCode }})
       </ion-item>

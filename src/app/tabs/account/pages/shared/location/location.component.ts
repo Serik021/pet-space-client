@@ -6,7 +6,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { InputComponent } from '@shared/components/input/input.component';
-import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/account-information-form';
+import { VALIDATION_MESSAGES } from '@tabs/account/validation-messages/account-information-form';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountryAutocompleteComponent } from '@tabs/account/pages/shared/country-autocomplete/country-autocomplete.component';
 import { Country } from '@tabs/account/models/country';

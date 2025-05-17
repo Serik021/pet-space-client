@@ -5,9 +5,7 @@ import { environment } from '@environment';
 import { HttpCache } from '@core/cache/http-cache.decorator';
 import { ApiService } from '@core/services/api.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class ImagesService {
   private static readonly IMAGES_CACHE = 'images';
 

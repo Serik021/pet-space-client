@@ -4,9 +4,7 @@ import { ToastOptions } from '@ionic/core/dist/types/components/toast/toast-inte
 import { addIcons } from 'ionicons';
 import { checkmarkDoneCircleOutline, closeCircleOutline } from 'ionicons/icons';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class AlertService {
   private commonConfig: ToastOptions = {
     duration: 2500,

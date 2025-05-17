@@ -17,12 +17,13 @@ import { addIcons } from 'ionicons';
 import { exitOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
-import { ThemeService } from '@auth/services/theme.service';
+import { ThemeService } from '@core/services/theme.service';
 import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { I18nService } from '@core/i18n/i18n.service';
+import { SvgIconComponent } from 'angular-svg-icon';
 
 interface ThemePayload {
   theme: Theme;
@@ -37,7 +38,18 @@ interface LanguagePayload {
   templateUrl: 'account.page.html',
   styleUrls: ['account.page.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, TranslateModule, IonImg, IonButton, IonIcon, RouterLink],
+  imports: [
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    TranslateModule,
+    IonImg,
+    IonButton,
+    IonIcon,
+    RouterLink,
+    SvgIconComponent,
+  ],
 })
 export class AccountPage {
   public selectedTheme = this.themeService.selectedThemeTitle;

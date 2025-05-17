@@ -13,16 +13,17 @@ import {
 } from '@ionic/angular/standalone';
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
-import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/forgot-password-form';
+import { VALIDATION_MESSAGES } from '@auth/pages/forgot-password/forgot-password-form';
 import { FormUtils } from '@shared/form/form-utils';
-import { AuthService } from '@auth/services/auth/auth.service';
-import { EMAIL_TO_VERIFY_KEY, FORGOT_PASSWORD_EMAIL_KEY } from '@auth/services/storage/storage-keys';
-import { StorageService } from '@auth/services/storage/storage.service';
+import { AuthService } from '@core/services/auth/auth.service';
+import { EMAIL_TO_VERIFY_KEY, FORGOT_PASSWORD_EMAIL_KEY } from '@core/services/storage/storage-keys';
+import { StorageService } from '@core/services/storage/storage.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
-import { ForgotPasswordControls } from '@auth/form-controls/forgot-password.controls';
+import { ForgotPasswordControls } from '@auth/pages/forgot-password/forgot-password.controls';
+import { SvgIconComponent } from 'angular-svg-icon';
 
 @Component({
   selector: 'app-forgot-password',
@@ -41,6 +42,7 @@ import { ForgotPasswordControls } from '@auth/form-controls/forgot-password.cont
     ReactiveFormsModule,
     InputComponent,
     ValidationErrorDirective,
+    SvgIconComponent,
   ],
 })
 export class ForgotPasswordComponent implements OnInit {

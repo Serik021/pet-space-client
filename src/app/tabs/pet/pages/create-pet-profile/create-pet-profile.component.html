@@ -15,11 +15,13 @@
             [label]="'create_pet_profile_type_label' | translate"
             (ionChange)="onPetTypeChange($event)">
             @for (petType of petTypes; track petType.typeEnum) {
-              <ion-select-option [value]="petType.typeEnum">{{ petType.description }}</ion-select-option>
+              <ion-select-option [value]="petType.typeEnum">
+                {{ petTypesMapper.get(petType.typeEnum) ?? '' | translate }}
+              </ion-select-option>
             }
           </ion-select>
         } @else {
-          <ion-skeleton-text [animated]="true" class="skeleton--select"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton--select" />
         }
 
         @if (Utils.isValueDefined(petInformationForm.value?.petType)) {
@@ -34,7 +36,7 @@
               }
             </ion-select>
           } @else {
-            <ion-skeleton-text [animated]="true" class="skeleton--select"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" class="skeleton--select" />
           }
 
           @if (genders) {
@@ -48,7 +50,7 @@
               }
             </ion-select>
           } @else {
-            <ion-skeleton-text [animated]="true" class="skeleton--select"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" class="skeleton--select" />
           }
 
           @if (colors) {
@@ -61,7 +63,7 @@
               }
             </ion-select>
           } @else {
-            <ion-skeleton-text [animated]="true" class="skeleton--select"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" class="skeleton--select" />
           }
         }
       </div>
@@ -150,7 +152,10 @@
         <p class="text--semibold">{{ 'create_pet_profile_weight_question' | translate }}</p>
         <p class="text-p text--sub text--sm">{{ 'create_pet_profile_weight_p' | translate }}</p>
 
-        <app-range formControlName="weightInKg" [metricSystem]="currentMetricSystem"></app-range>
+        <app-range
+          formControlName="weightInKg"
+          [metricSystem]="currentMetricSystem"
+          [max]="petMaxWeightMapper.get(petInformationForm.value?.petType) ?? 100" />
 
         <ion-segment [value]="currentMetricSystem" (ionChange)="changeMetricSystem($event)">
           <ion-segment-button [value]="MetricSystem.Kg">

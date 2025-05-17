@@ -4,9 +4,9 @@
       <header>
         <div class="right-slot">
           @if (this.step() === 0 && backNavigationLink()) {
-            <svg-icon src="assets/icons/back.svg" (click)="navigateToPreviousScreen()"></svg-icon>
+            <svg-icon src="assets/icons/back.svg" (click)="navigateToPreviousScreen()" />
           } @else if (this.step() > 0) {
-            <svg-icon src="assets/icons/back.svg" (click)="prevStep()"></svg-icon>
+            <svg-icon src="assets/icons/back.svg" (click)="prevStep()" />
           }
         </div>
         <div class="title-wrapper">
@@ -35,6 +35,6 @@
 
 <ion-content class="ion-padding">
   <div class="content-wrapper">
-    <ng-container *ngTemplateOutlet="currentStepTemplate()"></ng-container>
+    <ng-container *ngTemplateOutlet="currentStepTemplate()" />
   </div>
 </ion-content>

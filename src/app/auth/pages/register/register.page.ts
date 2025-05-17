@@ -13,21 +13,21 @@ import {
 import { addIcons } from 'ionicons';
 import { checkmarkOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
 import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
-import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/register-form';
+import { VALIDATION_MESSAGES } from '@auth/pages/register/register-form';
 import { passwordMatchValidator } from '@shared/form/validators';
-import { StorageService } from '@auth/services/storage/storage.service';
-import { EMAIL_TO_VERIFY_KEY } from '@auth/services/storage/storage-keys';
+import { StorageService } from '@core/services/storage/storage.service';
+import { EMAIL_TO_VERIFY_KEY } from '@core/services/storage/storage-keys';
 import { TranslationMessage } from '@shared/modals/modal.configs';
-import { ModalService } from '@auth/services/modal.service';
+import { ModalService } from '@core/services/modal.service';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
-import { RegisterControls } from '@auth/form-controls/register.controls';
+import { RegisterControls } from '@auth/pages/register/register.controls';
 
 @Component({
   selector: 'app-register',

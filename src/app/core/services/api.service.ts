@@ -30,9 +30,7 @@ interface HttpRequestOptions {
   headers?: Record<string, string>;
 }
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class ApiService {
   private readonly defaultRetryConfig: RetryConfig = {
     maxRetries: 3,
@@ -52,7 +50,7 @@ export class ApiService {
    * List of URL patterns for which retry should be skipped
    * Can be full URLs or partial URL patterns
    */
-  private noRetryUrls: string[] = [environment.auth.refreshToken];
+  private noRetryUrls: string[] = [environment.auth.revokeToken, environment.auth.refreshToken];
 
   constructor(private http: HttpClient) {}
 
@@ -99,7 +97,11 @@ export class ApiService {
   }
 
   private transformRequestOptions(options?: HttpRequestOptions): HttpOptions {
-    const params = options?.params ? buildQueryParams(options.params) : undefined;
+    const params = options?.params
+      ? options.params instanceof HttpParams
+        ? options.params
+        : buildQueryParams(options.params)
+      : undefined;
     const headers = new HttpHeaders(options?.headers || {});
 
     return {

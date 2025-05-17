@@ -10,6 +10,7 @@ import {
   HostListener,
   AfterViewInit,
   effect,
+  linkedSignal,
 } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IonRange } from '@ionic/angular/standalone';
@@ -32,8 +33,9 @@ import { MetricConverter } from '@shared/helpers/metric-converter';
 })
 export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewInit {
   public min = 0;
-  public max = 100;
   public step = 0.1;
+  public max = input<number>(100);
+  public maxValue = linkedSignal(() => this.max());
   public formControlName = input<string>();
   public metricSystem = input.required<MetricSystem>();
   public inputValue = 0;
@@ -128,11 +130,11 @@ export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewIn
       return;
     }
 
-    const numericValue = Math.min(parseFloat(value), this.max);
+    const numericValue = Math.min(parseFloat(value), this.maxValue());
     this.inputValue = numericValue;
 
-    if (numericValue === this.max) {
-      this.inputElement.nativeElement.value = this.max.toString();
+    if (numericValue === this.maxValue()) {
+      this.inputElement.nativeElement.value = this.maxValue.toString();
     }
 
     this.onChange(this.inputValue);
@@ -150,12 +152,12 @@ export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewIn
   }
 
   public convertKgToLb(): void {
-    this.max = 220.4;
+    this.maxValue.set(MetricConverter.KgToLb(this.max()));
     this.handleNewInputValue(MetricConverter.KgToLb(this.inputValue).toString());
   }
 
   public convertLbToKg(): void {
-    this.max = 100;
+    this.maxValue.set(this.max());
     this.handleNewInputValue(MetricConverter.LbToKg(this.inputValue).toString());
   }
 }

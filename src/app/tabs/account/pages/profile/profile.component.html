@@ -3,7 +3,7 @@
     <ion-title>
       <header>
         <div class="right-slot">
-          <ion-back-button default-href="/tabs/account" icon="assets/icons/back.svg"></ion-back-button>
+          <ion-back-button default-href="/tabs/account" icon="assets/icons/back.svg" />
         </div>
         <div class="title-wrapper">
           <h4 class="ion-no-margin">{{ 'profile_title' | translate }}</h4>
@@ -11,9 +11,9 @@
         @if (!isLoading()) {
           <div class="left-slot">
             @if (!editMode()) {
-              <ion-icon name="create-outline" (click)="enableEditMode()"></ion-icon>
+              <ion-icon name="create-outline" (click)="enableEditMode()" />
             } @else {
-              <ion-icon name="checkmark-outline" (click)="updateUserProfile()"></ion-icon>
+              <ion-icon name="checkmark-outline" (click)="updateUserProfile()" />
             }
           </div>
         }
@@ -30,7 +30,7 @@
         [editMode]="editMode()"
         [isLoading]="isLoading()"
         [placeholder]="'assets/icons/user-profile.svg'"
-        (imageChange)="submitPhoto($event)"></app-photo>
+        (imageChange)="submitPhoto($event)" />
     </div>
 
     <app-contact-information

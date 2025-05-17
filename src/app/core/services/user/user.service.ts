@@ -5,7 +5,7 @@ import { environment } from '@environment';
 import { UserProfile } from '@tabs/account/models/user-profile.model';
 import { UserMapper } from '@core/services/user/user.mapper';
 import { User } from '@tabs/account/models/user';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 import { HttpCache } from '@core/cache/http-cache.decorator';
 import { ApiService } from '@core/services/api.service';
 

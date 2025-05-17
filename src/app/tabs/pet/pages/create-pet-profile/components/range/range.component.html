@@ -8,11 +8,11 @@
     (blur)="onTouched(); validate(); inputFocus()"
     [step]="step"
     [min]="min"
-    [max]="max" />
+    [max]="maxValue()" />
 
   <ion-range
     [min]="min"
-    [max]="max"
+    [max]="maxValue()"
     [step]="step"
     [value]="inputValue"
     (ionInput)="onRangeChange($event)"

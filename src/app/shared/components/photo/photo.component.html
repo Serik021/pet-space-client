@@ -5,7 +5,7 @@
     @if (profileImage()) {
       <img [src]="profileImage()" alt="profile-image" />
     } @else {
-      <svg-icon [src]="placeholder()"></svg-icon>
+      <svg-icon [src]="placeholder()" />
     }
 
     @if (editMode()) {

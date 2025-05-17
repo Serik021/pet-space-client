@@ -5,19 +5,22 @@ import { Pet } from '@tabs/pet/models/pet';
 import { ImagesService } from '@core/services/images.service';
 import { RequestState } from '@shared/enums/request-state';
 import { SvgIconComponent } from 'angular-svg-icon';
+import { PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-pet-profile-card',
   templateUrl: './pet-profile-card.component.html',
   styleUrls: ['./pet-profile-card.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonImg, IonSkeletonText, SvgIconComponent],
+  imports: [IonImg, IonSkeletonText, SvgIconComponent, TranslateModule],
 })
 export class PetProfileCardComponent implements OnInit, OnDestroy {
   public petProfile = input.required<Pet>();
   public petProfileImage = signal<string | undefined>(undefined);
   public imageRequestState = signal<RequestState>(RequestState.Initial);
   public readonly RequestState = RequestState;
+  public readonly petTypesMapper = PetTypeMapper;
   private subscription = new Subscription();
 
   constructor(private imagesService: ImagesService) {}

@@ -14,11 +14,14 @@ export class HttpCache {
   private static caches: Map<string, Map<string, CacheEntry<any>>> = new Map();
   private static defaultTTL = 10 * 60 * 1000; // 10 minutes default
 
-  /**
-   * Clears all caches or a specific namespace
-   */
-  public static clear(namespace?: string): void {
-    namespace ? HttpCache.caches.delete(namespace) : HttpCache.caches.clear();
+  public static clear(namespace: string): void {
+    if (HttpCache.caches.has(namespace)) {
+      HttpCache.caches.delete(namespace);
+    }
+  }
+
+  public static clearAll(): void {
+    HttpCache.caches.clear();
   }
 
   /**

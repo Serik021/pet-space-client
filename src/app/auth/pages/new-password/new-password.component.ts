@@ -13,18 +13,19 @@ import {
 import { finalize } from 'rxjs';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { VALIDATION_MESSAGES } from '@shared/form/validation-messages/new-password.form';
+import { VALIDATION_MESSAGES } from '@auth/pages/new-password/new-password.form';
 import { passwordMatchValidator } from '@shared/form/validators';
 import { FormUtils } from '@shared/form/form-utils';
 import { ResetPasswordPayload } from '@auth/models/auth.model';
-import { AuthService } from '@auth/services/auth/auth.service';
-import { StorageService } from '@auth/services/storage/storage.service';
-import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@auth/services/storage/storage-keys';
+import { AuthService } from '@core/services/auth/auth.service';
+import { StorageService } from '@core/services/storage/storage.service';
+import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@core/services/storage/storage-keys';
 import { Utils } from '@shared/helpers/utils';
-import { ModalService } from '@auth/services/modal.service';
+import { ModalService } from '@core/services/modal.service';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
-import { NewPasswordControls } from '@auth/form-controls/new-password.controls';
+import { NewPasswordControls } from '@auth/pages/new-password/new-password.controls';
+import { SvgIconComponent } from 'angular-svg-icon';
 
 @Component({
   selector: 'app-new-password',
@@ -44,6 +45,7 @@ import { NewPasswordControls } from '@auth/form-controls/new-password.controls';
     TranslateModule,
     InputComponent,
     ValidationErrorDirective,
+    SvgIconComponent,
   ],
 })
 export class NewPasswordComponent implements OnInit {

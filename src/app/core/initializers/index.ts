@@ -1,11 +1,11 @@
 import { inject, provideAppInitializer, provideEnvironmentInitializer, EnvironmentProviders } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
 import { appInitializer } from '@core/initializers/app.initializer';
-import { AuthService } from '@auth/services/auth/auth.service';
+import { AuthService } from '@core/services/auth/auth.service';
 import { coreEnvironmentInitializer } from '@core/initializers/core.initializer';
 import { LoggerService } from '@core/logger/logger.service';
 import { I18nService } from '@core/i18n/i18n.service';
-import { ThemeService } from '@auth/services/theme.service';
+import { ThemeService } from '@core/services/theme.service';
 
 export const INITIALIZERS: EnvironmentProviders[] = [
   provideAppInitializer(() => {
