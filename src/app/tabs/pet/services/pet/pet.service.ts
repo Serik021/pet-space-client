@@ -18,6 +18,7 @@ export class PetService {
   public static readonly BREEDS_CACHE = 'pet-breeds';
   public static readonly GENDERS_CACHE = 'pet-genders';
   public static readonly COLORS_CACHE = 'pet-colors';
+  public static readonly PROFILE_IMAGE = 'pet-profile-image';
   public static readonly PROFILES_CACHE = 'pet-profiles';
 
   constructor(
@@ -25,11 +26,24 @@ export class PetService {
     private petMapper: PetMapper
   ) {}
 
+  public getPetProfile(profileId: string): Observable<Pet> {
+    return this.apiService
+      .get<PetDTO>(environment.pet.petProfile, { params: { id: profileId } })
+      .pipe(map(pet => this.petMapper.mapResponse(pet)));
+  }
+
   @HttpCache.cache<Pet[]>(PetService.PROFILES_CACHE, () => environment.pet.myPets)
   public getPetProfiles(): Observable<Pet[]> {
     return this.apiService
       .get<PetDTO[]>(environment.pet.myPets)
       .pipe(map(pets => this.petMapper.mapResponseList(pets)));
+  }
+
+  @HttpCache.cache<string>(PetService.PROFILE_IMAGE, (imageId: string) => environment.images.imageById(imageId))
+  public getProfileImage(imageId: string): Observable<string> {
+    return this.apiService
+      .getArrayBuffer(environment.images.imageById(imageId))
+      .pipe(map(image => URL.createObjectURL(new Blob([image]))));
   }
 
   public createPetProfile(petPayload: PetPayload, profileImage?: FormData): Observable<Pet> {

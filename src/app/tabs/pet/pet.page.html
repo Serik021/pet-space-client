@@ -26,7 +26,7 @@
           @for (petProfile of petProfiles; track petProfile.id) {
             <app-carousel-slide>
               <ng-template>
-                <app-pet-profile-card [petProfile]="petProfile" />
+                <app-pet-profile-card [petProfile]="petProfile" [routerLink]="['pet-profile', petProfile.id]" />
               </ng-template>
             </app-carousel-slide>
           }

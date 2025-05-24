@@ -4,7 +4,11 @@
   </div>
   <div class="date-info">
     <p class="text text--sm">{{ label() | translate }}</p>
-    <ion-datetime-button #datetimeButton [datetime]="datetimeId" [style.display]="!value ? 'none' : 'inline-block'" />
+    <ion-datetime-button
+      #datetimeButton
+      [datetime]="datetimeId"
+      [style.display]="!value ? 'none' : 'inline-block'"
+      [disabled]="disabledState()" />
   </div>
 
   @if (displayAge()) {

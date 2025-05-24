@@ -15,9 +15,17 @@ export const PetInformationControls = {
 
 export const PetDatesControls = {
   dateOfBirth: [null],
-  adoptionDay: [null],
+  dateOfAdoption: [null],
 };
 
 export const PetWeightControls = {
   weightInKg: [0],
+};
+
+export const PetAccountControls = {
+  id: [null, Validators.required],
+  ...PetPhotoNameControls,
+  ...PetInformationControls,
+  ...PetDatesControls,
+  ...PetWeightControls,
 };

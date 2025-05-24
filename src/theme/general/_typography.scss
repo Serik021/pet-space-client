@@ -102,6 +102,14 @@ h4 {
 :root.ios, :root.md {
   .text {
     color: var(--gray-600);
+
+    &--primary {
+      color: var(--gray-800);
+    }
+
+    &--secondary {
+      color: var(--gray-700);
+    }
   }
 }
 
@@ -112,6 +120,14 @@ h4 {
 
       &--sub {
         color: var(--gray-400);
+      }
+
+      &--primary {
+        color: var(--gray-000);
+      }
+
+      &--secondary {
+        color: var(--gray-200);
       }
     }
   }

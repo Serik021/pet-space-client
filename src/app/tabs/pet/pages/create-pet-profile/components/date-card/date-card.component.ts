@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  computed,
   ElementRef,
   forwardRef,
   HostListener,
@@ -49,9 +48,7 @@ export class DateCardComponent implements ControlValueAccessor, OnInit {
   public icon = input.required<string>();
   public displayAge = input<boolean>(false);
   public presentation = input<Presentation>('date-time');
-  public disabled = input<boolean>(false);
-  public disabledSource = signal<boolean | null>(null);
-  public disabledState = computed(() => this.disabledSource() ?? this.disabled());
+  public disabledState = signal<boolean | null>(null);
   public formControlName = input<string>();
   public datetimeId = crypto.randomUUID();
   public today = new Date().toISOString();
@@ -97,7 +94,7 @@ export class DateCardComponent implements ControlValueAccessor, OnInit {
   }
 
   public setDisabledState(isDisabled: boolean): void {
-    this.disabledSource.set(isDisabled);
+    this.disabledState.set(isDisabled);
     this.cdr.markForCheck();
   }
 

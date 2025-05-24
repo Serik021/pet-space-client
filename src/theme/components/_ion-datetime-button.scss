@@ -2,10 +2,15 @@ ion-datetime-button {
   border-radius: 14px;
   border: 1px solid;
   padding: 8px;
+  background: transparent;
 
   &::part(native) {
     background: transparent;
     width: 100%;
+  }
+
+  &[disabled]::part(native) {
+    opacity: 1;
   }
 }
 

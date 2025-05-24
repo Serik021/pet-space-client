@@ -1,0 +1,152 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <header>
+        <div class="right-slot">
+          <ion-back-button default-href="/tabs/pet" icon="assets/icons/back.svg" />
+        </div>
+        <div class="title-wrapper">
+          <h4 class="ion-no-margin">{{ 'pet_profile_title' | translate }}</h4>
+        </div>
+        <div class="left-slot"></div>
+      </header>
+    </ion-title>
+  </ion-toolbar>
+  <div class="border"></div>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @switch (requestState()) {
+    @case (RequestState.Loading) {
+      <ng-container *ngTemplateOutlet="loading" />
+    }
+    @case (RequestState.Success) {
+      <form [formGroup]="petAccountInformationForm">
+        <div class="profile-wrapper ion-margin-bottom">
+          <section class="main-info">
+            <app-photo
+              [formGroup]="petAccountInformationForm"
+              [editMode]="editMode()"
+              [isLoading]="isLoading()"
+              [placeholder]="'assets/icons/pet-placeholder.svg'" />
+            <div class="info">
+              <div class="profile-info">
+                <h1 class="profile-name text--primary">{{ petAccountInformationForm.value.name }}</h1>
+                <p class="profile-details text--secondary">
+                  {{ petTypesMapper.get(petAccountInformationForm.value?.petType) ?? '' | translate }} |
+                  {{ petAccountInformationForm.value?.breed }}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="appearance">
+            <p class="text text--lg text--semibold text--primary">{{ 'pet_profile_appearance_header' | translate }}</p>
+            <div class="distinct-element">
+              <p class="text text--sm text--secondary">{{ 'pet_profile_gender_p' | translate }}</p>
+              <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.gender }}</p>
+            </div>
+
+            @if (petAccountInformationForm.value?.color) {
+              <div class="distinct-element">
+                <p class="text text--sm text--secondary">{{ 'pet_profile_color_p' | translate }}</p>
+                <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.color }}</p>
+              </div>
+            }
+
+            @if (petAccountInformationForm.value?.weightInKg) {
+              <div class="distinct-element">
+                <p class="text text--sm text--secondary">{{ 'pet_profile_weight_p' | translate }}</p>
+                <p class="text text--sm text--primary text--semibold">
+                  {{ petAccountInformationForm.value?.weightInKg }} {{ 'kg_metric_abbr' | translate }}
+                </p>
+              </div>
+            }
+          </section>
+
+          @if (
+            petAccountInformationForm.getRawValue()?.dateOfBirth ||
+            petAccountInformationForm.getRawValue()?.dateOfAdoption
+          ) {
+            <section>
+              <p class="text text--lg text--semibold text--primary">
+                {{ 'pet_profile_important_dates_header' | translate }}
+              </p>
+
+              <div class="dates">
+                @if (petAccountInformationForm.getRawValue()?.dateOfBirth) {
+                  <div class="date-card-wrapper">
+                    <app-date-card
+                      formControlName="dateOfBirth"
+                      [presentation]="'date'"
+                      [preferWheel]="true"
+                      [icon]="'assets/icons/birthday.svg'"
+                      [label]="'create_pet_profile_birthday_text'"
+                      [displayAge]="true" />
+                  </div>
+                }
+
+                @if (petAccountInformationForm.getRawValue()?.dateOfAdoption) {
+                  <div class="date-card-wrapper">
+                    <app-date-card
+                      formControlName="dateOfAdoption"
+                      [presentation]="'date'"
+                      [preferWheel]="true"
+                      [icon]="'assets/icons/adoption.svg'"
+                      [label]="'create_pet_profile_adoption_day_text'" />
+                  </div>
+                }
+              </div>
+            </section>
+          }
+        </div>
+      </form>
+    }
+  }
+</ion-content>
+
+<ng-template #loading>
+  <div class="profile-wrapper ion-margin-bottom">
+    <section class="main-info">
+      <ion-skeleton-text [animated]="true" class="skeleton--pet-profile-image" />
+
+      <div class="info">
+        <div class="profile-info">
+          <ion-skeleton-text [animated]="true" class="skeleton--pet-info-h1" />
+          <ion-skeleton-text [animated]="true" class="skeleton--p" />
+        </div>
+      </div>
+    </section>
+
+    <section class="appearance">
+      <ion-skeleton-text [animated]="true" class="skeleton--h1" />
+      <div class="distinct-element">
+        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
+        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
+      </div>
+
+      <div class="distinct-element">
+        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
+        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
+      </div>
+
+      <div class="distinct-element">
+        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
+        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
+      </div>
+    </section>
+
+    <section>
+      <ion-skeleton-text [animated]="true" class="skeleton--h1" />
+
+      <div class="dates">
+        <div class="date-card-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--date-card" />
+        </div>
+        <div class="date-card-wrapper">
+          <ion-skeleton-text [animated]="true" class="skeleton--date-card" />
+        </div>
+      </div>
+    </section>
+  </div>
+</ng-template>
