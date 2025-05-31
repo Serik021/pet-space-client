@@ -43,5 +43,6 @@
   "pet_profile_important_dates_header": "Important dates",
   "pet_profile_gender_p": "Gender",
   "pet_profile_color_p": "Color",
-  "pet_profile_weight_p": "Weight"
+  "pet_profile_weight_p": "Weight",
+  "pet_profile_delete_button": "Delete Profile"
 }

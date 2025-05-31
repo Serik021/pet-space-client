@@ -3,12 +3,16 @@
     <ion-title>
       <header>
         <div class="right-slot">
-          <ion-back-button default-href="/tabs/pet" icon="assets/icons/back.svg" />
+          <ion-back-button default-href="/tabs/pet" icon="chevron-back-outline" />
         </div>
         <div class="title-wrapper">
           <h4 class="ion-no-margin">{{ 'pet_profile_title' | translate }}</h4>
         </div>
-        <div class="left-slot"></div>
+        <div class="left-slot">
+          @if (editMode()) {
+            <svg-icon class="check-mark-icon" src="assets/icons/check-mark.svg" (click)="updateProfile()" />
+          }
+        </div>
       </header>
     </ion-title>
   </ion-toolbar>
@@ -27,46 +31,134 @@
             <app-photo
               [formGroup]="petAccountInformationForm"
               [editMode]="editMode()"
-              [isLoading]="isLoading()"
-              [placeholder]="'assets/icons/pet-placeholder.svg'" />
+              [isLoading]="isImageLoading()"
+              [placeholder]="'assets/icons/pet-placeholder.svg'"
+              (imageChange)="submitPhoto($event)" />
             <div class="info">
               <div class="profile-info">
-                <h1 class="profile-name text--primary">{{ petAccountInformationForm.value.name }}</h1>
-                <p class="profile-details text--secondary">
-                  {{ petTypesMapper.get(petAccountInformationForm.value?.petType) ?? '' | translate }} |
-                  {{ petAccountInformationForm.value?.breed }}
-                </p>
+                <div class="profile-info-h">
+                  @if (editMode()) {
+                    <app-input
+                      id="petName"
+                      type="text"
+                      [label]="'pet_profile_name_label' | translate"
+                      formControlName="name"
+                      [customErrors]="validationMessages.name" />
+                  } @else {
+                    <h1 class="profile-name text--primary">{{ petAccountInformationForm.value.name }}</h1>
+                  }
+
+                  @if (!editMode()) {
+                    <svg-icon class="edit-icon" src="assets/icons/edit.svg" (click)="toggleEditMode()" />
+                  }
+                </div>
+
+                @if (editMode()) {
+                  @let breeds = breeds$ | async;
+
+                  @if (breeds) {
+                    <ion-select
+                      formControlName="breed"
+                      [customErrors]="validationMessages.petBreed"
+                      [useHostContainer]="true">
+                      @for (breed of breeds; track breed) {
+                        <ion-select-option [value]="breed">{{ breed }}</ion-select-option>
+                      }
+                    </ion-select>
+                  } @else {
+                    <ion-skeleton-text [animated]="true" class="skeleton--select" />
+                  }
+                } @else {
+                  <p class="profile-details text--secondary">
+                    {{ petTypesMapper.get(petAccountInformationForm.value?.petType) ?? '' | translate }} |
+                    {{ petAccountInformationForm.value?.breed }}
+                  </p>
+                }
               </div>
             </div>
           </section>
 
           <section class="appearance">
             <p class="text text--lg text--semibold text--primary">{{ 'pet_profile_appearance_header' | translate }}</p>
-            <div class="distinct-element">
-              <p class="text text--sm text--secondary">{{ 'pet_profile_gender_p' | translate }}</p>
-              <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.gender }}</p>
-            </div>
 
-            @if (petAccountInformationForm.value?.color) {
+            @if (editMode()) {
+              @let genders = genders$ | async;
+
+              @if (genders) {
+                <ion-select
+                  formControlName="gender"
+                  [customErrors]="validationMessages.petGender"
+                  [useHostContainer]="true"
+                  [label]="'create_pet_profile_gender_label' | translate">
+                  @for (gender of genders; track gender) {
+                    <ion-select-option [value]="gender">{{ gender }}</ion-select-option>
+                  }
+                </ion-select>
+              } @else {
+                <ion-skeleton-text [animated]="true" class="skeleton--select" />
+              }
+            } @else {
               <div class="distinct-element">
-                <p class="text text--sm text--secondary">{{ 'pet_profile_color_p' | translate }}</p>
-                <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.color }}</p>
+                <p class="text text--sm text--secondary">{{ 'pet_profile_gender_p' | translate }}</p>
+                <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.gender }}</p>
               </div>
             }
 
-            @if (petAccountInformationForm.value?.weightInKg) {
-              <div class="distinct-element">
-                <p class="text text--sm text--secondary">{{ 'pet_profile_weight_p' | translate }}</p>
-                <p class="text text--sm text--primary text--semibold">
-                  {{ petAccountInformationForm.value?.weightInKg }} {{ 'kg_metric_abbr' | translate }}
-                </p>
-              </div>
+            @if (editMode()) {
+              @let colors = colors$ | async;
+
+              @if (colors) {
+                <ion-select
+                  formControlName="color"
+                  [useHostContainer]="true"
+                  [label]="'create_pet_profile_color_label' | translate">
+                  @for (color of colors; track color) {
+                    <ion-select-option [value]="color">{{ color }}</ion-select-option>
+                  }
+                </ion-select>
+              } @else {
+                <ion-skeleton-text [animated]="true" class="skeleton--select" />
+              }
+            } @else {
+              @if (petAccountInformationForm.value?.color) {
+                <div class="distinct-element">
+                  <p class="text text--sm text--secondary">{{ 'pet_profile_color_p' | translate }}</p>
+                  <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.color }}</p>
+                </div>
+              }
+            }
+
+            @if (editMode()) {
+              <app-range
+                formControlName="weightInKg"
+                [metricSystem]="currentMetricSystem"
+                [max]="petMaxWeightMapper.get(petAccountInformationForm.value?.petType) ?? 100" />
+
+              <ion-segment [value]="currentMetricSystem" (ionChange)="changeMetricSystem($event)">
+                <ion-segment-button [value]="MetricSystem.Kg">
+                  <ion-label>{{ 'kg_metric_abbr' | translate }}</ion-label>
+                </ion-segment-button>
+                <ion-segment-button [value]="MetricSystem.Lb">
+                  <ion-label>{{ 'lb_metric_abbr' | translate }}</ion-label>
+                </ion-segment-button>
+              </ion-segment>
+            } @else {
+              @if (petAccountInformationForm.value?.weightInKg) {
+                <div class="distinct-element">
+                  <p class="text text--sm text--secondary">{{ 'pet_profile_weight_p' | translate }}</p>
+                  <p class="text text--sm text--primary text--semibold">
+                    {{ petAccountInformationForm.value?.weightInKg | weight: measurementUnit() }}
+                    {{ selectedMeasurementUnit() | translate }}
+                  </p>
+                </div>
+              }
             }
           </section>
 
           @if (
             petAccountInformationForm.getRawValue()?.dateOfBirth ||
-            petAccountInformationForm.getRawValue()?.dateOfAdoption
+            petAccountInformationForm.getRawValue()?.dateOfAdoption ||
+            editMode()
           ) {
             <section>
               <p class="text text--lg text--semibold text--primary">
@@ -74,7 +166,7 @@
               </p>
 
               <div class="dates">
-                @if (petAccountInformationForm.getRawValue()?.dateOfBirth) {
+                @if (petAccountInformationForm.getRawValue()?.dateOfBirth || editMode()) {
                   <div class="date-card-wrapper">
                     <app-date-card
                       formControlName="dateOfBirth"
@@ -86,7 +178,7 @@
                   </div>
                 }
 
-                @if (petAccountInformationForm.getRawValue()?.dateOfAdoption) {
+                @if (petAccountInformationForm.getRawValue()?.dateOfAdoption || editMode()) {
                   <div class="date-card-wrapper">
                     <app-date-card
                       formControlName="dateOfAdoption"
@@ -98,6 +190,18 @@
                 }
               </div>
             </section>
+          }
+
+          @if (!editMode()) {
+            <ion-button
+              class="ion-margin-top"
+              color="danger"
+              fill="outline"
+              expand="block"
+              size="large"
+              (click)="deleteProfile()">
+              {{ 'pet_profile_delete_button' | translate }}
+            </ion-button>
           }
         </div>
       </form>

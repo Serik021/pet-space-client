@@ -14,10 +14,19 @@ export class HttpCache {
   private static caches: Map<string, Map<string, CacheEntry<any>>> = new Map();
   private static defaultTTL = 10 * 60 * 1000; // 10 minutes default
 
-  public static clear(namespace: string): void {
-    if (HttpCache.caches.has(namespace)) {
-      HttpCache.caches.delete(namespace);
+  public static clear(namespace: string, key?: string): void {
+    const namespaceCache = HttpCache.caches.get(namespace);
+
+    if (!namespaceCache) {
+      return;
     }
+
+    if (key) {
+      namespaceCache.delete(key);
+      return;
+    }
+
+    HttpCache.caches.delete(namespace);
   }
 
   public static clearAll(): void {
@@ -80,5 +89,13 @@ export class HttpCache {
       value: response,
       timestamp: Date.now(),
     });
+  }
+
+  public static getNamespaceCache<T>(namespace: string): Map<string, CacheEntry<T>> | undefined {
+    return HttpCache.caches.get(namespace);
+  }
+
+  public static getCache<T>(namespace: string, key: string): CacheEntry<T> | undefined {
+    return HttpCache.caches.get(namespace)?.get(key);
   }
 }

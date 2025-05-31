@@ -10,6 +10,8 @@ import {
   LoadingController,
   NavController,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { chevronBackOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { TranslateModule } from '@ngx-translate/core';
@@ -59,7 +61,9 @@ export class NewPasswordComponent implements OnInit {
     private storageService: StorageService,
     private navController: NavController,
     private modalService: ModalService
-  ) {}
+  ) {
+    addIcons({ chevronBackOutline });
+  }
 
   public ngOnInit(): void {
     this.buildForm();

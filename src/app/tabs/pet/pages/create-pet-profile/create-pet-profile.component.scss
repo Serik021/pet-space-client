@@ -73,22 +73,10 @@ app-date-card + app-date-card {
   .circle {
     border: 1px solid var(--gray-150);
   }
-
-  ion-segment {
-    --background: var(--blue-300);
-  }
 }
 
 :host-context(.dark-mode) {
   .circle {
     border: 1px solid var(--gray-700);
-  }
-
-  ion-segment {
-    --background: var(--gray-850);
-
-    ion-segment-button {
-      --indicator-color: var(--blue-500);
-    }
   }
 }

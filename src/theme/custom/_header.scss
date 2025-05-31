@@ -54,6 +54,10 @@ header {
   border-right: 10rem solid transparent;
 }
 
+ion-header {
+  backdrop-filter: blur(33px);
+}
+
 :root.ios, :root.md {
   .border {
     border-bottom-color: var(--gray-200);

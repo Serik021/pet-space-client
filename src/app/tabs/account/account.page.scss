@@ -33,9 +33,8 @@
     display: grid;
     grid-template-columns: 50px 1fr 50px;
     gap: 8px 0;
-    align-items: center;
 
-    ion-img {
+    ion-img, svg-icon {
       width: 34px;
     }
 

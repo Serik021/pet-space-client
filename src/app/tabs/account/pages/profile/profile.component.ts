@@ -10,7 +10,7 @@ import {
   LoadingController,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { checkmarkOutline, createOutline } from 'ionicons/icons';
+import { checkmarkOutline, chevronBackOutline, createOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
@@ -57,7 +57,7 @@ export class ProfileComponent implements OnInit {
     private loadingController: LoadingController,
     private logger: LoggerService
   ) {
-    addIcons({ createOutline, checkmarkOutline });
+    addIcons({ createOutline, checkmarkOutline, chevronBackOutline });
   }
 
   public ngOnInit(): void {

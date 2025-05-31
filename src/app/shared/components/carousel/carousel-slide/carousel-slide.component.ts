@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, contentChild, signal, Signal, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, contentChild, Signal, TemplateRef } from '@angular/core';
 
 @Component({
   selector: 'app-carousel-slide',
@@ -8,9 +8,4 @@ import { ChangeDetectionStrategy, Component, contentChild, signal, Signal, Templ
 })
 export class CarouselSlideComponent {
   public templateRef: Signal<TemplateRef<unknown> | null> = contentChild.required(TemplateRef, { read: TemplateRef });
-  public isActive = signal(false);
-
-  public setActiveState(active: boolean): void {
-    this.isActive.set(active);
-  }
 }

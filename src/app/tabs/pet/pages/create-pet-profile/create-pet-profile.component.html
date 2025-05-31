@@ -155,7 +155,8 @@
         <app-range
           formControlName="weightInKg"
           [metricSystem]="currentMetricSystem"
-          [max]="petMaxWeightMapper.get(petInformationForm.value?.petType) ?? 100" />
+          [max]="petMaxWeightMapper.get(petInformationForm.value?.petType) ?? 100"
+          [forceFocus]="true" />
 
         <ion-segment [value]="currentMetricSystem" (ionChange)="changeMetricSystem($event)">
           <ion-segment-button [value]="MetricSystem.Kg">

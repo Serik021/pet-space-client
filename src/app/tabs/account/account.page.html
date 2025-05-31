@@ -44,6 +44,16 @@
             <p class="text text--sm">{{ selectedTheme() | translate }}</p>
           </div>
         </div>
+
+        <div class="border"></div>
+
+        <div class="settings-option" (click)="presentMeasurementUnitOptions()">
+          <svg-icon src="assets/icons/measure.svg" />
+          <div>
+            <p class="text text--semibold">{{ 'settings_measurement_title' | translate }}</p>
+            <p class="text text--sm">{{ selectedMeasurementUnit() | translate }}</p>
+          </div>
+        </div>
       </div>
 
       <ion-button fill="outline" expand="block" color="danger" (click)="logout()">

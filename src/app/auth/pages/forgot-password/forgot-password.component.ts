@@ -11,6 +11,8 @@ import {
   LoadingController,
   NavController,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { chevronBackOutline } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@auth/pages/forgot-password/forgot-password-form';
@@ -55,7 +57,9 @@ export class ForgotPasswordComponent implements OnInit {
     private authService: AuthService,
     private storageService: StorageService,
     private logger: LoggerService
-  ) {}
+  ) {
+    addIcons({ chevronBackOutline });
+  }
 
   public ngOnInit(): void {
     this.buildForm();

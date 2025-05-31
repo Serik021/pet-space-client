@@ -18,6 +18,7 @@ import { ThemeService } from '@core/services/theme.service';
 import { AlertService } from '@core/services/alert-service';
 import { LayoutService } from '@core/services/layout.service';
 import { ImagesService } from '@core/services/images.service';
+import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 
 const SERVICES = [
   ApiService,
@@ -34,6 +35,7 @@ const SERVICES = [
   AlertService,
   LayoutService,
   ImagesService,
+  MeasurementUnitService,
 ];
 
 const MAPPERS = [AuthMapper, UserMapper];

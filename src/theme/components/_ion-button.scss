@@ -20,6 +20,10 @@ ion-back-button {
 }
 
 :root.ios, :root.md {
+  ion-back-button::part(icon), .back-button {
+    color: var(--gray-800);
+  }
+
   .link {
     color: var(--blue-500);
   }
@@ -27,6 +31,10 @@ ion-back-button {
 
 :root.ios, :root.md {
   .dark-mode {
+    ion-back-button::part(icon), .back-button {
+      color: var(--gray-000);
+    }
+
     .link {
       color: var(--gray-000);
     }

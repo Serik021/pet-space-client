@@ -27,6 +27,7 @@ export const apiLinks = (baseUrl: string): API => ({
     petGenders: (petType: PetTypes) => baseUrl + `/pet/${petType}/genders`,
     petColors: (petType: PetTypes) => baseUrl + `/pet/${petType}/colors`,
     myPets: baseUrl + '/pet/my-pets',
+    replaceImage: (petProfileId: string) => baseUrl + `/pet/${petProfileId}/ReplaceImage`,
   },
   images: {
     userProfile: baseUrl + '/images/user-profile',

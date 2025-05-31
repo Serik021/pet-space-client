@@ -26,7 +26,18 @@ input {
 
 ion-range {
   width: 100%;
-  --bar-background: #ccc;
-  --bar-background-active: #4285f4;
-  --knob-background: #4285f4;
+  --bar-background-active: var(--blue-500);
+  --knob-background: var(--blue-500);
+}
+
+:host {
+  ion-range {
+    --bar-background: var(--gray-300);
+  }
+}
+
+:host-context(.dark-mode) {
+  ion-range {
+    --bar-background: var(--gray-700);
+  }
 }

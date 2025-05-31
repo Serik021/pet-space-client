@@ -11,11 +11,13 @@ import {
   AfterViewInit,
   effect,
   linkedSignal,
+  OnDestroy,
 } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IonRange } from '@ionic/angular/standalone';
-import { MetricSystem } from '@tabs/pet/pages/create-pet-profile/metric-system.model';
+import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
 import { MetricConverter } from '@shared/helpers/metric-converter';
+import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 
 @Component({
   selector: 'app-range',
@@ -31,18 +33,20 @@ import { MetricConverter } from '@shared/helpers/metric-converter';
   ],
   imports: [IonRange],
 })
-export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewInit {
+export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewInit, OnDestroy {
   public min = 0;
   public step = 0.1;
   public max = input<number>(100);
   public maxValue = linkedSignal(() => this.max());
   public formControlName = input<string>();
-  public metricSystem = input.required<MetricSystem>();
+  public metricSystem = input.required<MeasurementUnit>();
+  public forceFocus = input<boolean>(false);
   public inputValue = 0;
   public onTouched: () => void = () => {};
 
   private onChange: (value: number) => void = () => {};
   private control?: AbstractControl | null;
+  private skipConversionOnInit = false;
 
   @ViewChild('inputElement') public inputElement!: ElementRef;
 
@@ -53,8 +57,10 @@ export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewIn
 
   constructor(
     private controlContainer: ControlContainer,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private measurementUnitService: MeasurementUnitService
   ) {
+    this.skipConversionOnInit = this.measurementUnitService.measurementUnit() === MeasurementUnit.Kg;
     this.handleMetricSystemChange();
   }
 
@@ -67,21 +73,32 @@ export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewIn
   }
 
   public ngAfterViewInit(): void {
-    setTimeout(() => this.inputFocus());
+    setTimeout(() => this.inputElement.nativeElement.focus());
+  }
+
+  private setInputValue(): void {
+    switch (this.metricSystem()) {
+      case MeasurementUnit.Kg:
+        if (this.skipConversionOnInit) {
+          this.skipConversionOnInit = false;
+          return;
+        }
+
+        return this.convertLbToKg();
+      case MeasurementUnit.Lb:
+        return this.convertKgToLb();
+    }
   }
 
   private handleMetricSystemChange(): void {
-    effect(() => {
-      switch (this.metricSystem()) {
-        case MetricSystem.Kg:
-          return this.convertLbToKg();
-        case MetricSystem.Lb:
-          return this.convertKgToLb();
-      }
-    });
+    effect(() => this.setInputValue());
   }
 
   public inputFocus(): void {
+    if (!this.forceFocus()) {
+      return;
+    }
+
     this.inputElement.nativeElement.focus();
   }
 
@@ -153,11 +170,23 @@ export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewIn
 
   public convertKgToLb(): void {
     this.maxValue.set(MetricConverter.KgToLb(this.max()));
-    this.handleNewInputValue(MetricConverter.KgToLb(this.inputValue).toString());
+
+    this.inputElement
+      ? this.handleNewInputValue(MetricConverter.KgToLb(this.inputValue).toString())
+      : this.writeValue(MetricConverter.KgToLb(this.inputValue));
   }
 
   public convertLbToKg(): void {
     this.maxValue.set(this.max());
-    this.handleNewInputValue(MetricConverter.LbToKg(this.inputValue).toString());
+
+    this.inputElement
+      ? this.handleNewInputValue(MetricConverter.LbToKg(this.inputValue).toString())
+      : this.writeValue(MetricConverter.LbToKg(this.inputValue));
+  }
+
+  public ngOnDestroy(): void {
+    if (this.metricSystem() === MeasurementUnit.Lb) {
+      this.convertLbToKg();
+    }
   }
 }

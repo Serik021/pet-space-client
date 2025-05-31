@@ -7,6 +7,7 @@ import { RequestState } from '@shared/enums/request-state';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
 import { TranslateModule } from '@ngx-translate/core';
+import { PetService } from '@tabs/pet/services/pet/pet.service';
 
 @Component({
   selector: 'app-pet-profile-card',
@@ -23,10 +24,14 @@ export class PetProfileCardComponent implements OnInit, OnDestroy {
   public readonly petTypesMapper = PetTypeMapper;
   private subscription = new Subscription();
 
-  constructor(private imagesService: ImagesService) {}
+  constructor(
+    private imagesService: ImagesService,
+    private petService: PetService
+  ) {}
 
   public ngOnInit(): void {
     this.getPetImage();
+    this.subscription.add(this.petService.imageUpdate$.subscribe(() => this.getPetImage()));
   }
 
   public getPetImage(): void {

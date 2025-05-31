@@ -14,7 +14,7 @@ import {
   ViewDidEnter,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { closeCircle } from 'ionicons/icons';
+import { chevronBackOutline, closeCircle } from 'ionicons/icons';
 import { finalize } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { NgOtpInputComponent, NgOtpInputModule } from 'ng-otp-input';
@@ -64,7 +64,7 @@ export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter
     private logger: LoggerService,
     private modalService: ModalService
   ) {
-    addIcons({ closeCircle });
+    addIcons({ closeCircle, chevronBackOutline });
   }
 
   public ngOnInit(): void {

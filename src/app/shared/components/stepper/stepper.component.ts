@@ -9,17 +9,18 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { UrlTree } from '@angular/router';
-import { IonContent, IonHeader, IonTitle, IonToolbar, NavController } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, NavController } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { chevronBackOutline } from 'ionicons/icons';
 import { StepComponent } from '@shared/components/stepper/step/step.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { SvgIconComponent } from 'angular-svg-icon';
 
 @Component({
   selector: 'app-stepper',
   templateUrl: './stepper.component.html',
   styleUrls: ['./stepper.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, TranslateModule, IonTitle, IonToolbar, IonHeader, SvgIconComponent, IonContent],
+  imports: [NgTemplateOutlet, TranslateModule, IonTitle, IonToolbar, IonHeader, IonContent, IonIcon],
 })
 export class StepperComponent implements AfterContentInit {
   public steps = contentChildren(StepComponent);
@@ -31,7 +32,9 @@ export class StepperComponent implements AfterContentInit {
   public currentStepTemplate = computed(() => this.currentStepComponent().templateRef());
   public currentProgress = computed(() => ((this.step() + 1) / this.steps().length) * 100);
 
-  constructor(private navController: NavController) {}
+  constructor(private navController: NavController) {
+    addIcons({ chevronBackOutline });
+  }
 
   public ngAfterContentInit(): void {
     this.updateActiveStep();

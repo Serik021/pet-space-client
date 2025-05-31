@@ -5,8 +5,9 @@ import {
   signal,
   input,
   computed,
-  AfterContentInit,
   ChangeDetectionStrategy,
+  effect,
+  untracked,
 } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { UrlTree } from '@angular/router';
@@ -32,7 +33,7 @@ import { CarouselSlideComponent } from '@shared/components/carousel/carousel-sli
   ],
   imports: [NgTemplateOutlet],
 })
-export class CarouselComponent implements AfterContentInit {
+export class CarouselComponent {
   public slides = contentChildren(CarouselSlideComponent);
   public activeSlide = signal(0);
   public enableNavigationButtons = input<boolean>(false);
@@ -44,29 +45,29 @@ export class CarouselComponent implements AfterContentInit {
   public touchStartX = 0;
   public touchEndX = 0;
 
-  public ngAfterContentInit(): void {
-    this.updateActiveStep();
+  constructor() {
+    effect(() => {
+      const currentSlides = this.slides();
+      const currentActiveSlide = untracked(() => this.activeSlide());
+
+      if (currentActiveSlide >= currentSlides.length && currentSlides.length > 0) {
+        this.prevSlide();
+      }
+    });
   }
 
   public nextSlide(): void {
     const nextSlide = this.activeSlide() < this.slides().length - 1 ? this.activeSlide() + 1 : 0;
     this.activeSlide.set(nextSlide);
-    this.updateActiveStep();
   }
 
   public prevSlide(): void {
     const prevStep = this.activeSlide() > 0 ? this.activeSlide() - 1 : this.slides().length - 1;
     this.activeSlide.set(prevStep);
-    this.updateActiveStep();
-  }
-
-  private updateActiveStep(): void {
-    this.slides().forEach((slideComponent, index) => slideComponent.setActiveState(index === this.activeSlide()));
   }
 
   public goToSlide(index: number): void {
     this.activeSlide.set(index);
-    this.updateActiveStep();
   }
 
   @HostListener('touchstart', ['$event'])

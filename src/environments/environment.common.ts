@@ -48,6 +48,7 @@ export interface PetAPI {
   petGenders: (petType: PetTypes) => string;
   petColors: (petType: PetTypes) => string;
   myPets: string;
+  replaceImage: (petProfileId: string) => string;
 }
 
 export interface ImagesAPI {

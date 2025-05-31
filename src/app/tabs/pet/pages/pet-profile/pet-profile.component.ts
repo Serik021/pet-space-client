@@ -1,9 +1,27 @@
 import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AbstractControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { NgTemplateOutlet } from '@angular/common';
-import { IonBackButton, IonContent, IonHeader, IonSkeletonText, IonTitle, IonToolbar } from '@ionic/angular/standalone';
-import { finalize } from 'rxjs';
+import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
+import {
+  IonBackButton,
+  IonButton,
+  IonContent,
+  IonHeader,
+  IonLabel,
+  IonSegment,
+  IonSegmentButton,
+  IonSelect,
+  IonSelectOption,
+  IonSkeletonText,
+  IonTitle,
+  IonToolbar,
+  LoadingController,
+  NavController,
+  SegmentCustomEvent,
+} from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { chevronBackOutline } from 'ionicons/icons';
+import { finalize, Observable } from 'rxjs';
 import { filter, take, tap } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 import { PhotoComponent } from '@shared/components/photo/photo.component';
@@ -11,10 +29,23 @@ import { FormUtils } from '@shared/form/form-utils';
 import { PetAccountControls } from '@tabs/pet/pages/create-pet-profile/pet-account-controls';
 import { LoggerService } from '@core/logger/logger.service';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
-import { PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
+import { Image } from '@shared/directives/upload-image.directive';
+import { PetMaxWeightMapper, PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
 import { DateCardComponent } from '@tabs/pet/pages/create-pet-profile/components/date-card/date-card.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { RequestState } from '@shared/enums/request-state';
+import { SvgIconComponent } from 'angular-svg-icon';
+import { IonSelectValidationDirective } from '@shared/directives/select-validation.diretive';
+import { VALIDATION_MESSAGES } from '@tabs/pet/pages/create-pet-profile/pet-create-profile-form';
+import { RangeComponent } from '@tabs/pet/pages/create-pet-profile/components/range/range.component';
+import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
+import { PetDTO, PetPayload } from '@tabs/pet/models/pet.model';
+import { InputComponent } from '@shared/components/input/input.component';
+import { ImagesService } from '@core/services/images.service';
+import { MeasurementUnitService } from '@core/services/measurement-unit.service';
+import { WeightPipe } from '@shared/pipes/weight.pipe';
+import { MetricConverter } from '@shared/helpers/metric-converter';
+import { Utils } from '@shared/helpers/utils';
 
 @Component({
   selector: 'app-pet-profile',
@@ -33,22 +64,50 @@ import { RequestState } from '@shared/enums/request-state';
     ValidationErrorDirective,
     NgTemplateOutlet,
     IonSkeletonText,
+    SvgIconComponent,
+    IonSelect,
+    IonSelectOption,
+    IonSelectValidationDirective,
+    AsyncPipe,
+    IonLabel,
+    IonSegment,
+    IonSegmentButton,
+    RangeComponent,
+    InputComponent,
+    IonButton,
+    WeightPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PetProfileComponent implements OnInit {
   public petAccountInformationForm!: FormGroup;
   public editMode = signal(false);
-  public isLoading = signal(true);
+  public isImageLoading = signal(false);
   public requestState = signal(RequestState.Loading);
   public readonly RequestState = RequestState;
   public readonly petTypesMapper = PetTypeMapper;
+  public breeds$!: Observable<string[]>;
+  public genders$!: Observable<string[]>;
+  public colors$!: Observable<string[]>;
+  public readonly validationMessages = VALIDATION_MESSAGES;
+  public readonly petMaxWeightMapper = PetMaxWeightMapper;
+  public readonly MetricSystem = MeasurementUnit;
+  public currentMetricSystem = this.measurementUnitService.measurementUnit();
+  public selectedMeasurementUnit = this.measurementUnitService.selectedMeasurementUnitTitle;
+  public measurementUnit = this.measurementUnitService.measurementUnit;
+  private formStateBeforeEdit?: PetPayload;
 
   constructor(
     private route: ActivatedRoute,
     private logger: LoggerService,
-    private petService: PetService
-  ) {}
+    private petService: PetService,
+    private imagesService: ImagesService,
+    private loadingController: LoadingController,
+    private navController: NavController,
+    private measurementUnitService: MeasurementUnitService
+  ) {
+    addIcons({ chevronBackOutline });
+  }
 
   public ngOnInit(): void {
     this.buildForm();
@@ -73,9 +132,15 @@ export class PetProfileComponent implements OnInit {
       return;
     }
 
-    this.petService
-      .getProfileImage(imageId)
-      .pipe(filter(Boolean), take(1))
+    this.isImageLoading.set(true);
+
+    this.imagesService
+      .getImageById(imageId)
+      .pipe(
+        filter(Boolean),
+        take(1),
+        finalize(() => this.isImageLoading.set(false))
+      )
       .subscribe({
         next: (profileImage: string) => {
           this.petAccountInformationForm.patchValue({
@@ -90,14 +155,18 @@ export class PetProfileComponent implements OnInit {
     this.petService
       .getPetProfile(profileId)
       .pipe(
-        finalize(() => this.isLoading.set(false)),
         tap(pet => {
           this.requestState.set(RequestState.Success);
           this.getProfilePhoto(pet.imageId);
         })
       )
       .subscribe({
-        next: pet => this.petAccountInformationForm.patchValue(pet),
+        next: pet => {
+          this.petAccountInformationForm.patchValue(pet);
+          this.breeds$ = this.petService.getBreeds(pet.petType);
+          this.genders$ = this.petService.getGenders(pet.petType);
+          this.colors$ = this.petService.getColors(pet.petType);
+        },
         error: error => {
           this.logger.httpFatal('Get pet profile error: ', error);
           this.requestState.set(RequestState.Error);
@@ -105,9 +174,101 @@ export class PetProfileComponent implements OnInit {
       });
   }
 
+  public async submitPhoto(image: Image): Promise<void> {
+    const loading = await this.loadingController.create();
+    await loading.present();
+
+    this.petService
+      .replaceProfileImage(this.petAccountInformationForm.value.id, image.formData)
+      .pipe(
+        take(1),
+        finalize(() => loading.dismiss())
+      )
+      .subscribe({
+        next: () => this.petAccountInformationForm.patchValue({ profileImage: image.sourceUrl }),
+        error: error => this.logger.httpFatal('Upload pet profile image error: ', error),
+      });
+  }
+
   private setControlsState(controls: (AbstractControl | null)[]): void {
     for (const control of controls) {
       this.editMode() ? control?.enable() : control?.disable();
     }
+  }
+
+  private currentFormState(): PetDTO {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { profileImage, profileImageFormData, ...formState } = this.petAccountInformationForm.getRawValue();
+
+    if (this.currentMetricSystem !== this.measurementUnitService.measurementUnit()) {
+      return {
+        ...formState,
+        weightInKg:
+          this.currentMetricSystem === MeasurementUnit.Lb
+            ? MetricConverter.LbToKg(formState.weightInKg)
+            : formState.weightInKg,
+      };
+    }
+
+    return formState as PetDTO;
+  }
+
+  public async toggleEditMode(): Promise<void> {
+    this.editMode.update(editMode => !editMode);
+    this.setControlsState([this.dateOfBirthControl(), this.dateOfAdoptionControl()]);
+
+    if (this.editMode()) {
+      this.currentMetricSystem = this.measurementUnitService.measurementUnit();
+    }
+
+    await Utils.delay(0);
+    this.formStateBeforeEdit = this.editMode() ? this.currentFormState() : undefined;
+  }
+
+  public async updateProfile(): Promise<void> {
+    if (JSON.stringify(this.formStateBeforeEdit) === JSON.stringify(this.currentFormState())) {
+      void this.toggleEditMode();
+      return;
+    }
+
+    const loading = await this.loadingController.create();
+    await loading.present();
+
+    this.petService
+      .updatePetProfile({
+        ...this.currentFormState(),
+        weightInKg:
+          this.currentMetricSystem === MeasurementUnit.Lb
+            ? MetricConverter.LbToKg(this.currentFormState().weightInKg ?? 0)
+            : this.currentFormState().weightInKg,
+      })
+      .pipe(
+        take(1),
+        finalize(() => loading.dismiss())
+      )
+      .subscribe({
+        next: () => this.toggleEditMode(),
+        error: error => this.logger.httpFatal('Update pet profile error: ', error),
+      });
+  }
+
+  public async deleteProfile(): Promise<void> {
+    const loading = await this.loadingController.create();
+    await loading.present();
+
+    this.petService
+      .deletePetProfile(this.petAccountInformationForm.value.id)
+      .pipe(
+        take(1),
+        finalize(() => loading.dismiss())
+      )
+      .subscribe({
+        next: () => void this.navController.navigateBack(['/', 'tabs', 'pet']),
+        error: error => this.logger.httpFatal('Delete pet profile error: ', error),
+      });
+  }
+
+  public changeMetricSystem(event: SegmentCustomEvent): void {
+    this.currentMetricSystem = event.detail.value as MeasurementUnit;
   }
 }

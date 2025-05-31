@@ -24,6 +24,8 @@ import { ThemeService } from '@core/services/theme.service';
 import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { I18nService } from '@core/i18n/i18n.service';
 import { SvgIconComponent } from 'angular-svg-icon';
+import { MeasurementUnit, MeasurementUnitTitle } from '@shared/enums/measurements-unit.enum';
+import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 
 interface ThemePayload {
   theme: Theme;
@@ -31,6 +33,10 @@ interface ThemePayload {
 
 interface LanguagePayload {
   language: Language;
+}
+
+interface MeasurementUnitPayload {
+  measurementUnit: MeasurementUnit;
 }
 
 @Component({
@@ -54,6 +60,7 @@ interface LanguagePayload {
 export class AccountPage {
   public selectedTheme = this.themeService.selectedThemeTitle;
   public selectedLanguage = this.i18nService.selectedLanguageTitle;
+  public selectedMeasurementUnit = this.measurementUnitService.selectedMeasurementUnitTitle;
 
   constructor(
     private authService: AuthService,
@@ -61,7 +68,8 @@ export class AccountPage {
     private logger: LoggerService,
     private actionSheetCtrl: ActionSheetController,
     private themeService: ThemeService,
-    private i18nService: I18nService
+    private i18nService: I18nService,
+    private measurementUnitService: MeasurementUnitService
   ) {
     addIcons({ exitOutline });
   }
@@ -136,6 +144,34 @@ export class AccountPage {
     void actionSheet.onDidDismiss().then(({ data }: OverlayEventDetail<LanguagePayload>) => {
       if (data) {
         this.i18nService.use(data.language);
+      }
+    });
+  }
+
+  public async presentMeasurementUnitOptions(): Promise<void> {
+    const actionSheet = await this.actionSheetCtrl.create({
+      header: this.i18nService.instant('settings_measurement_title'),
+      buttons: [
+        {
+          text: this.i18nService.instant(MeasurementUnitTitle[MeasurementUnit.Kg]),
+          data: {
+            measurementUnit: MeasurementUnit.Kg,
+          },
+        },
+        {
+          text: this.i18nService.instant(MeasurementUnitTitle[MeasurementUnit.Lb]),
+          data: {
+            measurementUnit: MeasurementUnit.Lb,
+          },
+        },
+      ],
+    });
+
+    await actionSheet.present();
+
+    void actionSheet.onDidDismiss().then(({ data }: OverlayEventDetail<MeasurementUnitPayload>) => {
+      if (data) {
+        this.measurementUnitService.measurementUnit.set(data.measurementUnit);
       }
     });
   }

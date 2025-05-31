@@ -35,7 +35,6 @@ import { ValidationErrorDirective } from '@shared/directives/validation-error.di
 import { VALIDATION_MESSAGES } from '@tabs/pet/pages/create-pet-profile/pet-create-profile-form';
 import { DateCardComponent } from '@tabs/pet/pages/create-pet-profile/components/date-card/date-card.component';
 import { RangeComponent } from '@tabs/pet/pages/create-pet-profile/components/range/range.component';
-import { MetricSystem } from '@tabs/pet/pages/create-pet-profile/metric-system.model';
 import { MetricConverter } from '@shared/helpers/metric-converter';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 import { PetType } from '@tabs/pet/models/pet-type';
@@ -44,6 +43,8 @@ import { Utils } from '@shared/helpers/utils';
 import { PetPayload } from '@tabs/pet/models/pet.model';
 import { IonSelectValidationDirective } from '@shared/directives/select-validation.diretive';
 import { HttpCache } from '@core/cache/http-cache.decorator';
+import { MeasurementUnitService } from '@core/services/measurement-unit.service';
+import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
 
 @Component({
   selector: 'app-create-profile',
@@ -79,8 +80,8 @@ export class CreatePetProfileComponent implements OnInit {
   public petDatesForm!: FormGroup;
   public petWeightForm!: FormGroup;
   public validationMessages = VALIDATION_MESSAGES;
-  public MetricSystem = MetricSystem;
-  public currentMetricSystem = MetricSystem.Kg;
+  public MetricSystem = MeasurementUnit;
+  public currentMetricSystem = this.measurementUnitService.measurementUnit();
   public Utils = Utils;
   public petTypes$!: Observable<PetType[]>;
   public breeds$!: Observable<string[]>;
@@ -94,7 +95,8 @@ export class CreatePetProfileComponent implements OnInit {
     private loadingController: LoadingController,
     private navController: NavController,
     private logger: LoggerService,
-    private petService: PetService
+    private petService: PetService,
+    private measurementUnitService: MeasurementUnitService
   ) {}
 
   public ngOnInit(): void {
@@ -127,7 +129,7 @@ export class CreatePetProfileComponent implements OnInit {
       ...this.petWeightForm.value,
     };
 
-    if (this.currentMetricSystem === MetricSystem.Lb && petPayload.weightInKg) {
+    if (this.currentMetricSystem === MeasurementUnit.Lb && petPayload.weightInKg) {
       petPayload.weightInKg = MetricConverter.LbToKg(petPayload.weightInKg);
     }
 
@@ -150,7 +152,7 @@ export class CreatePetProfileComponent implements OnInit {
   }
 
   public changeMetricSystem(event: SegmentCustomEvent): void {
-    this.currentMetricSystem = event.detail.value as MetricSystem;
+    this.currentMetricSystem = event.detail.value as MeasurementUnit;
   }
 
   public onPetTypeChange(petTypeEvent: SelectCustomEvent<PetTypes>): void {

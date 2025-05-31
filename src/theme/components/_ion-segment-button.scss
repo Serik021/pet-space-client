@@ -1,0 +1,23 @@
+ion-segment {
+  ion-segment-button {
+    --margin-bottom: 0;
+  }
+}
+
+:root.ios, :root.md {
+  ion-segment-button {
+    --indicator-color: var(--blue-500);
+    --color: var(--gray-800);
+    --color-checked: var(--gray-000);
+  }
+}
+
+:root.ios, :root.md {
+  .dark-mode {
+    ion-segment-button {
+      --indicator-color: var(--blue-500);
+      --color: var(--gray-500);
+      --color-checked: var(--gray-000);
+    }
+  }
+}
