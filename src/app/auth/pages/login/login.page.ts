@@ -17,7 +17,6 @@ import { logoApple, logoGoogle } from 'ionicons/icons';
 import { finalize, Subscription, switchMap } from 'rxjs';
 import { AuthService } from '@core/services/auth/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
-import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@auth/pages/login/login-form';
@@ -54,13 +53,12 @@ import { User } from '@tabs/account/models/user';
 export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   public loginForm!: FormGroup;
   public validationMessages = VALIDATION_MESSAGES;
-  private subscriptions = new Subscription();
+  private subscription = new Subscription();
 
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
     private navController: NavController,
-    private logger: LoggerService,
     private storageService: StorageService,
     private userService: UserService
   ) {
@@ -81,7 +79,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   }
 
   private resetAuthErrorOnInputChange(): void {
-    this.subscriptions.add(
+    this.subscription.add(
       this.loginForm?.valueChanges.pipe().subscribe(() => {
         const emailErrors = Object.keys(this.emailControl?.errors ?? []);
         const passwordErrors = Object.keys(this.passwordControl?.errors ?? []);
@@ -115,38 +113,38 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
 
     await loading.present();
 
-    this.authService
-      .login(payload)
-      .pipe(
-        switchMap(() => this.userService.getUserProfile()),
-        finalize(async () => await loading.dismiss())
-      )
-      .subscribe({
-        next: (user: User) => {
-          user.firstName
-            ? this.navController.navigateRoot(['/', 'tabs', 'pet'])
-            : this.navController.navigateRoot(['/', 'tabs', 'account', 'create-profile'], {
-                state: { email: user.email },
-              });
-        },
-        error: (error: HttpErrorResponse) => {
-          this.logger.httpFatal('Unable to login: ', error);
+    this.subscription.add(
+      this.authService
+        .login(payload)
+        .pipe(
+          switchMap(() => this.userService.getUserProfile()),
+          finalize(async () => await loading.dismiss())
+        )
+        .subscribe({
+          next: (user: User) => {
+            user.firstName
+              ? this.navController.navigateRoot(['/', 'tabs', 'pet'])
+              : this.navController.navigateRoot(['/', 'tabs', 'account', 'create-profile'], {
+                  state: { email: user.email },
+                });
+          },
+          error: (error: HttpErrorResponse) => {
+            if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
+              this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
+              this.navController.navigateForward(['/', 'auth', 'validation-code']);
+              return;
+            }
 
-          if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
-            this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
-            this.navController.navigateForward(['/', 'auth', 'validation-code']);
-            return;
-          }
-
-          if (error?.error?.metadata?.message === 'Incorrect credentials!') {
-            this.emailControl?.setErrors({ authError: true }, { emitEvent: false });
-            this.passwordControl?.setErrors({ authError: true });
-          }
-        },
-      });
+            if (error?.error?.metadata?.message === 'Incorrect credentials!') {
+              this.emailControl?.setErrors({ authError: true }, { emitEvent: false });
+              this.passwordControl?.setErrors({ authError: true });
+            }
+          },
+        })
+    );
   }
 
   public ngOnDestroy(): void {
-    this.subscriptions.unsubscribe();
+    this.subscription.unsubscribe();
   }
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,10 +12,9 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline } from 'ionicons/icons';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { AuthService } from '@core/services/auth/auth.service';
 import { RegisterPayload } from '@auth/models/auth.model';
-import { LoggerService } from '@core/logger/logger.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@auth/pages/register/register-form';
@@ -47,14 +46,14 @@ import { RegisterControls } from '@auth/pages/register/register.controls';
     ValidationErrorDirective,
   ],
 })
-export class RegisterPage implements OnInit {
+export class RegisterPage implements OnInit, OnDestroy {
   public registerForm!: FormGroup;
   public readonly validationMessages = VALIDATION_MESSAGES;
+  private subscription = new Subscription();
 
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
-    private logger: LoggerService,
     private navController: NavController,
     private storageService: StorageService,
     private modalService: ModalService
@@ -82,30 +81,34 @@ export class RegisterPage implements OnInit {
 
     await loading.present();
 
-    this.authService
-      .register(payload)
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        next: () => {
-          this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
-          this.navController.navigateForward(['/', 'auth', 'validation-code']);
-        },
-        error: (error: HttpErrorResponse) => {
-          this.logger.httpFatal('Registration error: ', error);
+    this.subscription.add(
+      this.authService
+        .register(payload)
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe({
+          next: () => {
+            this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
+            this.navController.navigateForward(['/', 'auth', 'validation-code']);
+          },
+          error: (error: HttpErrorResponse) => {
+            if (error.status === 400) {
+              const message: string = error.error?.metadata?.message;
+              const translatedMessage: TranslationMessage = message
+                ? { key: message, isNotTranslationKey: true }
+                : { key: 'something_went_wrong' };
 
-          if (error.status === 400) {
-            const message: string = error.error?.metadata?.message;
-            const translatedMessage: TranslationMessage = message
-              ? { key: message, isNotTranslationKey: true }
-              : { key: 'something_went_wrong' };
-
-            this.modalService.error([translatedMessage], 1500);
-          }
-        },
-      });
+              this.modalService.error([translatedMessage], 1500);
+            }
+          },
+        })
+    );
   }
 
   public back(): void {
     void this.navController.navigateBack(['/', 'auth', 'login']);
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

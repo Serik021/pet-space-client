@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonButton, LoadingController, NavController } from '@ionic/angular/standalone';
-import { finalize } from 'rxjs';
-import { filter, take } from 'rxjs/operators';
+import { finalize, Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { StepperComponent } from '@shared/components/stepper/stepper.component';
 import { StepComponent } from '@shared/components/stepper/step/step.component';
 import { TranslateModule } from '@ngx-translate/core';
@@ -18,7 +18,6 @@ import {
 import { LocationComponent } from '@tabs/account/pages/shared/location/location.component';
 import { User } from '@tabs/account/models/user';
 import { UserService } from '@core/services/user/user.service';
-import { LoggerService } from '@core/logger/logger.service';
 import { Image } from '@shared/directives/upload-image.directive';
 
 @Component({
@@ -37,18 +36,18 @@ import { Image } from '@shared/directives/upload-image.directive';
     ReactiveFormsModule,
   ],
 })
-export class CreateProfileComponent implements OnInit {
+export class CreateProfileComponent implements OnInit, OnDestroy {
   public stepper = viewChild(StepperComponent);
   public photoForm!: FormGroup;
   public contactInformationForm!: FormGroup;
   public locationForm!: FormGroup;
+  private subscription = new Subscription();
 
   constructor(
     private router: Router,
     private loadingController: LoadingController,
     private userService: UserService,
-    private navController: NavController,
-    private logger: LoggerService
+    private navController: NavController
   ) {}
 
   public ngOnInit(): void {
@@ -76,17 +75,18 @@ export class CreateProfileComponent implements OnInit {
   }
 
   private getProfilePhoto(): void {
-    this.userService
-      .getProfileImage()
-      .pipe(filter(Boolean), take(1))
-      .subscribe({
-        next: (profileImage: string) => {
-          this.photoForm.patchValue({
-            profileImage,
-          });
-        },
-        error: error => this.logger.httpFatal('GET profile image error: ', error),
-      });
+    this.subscription.add(
+      this.userService
+        .getProfileImage()
+        .pipe(filter(Boolean))
+        .subscribe({
+          next: (profileImage: string) => {
+            this.photoForm.patchValue({
+              profileImage,
+            });
+          },
+        })
+    );
   }
 
   public async createProfile(formGroup: FormGroup): Promise<void> {
@@ -104,29 +104,33 @@ export class CreateProfileComponent implements OnInit {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.userService
-      .updateUserProfile(userPayload)
-      .pipe(finalize(() => loading.dismiss()))
-      .subscribe({
-        next: () => {
-          this.navController.navigateRoot('/tabs/pet');
-        },
-      });
+    this.subscription.add(
+      this.userService
+        .updateUserProfile(userPayload)
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => {
+            this.navController.navigateRoot('/tabs/pet');
+          },
+        })
+    );
   }
 
   public async submitPhoto(image: Image): Promise<void> {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.userService
-      .uploadProfileImage(image.formData)
-      .pipe(
-        take(1),
-        finalize(() => loading.dismiss())
-      )
-      .subscribe({
-        next: () => this.photoForm.patchValue({ profileImage: image.sourceUrl }),
-        error: error => this.logger.httpFatal('Upload profile image error: ', error),
-      });
+    this.subscription.add(
+      this.userService
+        .uploadProfileImage(image.formData)
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => this.photoForm.patchValue({ profileImage: image.sourceUrl }),
+        })
+    );
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

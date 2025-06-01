@@ -8,6 +8,8 @@ import { City } from '@tabs/account/models/city';
 
 @Injectable()
 export class PlacesMapper {
+  public static readonly NAMESPACE = '[PLACES MAPPER]';
+
   constructor(private logger: LoggerService) {}
 
   public mapCountriesResponse(countriesDTO: CountriesDTO): Country[] {
@@ -31,7 +33,7 @@ export class PlacesMapper {
 
       return validCountries;
     } catch (error) {
-      this.logger.error(`PlacesMapper error: ${error}`);
+      this.logger.error(`${PlacesMapper.NAMESPACE}: ${error}`);
       return [];
     }
   }
@@ -57,7 +59,7 @@ export class PlacesMapper {
 
       return validCities;
     } catch (error) {
-      this.logger.error(`PlacesMapper error: ${error}`);
+      this.logger.error(`${PlacesMapper.NAMESPACE}: ${error}`);
       return [];
     }
   }

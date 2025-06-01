@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AbstractControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
@@ -21,13 +21,12 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline } from 'ionicons/icons';
-import { finalize, Observable } from 'rxjs';
-import { filter, take, tap } from 'rxjs/operators';
+import { finalize, Observable, Subscription } from 'rxjs';
+import { filter, tap } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 import { PhotoComponent } from '@shared/components/photo/photo.component';
 import { FormUtils } from '@shared/form/form-utils';
 import { PetAccountControls } from '@tabs/pet/pages/create-pet-profile/pet-account-controls';
-import { LoggerService } from '@core/logger/logger.service';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 import { Image } from '@shared/directives/upload-image.directive';
 import { PetMaxWeightMapper, PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
@@ -41,7 +40,7 @@ import { RangeComponent } from '@tabs/pet/pages/create-pet-profile/components/ra
 import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
 import { PetDTO, PetPayload } from '@tabs/pet/models/pet.model';
 import { InputComponent } from '@shared/components/input/input.component';
-import { ImagesService } from '@core/services/images.service';
+import { ImageService } from '@core/services/images/image.service';
 import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 import { WeightPipe } from '@shared/pipes/weight.pipe';
 import { MetricConverter } from '@shared/helpers/metric-converter';
@@ -79,7 +78,7 @@ import { Utils } from '@shared/helpers/utils';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PetProfileComponent implements OnInit {
+export class PetProfileComponent implements OnInit, OnDestroy {
   public petAccountInformationForm!: FormGroup;
   public editMode = signal(false);
   public isImageLoading = signal(false);
@@ -96,12 +95,12 @@ export class PetProfileComponent implements OnInit {
   public selectedMeasurementUnit = this.measurementUnitService.selectedMeasurementUnitTitle;
   public measurementUnit = this.measurementUnitService.measurementUnit;
   private formStateBeforeEdit?: PetPayload;
+  private subscription = new Subscription();
 
   constructor(
     private route: ActivatedRoute,
-    private logger: LoggerService,
     private petService: PetService,
-    private imagesService: ImagesService,
+    private imageService: ImageService,
     private loadingController: LoadingController,
     private navController: NavController,
     private measurementUnitService: MeasurementUnitService
@@ -134,60 +133,57 @@ export class PetProfileComponent implements OnInit {
 
     this.isImageLoading.set(true);
 
-    this.imagesService
-      .getImageById(imageId)
-      .pipe(
-        filter(Boolean),
-        take(1),
-        finalize(() => this.isImageLoading.set(false))
-      )
-      .subscribe({
-        next: (profileImage: string) => {
-          this.petAccountInformationForm.patchValue({
-            profileImage,
-          });
-        },
-        error: error => this.logger.httpFatal('Get profile image error: ', error),
-      });
+    this.subscription.add(
+      this.imageService
+        .getImageById(imageId)
+        .pipe(
+          filter(Boolean),
+          finalize(() => this.isImageLoading.set(false))
+        )
+        .subscribe({
+          next: (profileImage: string) => {
+            this.petAccountInformationForm.patchValue({
+              profileImage,
+            });
+          },
+        })
+    );
   }
 
   private getPetProfile(profileId: string): void {
-    this.petService
-      .getPetProfile(profileId)
-      .pipe(
-        tap(pet => {
-          this.requestState.set(RequestState.Success);
-          this.getProfilePhoto(pet.imageId);
+    this.subscription.add(
+      this.petService
+        .getPetProfile(profileId)
+        .pipe(
+          tap(pet => {
+            this.requestState.set(RequestState.Success);
+            this.getProfilePhoto(pet.imageId);
+          })
+        )
+        .subscribe({
+          next: pet => {
+            this.petAccountInformationForm.patchValue(pet);
+            this.breeds$ = this.petService.getBreeds(pet.petType);
+            this.genders$ = this.petService.getGenders(pet.petType);
+            this.colors$ = this.petService.getColors(pet.petType);
+          },
+          error: () => this.requestState.set(RequestState.Error),
         })
-      )
-      .subscribe({
-        next: pet => {
-          this.petAccountInformationForm.patchValue(pet);
-          this.breeds$ = this.petService.getBreeds(pet.petType);
-          this.genders$ = this.petService.getGenders(pet.petType);
-          this.colors$ = this.petService.getColors(pet.petType);
-        },
-        error: error => {
-          this.logger.httpFatal('Get pet profile error: ', error);
-          this.requestState.set(RequestState.Error);
-        },
-      });
+    );
   }
 
   public async submitPhoto(image: Image): Promise<void> {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.petService
-      .replaceProfileImage(this.petAccountInformationForm.value.id, image.formData)
-      .pipe(
-        take(1),
-        finalize(() => loading.dismiss())
-      )
-      .subscribe({
-        next: () => this.petAccountInformationForm.patchValue({ profileImage: image.sourceUrl }),
-        error: error => this.logger.httpFatal('Upload pet profile image error: ', error),
-      });
+    this.subscription.add(
+      this.petService
+        .replaceProfileImage(this.petAccountInformationForm.value.id, image.formData)
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => this.petAccountInformationForm.patchValue({ profileImage: image.sourceUrl }),
+        })
+    );
   }
 
   private setControlsState(controls: (AbstractControl | null)[]): void {
@@ -234,41 +230,41 @@ export class PetProfileComponent implements OnInit {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.petService
-      .updatePetProfile({
-        ...this.currentFormState(),
-        weightInKg:
-          this.currentMetricSystem === MeasurementUnit.Lb
-            ? MetricConverter.LbToKg(this.currentFormState().weightInKg ?? 0)
-            : this.currentFormState().weightInKg,
-      })
-      .pipe(
-        take(1),
-        finalize(() => loading.dismiss())
-      )
-      .subscribe({
-        next: () => this.toggleEditMode(),
-        error: error => this.logger.httpFatal('Update pet profile error: ', error),
-      });
+    this.subscription.add(
+      this.petService
+        .updatePetProfile({
+          ...this.currentFormState(),
+          weightInKg:
+            this.currentMetricSystem === MeasurementUnit.Lb
+              ? MetricConverter.LbToKg(this.currentFormState().weightInKg ?? 0)
+              : this.currentFormState().weightInKg,
+        })
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => this.toggleEditMode(),
+        })
+    );
   }
 
   public async deleteProfile(): Promise<void> {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.petService
-      .deletePetProfile(this.petAccountInformationForm.value.id)
-      .pipe(
-        take(1),
-        finalize(() => loading.dismiss())
-      )
-      .subscribe({
-        next: () => void this.navController.navigateBack(['/', 'tabs', 'pet']),
-        error: error => this.logger.httpFatal('Delete pet profile error: ', error),
-      });
+    this.subscription.add(
+      this.petService
+        .deletePetProfile(this.petAccountInformationForm.value.id)
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => void this.navController.navigateBack(['/', 'tabs', 'pet']),
+        })
+    );
   }
 
   public changeMetricSystem(event: SegmentCustomEvent): void {
     this.currentMetricSystem = event.detail.value as MeasurementUnit;
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

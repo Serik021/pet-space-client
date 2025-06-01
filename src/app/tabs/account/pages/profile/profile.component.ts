@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {
   IonBackButton,
@@ -11,8 +11,8 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, chevronBackOutline, createOutline } from 'ionicons/icons';
-import { finalize } from 'rxjs';
-import { filter, take } from 'rxjs/operators';
+import { finalize, Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
 import { UserService } from '@core/services/user/user.service';
@@ -21,7 +21,6 @@ import { AccountControls } from '@tabs/account/pages/create-profile/account-cont
 import { LocationComponent } from '@tabs/account/pages/shared/location/location.component';
 import { ContactInformationComponent } from '@tabs/account/pages/shared/contact-information/contact-information.component';
 import { User } from '@tabs/account/models/user';
-import { LoggerService } from '@core/logger/logger.service';
 import { PhotoComponent } from '@shared/components/photo/photo.component';
 import { Image } from '@shared/directives/upload-image.directive';
 
@@ -45,17 +44,17 @@ import { Image } from '@shared/directives/upload-image.directive';
     PhotoComponent,
   ],
 })
-export class ProfileComponent implements OnInit {
+export class ProfileComponent implements OnInit, OnDestroy {
   public editMode = signal(false);
   public accountInformationForm!: FormGroup;
   public isLoading = signal(true);
   public stateBeforeEdit!: string;
   public validationMessages = VALIDATION_MESSAGES;
+  private subscription = new Subscription();
 
   constructor(
     private userService: UserService,
-    private loadingController: LoadingController,
-    private logger: LoggerService
+    private loadingController: LoadingController
   ) {
     addIcons({ createOutline, checkmarkOutline, chevronBackOutline });
   }
@@ -71,27 +70,29 @@ export class ProfileComponent implements OnInit {
   }
 
   private getProfilePhoto(): void {
-    this.userService
-      .getProfileImage()
-      .pipe(filter(Boolean), take(1))
-      .subscribe({
-        next: (profileImage: string) => {
-          this.accountInformationForm.patchValue({
-            profileImage,
-          });
-        },
-        error: error => this.logger.httpFatal('Get profile image error: ', error),
-      });
+    this.subscription.add(
+      this.userService
+        .getProfileImage()
+        .pipe(filter(Boolean))
+        .subscribe({
+          next: (profileImage: string) => {
+            this.accountInformationForm.patchValue({
+              profileImage,
+            });
+          },
+        })
+    );
   }
 
   private getUserProfile(): void {
-    this.userService
-      .getUserProfile()
-      .pipe(finalize(() => this.isLoading.set(false)))
-      .subscribe({
-        next: (user: User) => this.accountInformationForm.patchValue(user),
-        error: error => this.logger.httpFatal('Get user profile error: ', error),
-      });
+    this.subscription.add(
+      this.userService
+        .getUserProfile()
+        .pipe(finalize(() => this.isLoading.set(false)))
+        .subscribe({
+          next: (user: User) => this.accountInformationForm.patchValue(user),
+        })
+    );
   }
 
   public async updateUserProfile(): Promise<void> {
@@ -111,13 +112,14 @@ export class ProfileComponent implements OnInit {
 
     await loading.present();
 
-    this.userService
-      .updateUserProfile(payload)
-      .pipe(finalize(() => loading.dismiss()))
-      .subscribe({
-        next: () => this.editMode.set(false),
-        error: error => this.logger.httpFatal('Update user profile error: ', error),
-      });
+    this.subscription.add(
+      this.userService
+        .updateUserProfile(payload)
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => this.editMode.set(false),
+        })
+    );
   }
 
   public enableEditMode(): void {
@@ -129,15 +131,17 @@ export class ProfileComponent implements OnInit {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.userService
-      .uploadProfileImage(image.formData)
-      .pipe(
-        take(1),
-        finalize(() => loading.dismiss())
-      )
-      .subscribe({
-        next: () => this.accountInformationForm.patchValue({ profileImage: image.sourceUrl }),
-        error: error => this.logger.httpFatal('Upload profile image error: ', error),
-      });
+    this.subscription.add(
+      this.userService
+        .uploadProfileImage(image.formData)
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => this.accountInformationForm.patchValue({ profileImage: image.sourceUrl }),
+        })
+    );
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

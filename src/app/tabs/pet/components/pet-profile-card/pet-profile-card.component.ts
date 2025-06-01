@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input, OnDestroy, OnInit, signal } 
 import { IonImg, IonSkeletonText } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
 import { Pet } from '@tabs/pet/models/pet';
-import { ImagesService } from '@core/services/images.service';
+import { ImageService } from '@core/services/images/image.service';
 import { RequestState } from '@shared/enums/request-state';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
@@ -25,7 +25,7 @@ export class PetProfileCardComponent implements OnInit, OnDestroy {
   private subscription = new Subscription();
 
   constructor(
-    private imagesService: ImagesService,
+    private imageService: ImageService,
     private petService: PetService
   ) {}
 
@@ -41,7 +41,7 @@ export class PetProfileCardComponent implements OnInit, OnDestroy {
       this.imageRequestState.set(RequestState.Loading);
 
       this.subscription.add(
-        this.imagesService.getImageById(imageId).subscribe({
+        this.imageService.getImageById(imageId).subscribe({
           next: image => {
             this.petProfileImage.set(image);
             this.imageRequestState.set(RequestState.Success);

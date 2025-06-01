@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,7 +12,7 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { checkmarkOutline, closeCircle, closeCircleOutline } from 'ionicons/icons';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgOtpInputComponent, NgOtpInputModule } from 'ng-otp-input';
@@ -24,7 +24,6 @@ import { StorageService } from '@core/services/storage/storage.service';
 import { ModalService } from '@core/services/modal.service';
 import { ValidationCodePayload } from '@auth/pages/validation-code/validation-code.model';
 import { AuthService } from '@core/services/auth/auth.service';
-import { LoggerService } from '@core/logger/logger.service';
 import { VerificationType } from '@shared/enums/verification-type.enum';
 import { SvgIconComponent } from 'angular-svg-icon';
 
@@ -36,8 +35,9 @@ import { SvgIconComponent } from 'angular-svg-icon';
   animations: [collapse],
   imports: [IonContent, CommonModule, TranslateModule, IonButton, NgOtpInputModule, IonIcon, SvgIconComponent],
 })
-export class ValidationCodePage implements OnInit, ViewDidEnter {
+export class ValidationCodePage implements OnInit, ViewDidEnter, OnDestroy {
   private ngOtpInput = viewChild.required(NgOtpInputComponent);
+  private subscription = new Subscription();
 
   public readonly routeAnimationDuration = 200;
   public validationCodeControl = new FormControl('');
@@ -53,19 +53,24 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
     private navController: NavController,
     private storageService: StorageService,
     private modalService: ModalService,
-    private authService: AuthService,
-    private logger: LoggerService
+    private authService: AuthService
   ) {
     addIcons({ closeCircleOutline, closeCircle, checkmarkOutline });
   }
 
   public ngOnInit(): void {
-    this.validationCodeControl.valueChanges
-      .pipe(
-        filter(value => value?.length === this.config.length),
-        take(1)
-      )
-      .subscribe(() => this.submitCode());
+    this.submitCodeOnFirstEmit();
+  }
+
+  private submitCodeOnFirstEmit(): void {
+    this.subscription.add(
+      this.validationCodeControl.valueChanges
+        .pipe(
+          filter(value => value?.length === this.config.length),
+          take(1)
+        )
+        .subscribe(() => this.submitCode())
+    );
   }
 
   public async ionViewDidEnter(): Promise<void> {
@@ -88,27 +93,27 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
       code,
     };
 
-    this.authService
-      .verifyEmail(validationCodePayload, VerificationType.Registration)
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        next: async () => {
-          void this.storageService.remove(EMAIL_TO_VERIFY_KEY);
-          void this.navController.navigateBack(['/', 'auth', 'login']);
-          await Utils.delay(this.routeAnimationDuration);
-          void this.modalService.success([
-            { key: 'validation_code_modal_text_1' },
-            { key: 'validation_code_modal_text_2' },
-          ]);
-        },
-        error: (error: HttpErrorResponse) => {
-          this.logger.httpFatal('Verification code error: ', error);
-
-          if (error.status === 400) {
-            this.message.set('validation_code_not_valid');
-          }
-        },
-      });
+    this.subscription.add(
+      this.authService
+        .verifyEmail(validationCodePayload, VerificationType.Registration)
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe({
+          next: async () => {
+            void this.storageService.remove(EMAIL_TO_VERIFY_KEY);
+            void this.navController.navigateBack(['/', 'auth', 'login']);
+            await Utils.delay(this.routeAnimationDuration);
+            void this.modalService.success([
+              { key: 'validation_code_modal_text_1' },
+              { key: 'validation_code_modal_text_2' },
+            ]);
+          },
+          error: (error: HttpErrorResponse) => {
+            if (error.status === 400) {
+              this.message.set('validation_code_not_valid');
+            }
+          },
+        })
+    );
   }
 
   public async resendCode(): Promise<void> {
@@ -117,12 +122,17 @@ export class ValidationCodePage implements OnInit, ViewDidEnter {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.authService
-      .resendVerificationCode(email, VerificationType.Registration)
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        next: () => void this.modalService.success([{ key: 'resend_code_message' }]),
-        error: (error: HttpErrorResponse) => this.logger.httpFatal('Resend verification code error: ', error),
-      });
+    this.subscription.add(
+      this.authService
+        .resendVerificationCode(email, VerificationType.Registration)
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe({
+          next: () => void this.modalService.success([{ key: 'resend_code_message' }]),
+        })
+    );
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

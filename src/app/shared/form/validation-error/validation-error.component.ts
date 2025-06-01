@@ -55,26 +55,28 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
       this.control = this.formGroupDirective.form.get(this.fullControlName());
 
       if (this.control) {
-        this.subscription = merge(
-          this.control.valueChanges,
-          this.control.statusChanges,
-          this.blurSubject.asObservable(),
-          this.formGroupDirective.ngSubmit
-        )
-          .pipe(distinctUntilChanged(), startWith(null))
-          .subscribe(() => {
-            const controlErrors = this.control?.errors;
+        this.subscription.add(
+          merge(
+            this.control.valueChanges,
+            this.control.statusChanges,
+            this.blurSubject.asObservable(),
+            this.formGroupDirective.ngSubmit
+          )
+            .pipe(distinctUntilChanged(), startWith(null))
+            .subscribe(() => {
+              const controlErrors = this.control?.errors;
 
-            if (controlErrors && this.control?.touched) {
-              const firstKey = Object.keys(controlErrors)[0] as keyof CustomValidationErrors;
-              const getError = this.errors[firstKey];
-              const text = this.customErrors()?.[firstKey] || getError?.(controlErrors[firstKey]);
+              if (controlErrors && this.control?.touched) {
+                const firstKey = Object.keys(controlErrors)[0] as keyof CustomValidationErrors;
+                const getError = this.errors[firstKey];
+                const text = this.customErrors()?.[firstKey] || getError?.(controlErrors[firstKey]);
 
-              this.message.set(text ?? '');
-            } else {
-              this.message.set('');
-            }
-          });
+                this.message.set(text ?? '');
+              } else {
+                this.message.set('');
+              }
+            })
+        );
       } else {
         const message = this.controlName
           ? `Control "${this.controlName}" not found in the form group.`
@@ -111,10 +113,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
   }
 
   public ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
-
+    this.subscription.unsubscribe();
     this.controlElement?.removeEventListener('ionBlur', this.triggerBlurEventBound);
   }
 }

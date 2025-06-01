@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ActionSheetController,
@@ -15,10 +14,9 @@ import {
 import { OverlayEventDetail } from '@ionic/core/dist/types/utils/overlays-interface';
 import { addIcons } from 'ionicons';
 import { exitOutline } from 'ionicons/icons';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '@core/services/auth/auth.service';
-import { LoggerService } from '@core/logger/logger.service';
 import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
 import { ThemeService } from '@core/services/theme.service';
 import { Language, LanguageTitle } from '@core/i18n/language.enum';
@@ -57,15 +55,15 @@ interface MeasurementUnitPayload {
     SvgIconComponent,
   ],
 })
-export class AccountPage {
+export class AccountPage implements OnDestroy {
   public selectedTheme = this.themeService.selectedThemeTitle;
   public selectedLanguage = this.i18nService.selectedLanguageTitle;
   public selectedMeasurementUnit = this.measurementUnitService.selectedMeasurementUnitTitle;
+  private subscription = new Subscription();
 
   constructor(
     private authService: AuthService,
     private loadingController: LoadingController,
-    private logger: LoggerService,
     private actionSheetCtrl: ActionSheetController,
     private themeService: ThemeService,
     private i18nService: I18nService,
@@ -78,12 +76,12 @@ export class AccountPage {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.authService
-      .logout()
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        error: (error: HttpErrorResponse) => this.logger.httpFatal('Unable to logout: ', error),
-      });
+    this.subscription.add(
+      this.authService
+        .logout()
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe()
+    );
   }
 
   public async presentThemeOptions(): Promise<void> {
@@ -174,5 +172,9 @@ export class AccountPage {
         this.measurementUnitService.measurementUnit.set(data.measurementUnit);
       }
     });
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

@@ -2,8 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { IonSkeletonText, ModalController } from '@ionic/angular/standalone';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { InputComponent } from '@shared/components/input/input.component';
 import { VALIDATION_MESSAGES } from '@tabs/account/validation-messages/account-information-form';
@@ -13,7 +12,6 @@ import { Country } from '@tabs/account/models/country';
 import { CityAutocompleteComponent } from '@tabs/account/pages/shared/city-autocomplete/city-autocomplete.component';
 import { City } from '@tabs/account/models/city';
 import { PlacesService } from '@tabs/account/services/places/places.service';
-import { LoggerService } from '@core/logger/logger.service';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 
 @Component({
@@ -40,8 +38,7 @@ export class LocationComponent {
 
   constructor(
     private modalController: ModalController,
-    private placesService: PlacesService,
-    private logger: LoggerService
+    private placesService: PlacesService
   ) {}
 
   public async openCountryAutocomplete(): Promise<void> {
@@ -98,20 +95,10 @@ export class LocationComponent {
   }
 
   public searchCountry(term: string): Observable<Country[]> {
-    return this.placesService.getCountries({ term }).pipe(
-      catchError(error => {
-        this.logger.httpFatal('Search countries error: ', error);
-        return throwError(() => error);
-      })
-    );
+    return this.placesService.getCountries({ term });
   }
 
   public searchCity(term: string): Observable<City[]> {
-    return this.placesService.getCities({ term, countryId: this.formGroup().value.address.countryId }).pipe(
-      catchError(error => {
-        this.logger.httpFatal('Search cities error: ', error);
-        return throwError(() => error);
-      })
-    );
+    return this.placesService.getCities({ term, countryId: this.formGroup().value.address.countryId });
   }
 }

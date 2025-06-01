@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -15,7 +15,7 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline, closeCircle } from 'ionicons/icons';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { NgOtpInputComponent, NgOtpInputModule } from 'ng-otp-input';
 import { TranslateModule } from '@ngx-translate/core';
@@ -26,7 +26,6 @@ import { ValidationCodePayload } from '@auth/pages/validation-code/validation-co
 import { FORGOT_PASSWORD_EMAIL_KEY, FORGOT_PASSWORD_VERIFICATION_CODE_KEY } from '@core/services/storage/storage-keys';
 import { StorageService } from '@core/services/storage/storage.service';
 import { AuthService } from '@core/services/auth/auth.service';
-import { LoggerService } from '@core/logger/logger.service';
 import { ModalService } from '@core/services/modal.service';
 import { VerificationType } from '@shared/enums/verification-type.enum';
 import { SvgIconComponent } from 'angular-svg-icon';
@@ -50,30 +49,36 @@ import { SvgIconComponent } from 'angular-svg-icon';
     SvgIconComponent,
   ],
 })
-export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter {
+export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter, OnDestroy {
   public config: Config = otpInputConfig;
   public validationCodeControl = new FormControl('');
   public message = signal('');
   private ngOtpInput = viewChild.required(NgOtpInputComponent);
+  private subscription = new Subscription();
 
   constructor(
     private navController: NavController,
     private loadingController: LoadingController,
     private storageService: StorageService,
     private authService: AuthService,
-    private logger: LoggerService,
     private modalService: ModalService
   ) {
     addIcons({ closeCircle, chevronBackOutline });
   }
 
   public ngOnInit(): void {
-    this.validationCodeControl.valueChanges
-      .pipe(
-        filter(value => value?.length === this.config.length),
-        take(1)
-      )
-      .subscribe(() => this.submitCode());
+    this.submitCodeOnFirstEmit();
+  }
+
+  private submitCodeOnFirstEmit(): void {
+    this.subscription.add(
+      this.validationCodeControl.valueChanges
+        .pipe(
+          filter(value => value?.length === this.config.length),
+          take(1)
+        )
+        .subscribe(() => this.submitCode())
+    );
   }
 
   public async ionViewDidEnter(): Promise<void> {
@@ -96,22 +101,22 @@ export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter
       code,
     };
 
-    this.authService
-      .verifyEmail(validationCodePayload, VerificationType.ForgotPassword)
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        next: async () => {
-          void this.storageService.set(FORGOT_PASSWORD_VERIFICATION_CODE_KEY, code);
-          void this.navController.navigateForward(['/', 'auth', 'new-password']);
-        },
-        error: (error: HttpErrorResponse) => {
-          this.logger.httpFatal('Forgot password verification code error: ', error);
-
-          if (error.status === 400) {
-            this.message.set('forgot_password_validation_code_not_valid');
-          }
-        },
-      });
+    this.subscription.add(
+      this.authService
+        .verifyEmail(validationCodePayload, VerificationType.ForgotPassword)
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe({
+          next: async () => {
+            void this.storageService.set(FORGOT_PASSWORD_VERIFICATION_CODE_KEY, code);
+            void this.navController.navigateForward(['/', 'auth', 'new-password']);
+          },
+          error: (error: HttpErrorResponse) => {
+            if (error.status === 400) {
+              this.message.set('forgot_password_validation_code_not_valid');
+            }
+          },
+        })
+    );
   }
 
   public async resendCode(): Promise<void> {
@@ -120,13 +125,17 @@ export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.authService
-      .resendVerificationCode(email, VerificationType.ForgotPassword)
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        next: () => void this.modalService.success([{ key: 'forgot_password_verification_resend_code_message' }]),
-        error: (error: HttpErrorResponse) =>
-          this.logger.httpFatal('Forgot password verification resend code error: ', error),
-      });
+    this.subscription.add(
+      this.authService
+        .resendVerificationCode(email, VerificationType.ForgotPassword)
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe({
+          next: () => void this.modalService.success([{ key: 'forgot_password_verification_resend_code_message' }]),
+        })
+    );
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

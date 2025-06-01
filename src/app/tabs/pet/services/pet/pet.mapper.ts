@@ -8,6 +8,8 @@ import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()
 export class PetMapper {
+  public static readonly NAMESPACE = '[PET MAPPER]';
+
   constructor(private logger: LoggerService) {}
 
   public mapResponse(petDTO: PetDTO): Pet {
@@ -46,7 +48,7 @@ export class PetMapper {
 
       return validPets;
     } catch (error) {
-      this.logger.error(`PetMapper error: ${error}`);
+      this.logger.error(`${PetMapper.NAMESPACE}: ${error}`);
       return [];
     }
   }
@@ -72,7 +74,7 @@ export class PetMapper {
 
       return validPetTypes;
     } catch (error) {
-      this.logger.error(`PetMapper error: ${error}`);
+      this.logger.error(`${PetMapper.NAMESPACE}: ${error}`);
       return [];
     }
   }

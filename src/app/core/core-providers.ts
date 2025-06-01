@@ -17,8 +17,13 @@ import { UnauthorizedService } from '@core/services/unauthorized.service';
 import { ThemeService } from '@core/services/theme.service';
 import { AlertService } from '@core/services/alert-service';
 import { LayoutService } from '@core/services/layout.service';
-import { ImagesService } from '@core/services/images.service';
+import { ImageService } from '@core/services/images/image.service';
 import { MeasurementUnitService } from '@core/services/measurement-unit.service';
+import { AuthApiService } from '@core/services/auth/auth-api.service';
+import { UserApiService } from '@core/services/user/user-api.service';
+import { ImageApiService } from '@core/services/images/image-api.service';
+
+const API_SERVICES = [AuthApiService, UserApiService, ImageApiService];
 
 const SERVICES = [
   ApiService,
@@ -34,7 +39,7 @@ const SERVICES = [
   ThemeService,
   AlertService,
   LayoutService,
-  ImagesService,
+  ImageService,
   MeasurementUnitService,
 ];
 
@@ -42,5 +47,5 @@ const MAPPERS = [AuthMapper, UserMapper];
 const RESOLVERS = [I18nResolver];
 
 export function provideCore(): (EnvironmentProviders | Provider)[] {
-  return [...INITIALIZERS, ...INTERCEPTORS, ...SERVICES, ...MAPPERS, ...RESOLVERS];
+  return [...INITIALIZERS, ...INTERCEPTORS, ...API_SERVICES, ...SERVICES, ...MAPPERS, ...RESOLVERS];
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {
   IonBackButton,
@@ -12,7 +12,7 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline } from 'ionicons/icons';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@auth/pages/new-password/new-password.form';
@@ -50,10 +50,11 @@ import { SvgIconComponent } from 'angular-svg-icon';
     SvgIconComponent,
   ],
 })
-export class NewPasswordComponent implements OnInit {
+export class NewPasswordComponent implements OnInit, OnDestroy {
   public newPasswordForm!: FormGroup;
-  protected readonly validationMessages = VALIDATION_MESSAGES;
+  public readonly validationMessages = VALIDATION_MESSAGES;
   public readonly routeAnimationDuration = 200;
+  private subscription = new Subscription();
 
   constructor(
     private loadingController: LoadingController,
@@ -89,17 +90,23 @@ export class NewPasswordComponent implements OnInit {
     const loading = await this.loadingController.create();
     await loading.present();
 
-    this.authService
-      .resetPassword(resetPasswordPayload)
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        next: async () => {
-          void this.storageService.remove(FORGOT_PASSWORD_EMAIL_KEY);
-          void this.storageService.remove(FORGOT_PASSWORD_VERIFICATION_CODE_KEY);
-          void this.navController.navigateForward(['/', 'auth', 'login']);
-          await Utils.delay(this.routeAnimationDuration);
-          void this.modalService.success([{ key: 'new_password_success_message' }]);
-        },
-      });
+    this.subscription.add(
+      this.authService
+        .resetPassword(resetPasswordPayload)
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe({
+          next: async () => {
+            void this.storageService.remove(FORGOT_PASSWORD_EMAIL_KEY);
+            void this.storageService.remove(FORGOT_PASSWORD_VERIFICATION_CODE_KEY);
+            void this.navController.navigateForward(['/', 'auth', 'login']);
+            await Utils.delay(this.routeAnimationDuration);
+            void this.modalService.success([{ key: 'new_password_success_message' }]);
+          },
+        })
+    );
+  }
+
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

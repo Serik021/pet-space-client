@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -13,14 +13,13 @@ import {
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline } from 'ionicons/icons';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { VALIDATION_MESSAGES } from '@auth/pages/forgot-password/forgot-password-form';
 import { FormUtils } from '@shared/form/form-utils';
 import { AuthService } from '@core/services/auth/auth.service';
 import { EMAIL_TO_VERIFY_KEY, FORGOT_PASSWORD_EMAIL_KEY } from '@core/services/storage/storage-keys';
 import { StorageService } from '@core/services/storage/storage.service';
-import { LoggerService } from '@core/logger/logger.service';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
@@ -47,16 +46,16 @@ import { SvgIconComponent } from 'angular-svg-icon';
     SvgIconComponent,
   ],
 })
-export class ForgotPasswordComponent implements OnInit {
+export class ForgotPasswordComponent implements OnInit, OnDestroy {
   public forgotPasswordForm!: FormGroup;
-  protected readonly validationMessages = VALIDATION_MESSAGES;
+  public readonly validationMessages = VALIDATION_MESSAGES;
+  private subscription = new Subscription();
 
   constructor(
     private navController: NavController,
     private loadingController: LoadingController,
     private authService: AuthService,
-    private storageService: StorageService,
-    private logger: LoggerService
+    private storageService: StorageService
   ) {
     addIcons({ chevronBackOutline });
   }
@@ -81,27 +80,31 @@ export class ForgotPasswordComponent implements OnInit {
 
     await loading.present();
 
-    this.authService
-      .forgotPassword(email)
-      .pipe(finalize(async () => await loading.dismiss()))
-      .subscribe({
-        next: () => {
-          this.storageService.set(FORGOT_PASSWORD_EMAIL_KEY, email);
-          void this.navController.navigateForward(['/', 'auth', 'forgot-password-verification']);
-        },
-        error: (error: HttpErrorResponse) => {
-          this.logger.httpFatal('Forgot password error: ', error);
+    this.subscription.add(
+      this.authService
+        .forgotPassword(email)
+        .pipe(finalize(async () => await loading.dismiss()))
+        .subscribe({
+          next: () => {
+            this.storageService.set(FORGOT_PASSWORD_EMAIL_KEY, email);
+            void this.navController.navigateForward(['/', 'auth', 'forgot-password-verification']);
+          },
+          error: (error: HttpErrorResponse) => {
+            if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
+              this.storageService.set(EMAIL_TO_VERIFY_KEY, email);
+              this.navController.navigateForward(['/', 'auth', 'validation-code']);
+              return;
+            }
 
-          if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
-            this.storageService.set(EMAIL_TO_VERIFY_KEY, email);
-            this.navController.navigateForward(['/', 'auth', 'validation-code']);
-            return;
-          }
+            if (error.status === 400) {
+              this.forgotPasswordForm.controls.email.setErrors({ doesNotExist: true });
+            }
+          },
+        })
+    );
+  }
 
-          if (error.status === 400) {
-            this.forgotPasswordForm.controls.email.setErrors({ doesNotExist: true });
-          }
-        },
-      });
+  public ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }

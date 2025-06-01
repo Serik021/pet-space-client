@@ -2,7 +2,7 @@ import { environment } from '@environment';
 import { HttpCache } from '@core/cache/http-cache.decorator';
 import { Pet } from '@tabs/pet/models/pet';
 import { updateInstanceById } from '@shared/helpers/update-instance-by-id';
-import { ImagesService } from '@core/services/images.service';
+import { ImageService } from '@core/services/images/image.service';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 
 export class PetCacheHandler {
@@ -60,10 +60,10 @@ export class PetCacheHandler {
 
   private static clearOldImageFromCache(imageId: string): void {
     const imageUrl = environment.images.imageById(imageId);
-    const imagesCache = HttpCache.getNamespaceCache(ImagesService.IMAGES_CACHE);
+    const imagesCache = HttpCache.getNamespaceCache(ImageService.IMAGES_CACHE);
 
     if (imagesCache) {
-      HttpCache.clear(ImagesService.IMAGES_CACHE, imageUrl);
+      HttpCache.clear(ImageService.IMAGES_CACHE, imageUrl);
     }
   }
 }
