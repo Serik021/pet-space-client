@@ -45,6 +45,7 @@ import { MeasurementUnitService } from '@core/services/measurement-unit.service'
 import { WeightPipe } from '@shared/pipes/weight.pipe';
 import { MetricConverter } from '@shared/helpers/metric-converter';
 import { Utils } from '@shared/helpers/utils';
+import { ConfirmationDirective } from '@shared/directives/confirmation.directive';
 
 @Component({
   selector: 'app-pet-profile',
@@ -75,6 +76,7 @@ import { Utils } from '@shared/helpers/utils';
     InputComponent,
     IonButton,
     WeightPipe,
+    ConfirmationDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

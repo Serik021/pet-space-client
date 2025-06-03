@@ -18,5 +18,9 @@
   "ukrainian_title": "Українська",
   "kg_metric_abbr": "кг",
   "lb_metric_abbr": "фн",
-  "autocomplete_search_placeholder": "Пошук"
+  "autocomplete_search_placeholder": "Пошук",
+  "confirmation_directive_message": "Ви впевнені?",
+  "confirmation_directive_title": "Підтвердити",
+  "confirmation_directive_confirm_btn": "Так",
+  "confirmation_directive_cancel_btn": "Скасувати"
 }
