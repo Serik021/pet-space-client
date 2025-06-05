@@ -23,6 +23,7 @@ import { ContactInformationComponent } from '@tabs/account/pages/shared/contact-
 import { User } from '@tabs/account/models/user';
 import { PhotoComponent } from '@shared/components/photo/photo.component';
 import { Image } from '@shared/directives/upload-image.directive';
+import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
 
 @Component({
   selector: 'app-profile',
@@ -44,11 +45,11 @@ import { Image } from '@shared/directives/upload-image.directive';
     PhotoComponent,
   ],
 })
-export class ProfileComponent implements OnInit, OnDestroy {
+export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
   public editMode = signal(false);
   public accountInformationForm!: FormGroup;
   public isLoading = signal(true);
-  public stateBeforeEdit!: string;
+  public formStateBeforeEdit!: string;
   public validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 
@@ -90,13 +91,16 @@ export class ProfileComponent implements OnInit, OnDestroy {
         .getUserProfile()
         .pipe(finalize(() => this.isLoading.set(false)))
         .subscribe({
-          next: (user: User) => this.accountInformationForm.patchValue(user),
+          next: (user: User) => {
+            this.accountInformationForm.patchValue(user);
+            this.storeFormSnapshot();
+          },
         })
     );
   }
 
   public async updateUserProfile(): Promise<void> {
-    if (JSON.stringify(this.accountInformationForm.value) === this.stateBeforeEdit) {
+    if (this.formStateBeforeEdit === this.currentFormState()) {
       this.editMode.set(false);
       return;
     }
@@ -117,14 +121,17 @@ export class ProfileComponent implements OnInit, OnDestroy {
         .updateUserProfile(payload)
         .pipe(finalize(() => loading.dismiss()))
         .subscribe({
-          next: () => this.editMode.set(false),
+          next: () => {
+            this.editMode.set(false);
+            this.storeFormSnapshot();
+          },
         })
     );
   }
 
   public enableEditMode(): void {
     this.editMode.set(true);
-    this.stateBeforeEdit = JSON.stringify(this.accountInformationForm.value);
+    this.storeFormSnapshot();
   }
 
   public async submitPhoto(image: Image): Promise<void> {
@@ -139,6 +146,19 @@ export class ProfileComponent implements OnInit, OnDestroy {
           next: () => this.accountInformationForm.patchValue({ profileImage: image.sourceUrl }),
         })
     );
+  }
+
+  private currentFormState(): string {
+    const { profileImage: _, ...formState } = this.accountInformationForm.value;
+    return JSON.stringify(formState);
+  }
+
+  private storeFormSnapshot(): void {
+    this.formStateBeforeEdit = this.currentFormState();
+  }
+
+  public hasUnsavedChanges(): boolean {
+    return this.editMode() && this.formStateBeforeEdit !== this.currentFormState();
   }
 
   public ngOnDestroy(): void {

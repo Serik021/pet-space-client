@@ -43,6 +43,7 @@ import { IonSelectValidationDirective } from '@shared/directives/select-validati
 import { HttpCache } from '@core/cache/http-cache.decorator';
 import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
+import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
 
 @Component({
   selector: 'app-create-profile',
@@ -71,7 +72,7 @@ import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
     IonSkeletonText,
   ],
 })
-export class CreatePetProfileComponent implements OnInit, OnDestroy {
+export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
   public stepper = viewChild(StepperComponent);
   public petInformationForm!: FormGroup;
   public petPhotoNameForm!: FormGroup;
@@ -161,6 +162,10 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy {
     this.breeds$ = this.petService.getBreeds(petType);
     this.genders$ = this.petService.getGenders(petType);
     this.colors$ = this.petService.getColors(petType);
+  }
+
+  public hasUnsavedChanges(): boolean {
+    return this.petInformationForm.dirty;
   }
 
   public ngOnDestroy(): void {

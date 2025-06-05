@@ -22,5 +22,9 @@
   "confirmation_directive_message": "Ви впевнені?",
   "confirmation_directive_title": "Підтвердити",
   "confirmation_directive_confirm_btn": "Так",
-  "confirmation_directive_cancel_btn": "Скасувати"
+  "confirmation_directive_cancel_btn": "Скасувати",
+  "leave_guard_header": "Не збережені зміни",
+  "leave_guard_message": "У вас є незбережені зміни. Ви впевнені, що хочете залишити цю сторінку?",
+  "leave_guard_confirm_btn": "Піти",
+  "leave_guard_cancel_btn": "Скасувати"
 }

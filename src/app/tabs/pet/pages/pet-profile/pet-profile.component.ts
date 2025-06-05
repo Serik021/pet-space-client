@@ -46,6 +46,7 @@ import { WeightPipe } from '@shared/pipes/weight.pipe';
 import { MetricConverter } from '@shared/helpers/metric-converter';
 import { Utils } from '@shared/helpers/utils';
 import { ConfirmationDirective } from '@shared/directives/confirmation.directive';
+import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
 
 @Component({
   selector: 'app-pet-profile',
@@ -80,7 +81,7 @@ import { ConfirmationDirective } from '@shared/directives/confirmation.directive
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PetProfileComponent implements OnInit, OnDestroy {
+export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
   public petAccountInformationForm!: FormGroup;
   public editMode = signal(false);
   public isImageLoading = signal(false);
@@ -264,6 +265,10 @@ export class PetProfileComponent implements OnInit, OnDestroy {
 
   public changeMetricSystem(event: SegmentCustomEvent): void {
     this.currentMetricSystem = event.detail.value as MeasurementUnit;
+  }
+
+  public hasUnsavedChanges(): boolean {
+    return this.editMode() && JSON.stringify(this.formStateBeforeEdit) !== JSON.stringify(this.currentFormState());
   }
 
   public ngOnDestroy(): void {
