@@ -200,6 +200,9 @@
               expand="block"
               size="large"
               appConfirm
+              [confirmMessage]="
+                'delete_account_confirmation_message' | translate: { petName: petAccountInformationForm.value.name }
+              "
               (confirmed)="deleteProfile()">
               {{ 'pet_profile_delete_button' | translate }}
             </ion-button>

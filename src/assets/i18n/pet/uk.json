@@ -44,5 +44,6 @@
   "pet_profile_gender_p": "Стать",
   "pet_profile_color_p": "Колір",
   "pet_profile_weight_p": "Вага",
-  "pet_profile_delete_button": "Видалити профіль"
+  "pet_profile_delete_button": "Видалити профіль",
+  "delete_account_confirmation_message": "Ви впевнені, що хочете видалити {{petName}} профіль?"
 }

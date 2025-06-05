@@ -6,7 +6,7 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalo
 import { Drivers } from '@ionic/storage';
 import { IonicStorageModule } from '@ionic/storage-angular';
 import { provideCore } from '@core/core-providers';
-import { MissingTranslationHandler, TranslateModule } from '@ngx-translate/core';
+import { MissingTranslationHandler, provideTranslateService } from '@ngx-translate/core';
 import { CustomMissingTranslationHandler } from '@core/i18n/missing-translation-loader';
 import { LoggerService } from '@core/logger/logger.service';
 import { Language } from '@core/i18n/language.enum';
@@ -25,19 +25,19 @@ export const APP_CONFIG: ApplicationConfig = {
     provideCore(),
     provideRouter(routes, withPreloading(PreloadAllModules)),
     provideHttpClient(withInterceptorsFromDi()),
+    provideTranslateService({
+      defaultLanguage: Language.en,
+      missingTranslationHandler: {
+        provide: MissingTranslationHandler,
+        useClass: CustomMissingTranslationHandler,
+        deps: [LoggerService],
+      },
+    }),
     importProvidersFrom(
       BrowserAnimationsModule,
       IonicStorageModule.forRoot({
         name: '__petSpaceDb',
         driverOrder: [Drivers.LocalStorage, Drivers.IndexedDB],
-      }),
-      TranslateModule.forRoot({
-        defaultLanguage: Language.en,
-        missingTranslationHandler: {
-          provide: MissingTranslationHandler,
-          useClass: CustomMissingTranslationHandler,
-          deps: [LoggerService],
-        },
       }),
       AngularSvgIconModule.forRoot()
     ),

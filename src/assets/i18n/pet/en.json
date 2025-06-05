@@ -44,5 +44,6 @@
   "pet_profile_gender_p": "Gender",
   "pet_profile_color_p": "Color",
   "pet_profile_weight_p": "Weight",
-  "pet_profile_delete_button": "Delete Profile"
+  "pet_profile_delete_button": "Delete Profile",
+  "delete_account_confirmation_message": "Are you sure you want to delete {{petName}} profile?"
 }
