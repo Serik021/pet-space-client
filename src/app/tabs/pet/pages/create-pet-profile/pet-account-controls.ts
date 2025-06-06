@@ -3,6 +3,7 @@ import { Validators } from '@angular/forms';
 export const PetPhotoNameControls = {
   profileImage: [],
   profileImageFormData: [],
+  imageId: [],
   name: [null, Validators.required],
 };
 

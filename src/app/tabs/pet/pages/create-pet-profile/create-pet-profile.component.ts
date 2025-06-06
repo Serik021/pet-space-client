@@ -40,9 +40,9 @@ import { PetMaxWeightMapper, PetTypeMapper, PetTypes } from '@tabs/pet/models/pe
 import { Utils } from '@shared/helpers/utils';
 import { PetPayload } from '@tabs/pet/models/pet.model';
 import { IonSelectValidationDirective } from '@shared/directives/select-validation.diretive';
-import { HttpCache } from '@core/cache/http-cache.decorator';
 import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
+import { PetCacheHandler } from '@tabs/pet/services/pet/pet-cache.handler';
 import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
 
 @Component({
@@ -89,6 +89,7 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
   public readonly petTypesMapper = PetTypeMapper;
   public readonly petMaxWeightMapper = PetMaxWeightMapper;
   private subscription = new Subscription();
+  private preventLeave = true;
 
   constructor(
     private router: Router,
@@ -141,7 +142,8 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
         .pipe(finalize(() => loading.dismiss()))
         .subscribe({
           next: () => {
-            HttpCache.clear(PetService.PROFILES_CACHE);
+            this.preventLeave = false;
+            PetCacheHandler.clearPetProfileListCacheWithImages();
             this.navController.navigateRoot('/tabs/pet');
           },
         })
@@ -165,7 +167,7 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
   }
 
   public hasUnsavedChanges(): boolean {
-    return this.petInformationForm.dirty;
+    return this.preventLeave ? this.petInformationForm.dirty : this.preventLeave;
   }
 
   public ngOnDestroy(): void {

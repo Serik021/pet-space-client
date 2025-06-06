@@ -6,12 +6,14 @@ import { User } from '@tabs/account/models/user';
 import { AuthService } from '@core/services/auth/auth.service';
 import { HttpCache } from '@core/cache/http-cache.decorator';
 import { UserApiService } from '@core/services/user/user-api.service';
+import { UserCacheHandler } from '@core/services/user/user-cache.handler';
 
 @Injectable()
 export class UserService {
   private user = new BehaviorSubject<User | null>(null);
   public user$ = this.user.asObservable();
-  private static readonly USER_CACHE = 'user';
+  public static readonly USER_CACHE = 'user';
+  public static readonly USER_IMAGE_CACHE = 'user-image';
 
   constructor(
     private userApiService: UserApiService,
@@ -30,17 +32,20 @@ export class UserService {
   public updateUserProfile(payload: Partial<User>): Observable<User> {
     return this.userApiService.updateUserProfile(payload).pipe(
       tap(user => {
-        HttpCache.setCache(UserService.USER_CACHE, environment.userProfile.userProfile, user);
+        UserCacheHandler.updateUserProfileCache(user);
         this.user.next(user);
       })
     );
   }
 
+  @HttpCache.cache(UserService.USER_IMAGE_CACHE, () => environment.images.userProfile)
   public getProfileImage(): Observable<string> {
     return this.userApiService.getProfileImage();
   }
 
   public uploadProfileImage(formData: FormData): Observable<void> {
-    return this.userApiService.uploadProfileImage(formData);
+    return this.userApiService
+      .uploadProfileImage(formData)
+      .pipe(tap(() => UserCacheHandler.clearUserProfileImageCache()));
   }
 }

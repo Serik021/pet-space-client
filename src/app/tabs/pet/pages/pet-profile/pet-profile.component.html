@@ -20,6 +20,10 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content refreshingSpinner="dots"></ion-refresher-content>
+  </ion-refresher>
+
   @switch (requestState()) {
     @case (RequestState.Loading) {
       <ng-container *ngTemplateOutlet="loading" />

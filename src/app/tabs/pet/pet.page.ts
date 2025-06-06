@@ -6,6 +6,8 @@ import {
   IonButton,
   IonContent,
   IonHeader,
+  IonRefresher,
+  IonRefresherContent,
   IonSkeletonText,
   IonTitle,
   IonToolbar,
@@ -21,6 +23,7 @@ import { Pet } from '@tabs/pet/models/pet';
 import { CarouselSlideComponent } from '@shared/components/carousel/carousel-slide/carousel-slide.component';
 import { RequestState } from '@shared/enums/request-state';
 import { SvgIconComponent } from 'angular-svg-icon';
+import { PetCacheHandler } from '@tabs/pet/services/pet/pet-cache.handler';
 
 @Component({
   selector: 'app-pet',
@@ -42,6 +45,8 @@ import { SvgIconComponent } from 'angular-svg-icon';
     CarouselSlideComponent,
     IonSkeletonText,
     SvgIconComponent,
+    IonRefresher,
+    IonRefresherContent,
   ],
 })
 export class PetPage implements ViewDidEnter {
@@ -58,5 +63,17 @@ export class PetPage implements ViewDidEnter {
     this.requestState.set(RequestState.Loading);
     this.petProfiles$ = this.petService.getPetProfiles().pipe(tap(() => this.requestState.set(RequestState.Success)));
     this.cdr.markForCheck();
+  }
+
+  public handleRefresh(event: CustomEvent): void {
+    this.requestState.set(RequestState.Loading);
+    PetCacheHandler.clearPetProfileListCacheWithImages();
+
+    this.petProfiles$ = this.petService.getPetProfiles().pipe(
+      tap(() => {
+        this.requestState.set(RequestState.Success);
+        void (event.target as HTMLIonRefresherElement).complete();
+      })
+    );
   }
 }

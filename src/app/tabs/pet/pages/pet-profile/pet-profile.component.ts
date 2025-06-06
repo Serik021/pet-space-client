@@ -8,6 +8,8 @@ import {
   IonContent,
   IonHeader,
   IonLabel,
+  IonRefresher,
+  IonRefresherContent,
   IonSegment,
   IonSegmentButton,
   IonSelect,
@@ -47,6 +49,7 @@ import { MetricConverter } from '@shared/helpers/metric-converter';
 import { Utils } from '@shared/helpers/utils';
 import { ConfirmationDirective } from '@shared/directives/confirmation.directive';
 import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
+import { PetCacheHandler } from '@tabs/pet/services/pet/pet-cache.handler';
 
 @Component({
   selector: 'app-pet-profile',
@@ -78,6 +81,8 @@ import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
     IonButton,
     WeightPipe,
     ConfirmationDirective,
+    IonRefresher,
+    IonRefresherContent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -153,7 +158,9 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
     );
   }
 
-  private getPetProfile(profileId: string): void {
+  private getPetProfile(profileId: string, cb?: () => void): void {
+    this.requestState.set(RequestState.Loading);
+
     this.subscription.add(
       this.petService
         .getPetProfile(profileId)
@@ -161,7 +168,8 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
           tap(pet => {
             this.requestState.set(RequestState.Success);
             this.getProfilePhoto(pet.imageId);
-          })
+          }),
+          finalize(() => cb?.())
         )
         .subscribe({
           next: pet => {
@@ -269,6 +277,13 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
 
   public hasUnsavedChanges(): boolean {
     return this.editMode() && JSON.stringify(this.formStateBeforeEdit) !== JSON.stringify(this.currentFormState());
+  }
+
+  public handleRefresh(event: CustomEvent): void {
+    const profileId = this.petAccountInformationForm.value.id;
+    PetCacheHandler.clearPetProfileCache(profileId);
+    PetCacheHandler.clearImageFromCache(this.petAccountInformationForm.value.imageId);
+    this.getPetProfile(profileId, () => void (event.target as HTMLIonRefresherElement).complete());
   }
 
   public ngOnDestroy(): void {

@@ -55,7 +55,7 @@ export class PetService {
   public deletePetProfile(petProfileId: string): Observable<void> {
     return this.petApiService
       .deletePetProfile(petProfileId)
-      .pipe(tap(() => PetCacheHandler.clearPetProfileCache(petProfileId)));
+      .pipe(tap(() => PetCacheHandler.clearPetProfileCacheInList(petProfileId)));
   }
 
   @HttpCache.cache<PetType[]>(PetService.TYPES_CACHE, () => environment.pet.petTypes)

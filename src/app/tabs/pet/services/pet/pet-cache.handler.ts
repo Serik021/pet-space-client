@@ -6,6 +6,10 @@ import { ImageService } from '@core/services/images/image.service';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 
 export class PetCacheHandler {
+  /**
+   * Updates the pet profile in both single profile and profiles list cache
+   * @param pet - The pet profile to update in cache
+   */
   public static updatePetProfileCache(pet: Pet): void {
     HttpCache.setCache(PetService.PROFILE_CACHE, `${environment.pet.petProfile}:${pet.id}`, pet);
 
@@ -17,7 +21,26 @@ export class PetCacheHandler {
     }
   }
 
+  /**
+   * Clears a specific pet profile from the single profile cache
+   * @param petProfileId - The ID of the pet profile to clear from cache
+   */
   public static clearPetProfileCache(petProfileId: string): void {
+    const profilesCache = HttpCache.getCache<Pet>(
+      PetService.PROFILE_CACHE,
+      `${environment.pet.petProfile}:${petProfileId}`
+    );
+
+    if (profilesCache) {
+      HttpCache.clear(PetService.PROFILE_CACHE, `${environment.pet.petProfile}:${petProfileId}`);
+    }
+  }
+
+  /**
+   * Removes a specific pet profile from the profiles list cache
+   * @param petProfileId - The ID of the pet profile to remove from the list
+   */
+  public static clearPetProfileCacheInList(petProfileId: string): void {
     const profilesCache = HttpCache.getCache<Pet[]>(PetService.PROFILES_CACHE, environment.pet.myPets);
 
     if (profilesCache) {
@@ -26,11 +49,37 @@ export class PetCacheHandler {
     }
   }
 
+  /**
+   * Clears all pet profiles from cache and their associated images
+   * First removes all cached images for the profiles, then clears the profiles list cache
+   */
+  public static clearPetProfileListCacheWithImages(): void {
+    const profileList = HttpCache.getCache<Pet[]>(PetService.PROFILES_CACHE, environment.pet.myPets);
+
+    profileList?.value
+      .map(profile => profile.imageId)
+      .filter((imageId): imageId is string => imageId !== null && imageId !== undefined)
+      .forEach(imageId => PetCacheHandler.clearImageFromCache(imageId));
+
+    HttpCache.clear(PetService.PROFILES_CACHE);
+  }
+
+  /**
+   * Updates both single profile and profiles list caches after an image replacement
+   * @param petProfileId - The ID of the pet profile whose image was replaced
+   * @param newImageId - The ID of the new image
+   */
   public static updateCacheAfterImageReplace(petProfileId: string, newImageId: string): void {
     this.updateProfileImageCache(petProfileId, newImageId);
     this.updateProfilesListImageCache(petProfileId, newImageId);
   }
 
+  /**
+   * Updates the image ID in the single profile cache
+   * Clears the old image from cache if it exists
+   * @param petProfileId - The ID of the pet profile to update
+   * @param newImageId - The ID of the new image
+   */
   private static updateProfileImageCache(petProfileId: string, newImageId: string): void {
     const profileCacheKey = `${environment.pet.petProfile}:${petProfileId}`;
     const profileCache = HttpCache.getCache<Pet>(PetService.PROFILE_CACHE, profileCacheKey);
@@ -40,13 +89,18 @@ export class PetCacheHandler {
     }
 
     if (profileCache.value.imageId) {
-      this.clearOldImageFromCache(profileCache.value.imageId);
+      this.clearImageFromCache(profileCache.value.imageId);
     }
 
     const updatedProfile = { ...profileCache.value, imageId: newImageId };
     HttpCache.setCache(PetService.PROFILE_CACHE, profileCacheKey, updatedProfile);
   }
 
+  /**
+   * Updates the image ID for a specific pet in the profiles list cache
+   * @param petProfileId - The ID of the pet profile to update
+   * @param newImageId - The ID of the new image
+   */
   private static updateProfilesListImageCache(petProfileId: string, newImageId: string): void {
     const profilesCache = HttpCache.getCache<Pet[]>(PetService.PROFILES_CACHE, environment.pet.myPets);
 
@@ -58,7 +112,11 @@ export class PetCacheHandler {
     HttpCache.setCache(PetService.PROFILES_CACHE, environment.pet.myPets, updatedProfiles);
   }
 
-  private static clearOldImageFromCache(imageId: string): void {
+  /**
+   * Removes a specific image from the images cache
+   * @param imageId - The ID of the image to clear from cache
+   */
+  public static clearImageFromCache(imageId: string): void {
     const imageUrl = environment.images.imageById(imageId);
     const imagesCache = HttpCache.getNamespaceCache(ImageService.IMAGES_CACHE);
 

@@ -13,14 +13,14 @@ export class PlacesMapper {
   constructor(private logger: LoggerService) {}
 
   public mapCountriesResponse(countriesDTO: CountriesDTO): Country[] {
-    try {
-      if (!countriesDTO || !Array.isArray(countriesDTO)) {
-        new TypeError('Not valid Countries response type');
-      }
+    if (!countriesDTO || !Array.isArray(countriesDTO)) {
+      new TypeError('Not valid Countries response type');
+    }
 
-      const validCountries: Country[] = [];
+    const validCountries: Country[] = [];
 
-      countriesDTO.forEach((countryDTO: CountryDTO) => {
+    countriesDTO.forEach((countryDTO: CountryDTO) => {
+      try {
         const country = new Country(countryDTO);
         const errors = validateSync(country);
 
@@ -29,24 +29,23 @@ export class PlacesMapper {
         }
 
         validCountries.push(country);
-      });
+      } catch (error) {
+        this.logger.error(`${PlacesMapper.NAMESPACE}: ${error}`);
+      }
+    });
 
-      return validCountries;
-    } catch (error) {
-      this.logger.error(`${PlacesMapper.NAMESPACE}: ${error}`);
-      return [];
-    }
+    return validCountries;
   }
 
   public mapCitiesResponse(citiesDTO: CitiesDTO): City[] {
-    try {
-      if (!citiesDTO || !Array.isArray(citiesDTO)) {
-        new TypeError('Not valid Cities response type');
-      }
+    if (!citiesDTO || !Array.isArray(citiesDTO)) {
+      new TypeError('Not valid Cities response type');
+    }
 
-      const validCities: City[] = [];
+    const validCities: City[] = [];
 
-      citiesDTO.forEach((cityDTO: CityDTO) => {
+    citiesDTO.forEach((cityDTO: CityDTO) => {
+      try {
         const city = new City(cityDTO);
         const errors = validateSync(city);
 
@@ -55,12 +54,11 @@ export class PlacesMapper {
         }
 
         validCities.push(city);
-      });
+      } catch (error) {
+        this.logger.error(`${PlacesMapper.NAMESPACE}: ${error}`);
+      }
+    });
 
-      return validCities;
-    } catch (error) {
-      this.logger.error(`${PlacesMapper.NAMESPACE}: ${error}`);
-      return [];
-    }
+    return validCities;
   }
 }

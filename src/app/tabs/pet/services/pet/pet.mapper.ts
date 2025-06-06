@@ -28,14 +28,14 @@ export class PetMapper {
   }
 
   public mapResponseList(petDTOs: PetDTO[]): Pet[] {
-    try {
-      if (!petDTOs || !Array.isArray(petDTOs)) {
-        new TypeError('Not valid pet list response type');
-      }
+    if (!petDTOs || !Array.isArray(petDTOs)) {
+      new TypeError('Not valid pet list response type');
+    }
 
-      const validPets: Pet[] = [];
+    const validPets: Pet[] = [];
 
-      petDTOs.forEach((petDTO: PetDTO) => {
+    petDTOs.forEach((petDTO: PetDTO) => {
+      try {
         const pet = new Pet(petDTO);
         const errors = validateSync(pet);
 
@@ -44,24 +44,23 @@ export class PetMapper {
         }
 
         validPets.push(pet);
-      });
+      } catch (error) {
+        this.logger.error(`${PetMapper.NAMESPACE}: ${error}`);
+      }
+    });
 
-      return validPets;
-    } catch (error) {
-      this.logger.error(`${PetMapper.NAMESPACE}: ${error}`);
-      return [];
-    }
+    return validPets;
   }
 
   public mapPetTypesResponse(petTypesDTO: PetTypeDTO[]): PetType[] {
-    try {
-      if (!petTypesDTO || !Array.isArray(petTypesDTO)) {
-        new TypeError('Not valid PetTypes response type');
-      }
+    if (!petTypesDTO || !Array.isArray(petTypesDTO)) {
+      new TypeError('Not valid PetTypes response type');
+    }
 
-      const validPetTypes: PetType[] = [];
+    const validPetTypes: PetType[] = [];
 
-      petTypesDTO.forEach((petTypeDTO: PetTypeDTO) => {
+    petTypesDTO.forEach((petTypeDTO: PetTypeDTO) => {
+      try {
         const petType = new PetType(petTypeDTO);
         const errors = validateSync(petType);
 
@@ -70,12 +69,11 @@ export class PetMapper {
         }
 
         validPetTypes.push(petType);
-      });
+      } catch (error) {
+        this.logger.error(`${PetMapper.NAMESPACE}: ${error}`);
+      }
+    });
 
-      return validPetTypes;
-    } catch (error) {
-      this.logger.error(`${PetMapper.NAMESPACE}: ${error}`);
-      return [];
-    }
+    return validPetTypes;
   }
 }

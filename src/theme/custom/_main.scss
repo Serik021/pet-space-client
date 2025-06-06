@@ -46,6 +46,11 @@
   display: block;
 }
 
+/*** Confirmation directive ***/
+.alert-button.alert-button-danger {
+  color: var(--red-500) !important;
+}
+
 /*** Dark ***/
 
 :root.ios, :root.md {

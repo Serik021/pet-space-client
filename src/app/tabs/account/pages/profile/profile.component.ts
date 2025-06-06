@@ -5,6 +5,8 @@ import {
   IonContent,
   IonHeader,
   IonIcon,
+  IonRefresher,
+  IonRefresherContent,
   IonTitle,
   IonToolbar,
   LoadingController,
@@ -24,6 +26,7 @@ import { User } from '@tabs/account/models/user';
 import { PhotoComponent } from '@shared/components/photo/photo.component';
 import { Image } from '@shared/directives/upload-image.directive';
 import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
+import { UserCacheHandler } from '@core/services/user/user-cache.handler';
 
 @Component({
   selector: 'app-profile',
@@ -43,6 +46,8 @@ import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
     LocationComponent,
     ContactInformationComponent,
     PhotoComponent,
+    IonRefresher,
+    IonRefresherContent,
   ],
 })
 export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
@@ -85,11 +90,16 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
     );
   }
 
-  private getUserProfile(): void {
+  private getUserProfile(cb?: () => void): void {
     this.subscription.add(
       this.userService
         .getUserProfile()
-        .pipe(finalize(() => this.isLoading.set(false)))
+        .pipe(
+          finalize(() => {
+            this.isLoading.set(false);
+            cb?.();
+          })
+        )
         .subscribe({
           next: (user: User) => {
             this.accountInformationForm.patchValue(user);
@@ -159,6 +169,15 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
 
   public hasUnsavedChanges(): boolean {
     return this.editMode() && this.formStateBeforeEdit !== this.currentFormState();
+  }
+
+  public handleRefresh(event: CustomEvent): void {
+    this.isLoading.set(true);
+    UserCacheHandler.clearUserProfileCache();
+    UserCacheHandler.clearUserProfileImageCache();
+
+    this.getProfilePhoto();
+    this.getUserProfile(() => void (event.target as HTMLIonRefresherElement).complete());
   }
 
   public ngOnDestroy(): void {
