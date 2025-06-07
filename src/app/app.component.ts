@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
 import { ThemeService } from '@core/services/theme.service';
@@ -11,12 +11,10 @@ import { PlatformService } from '@core/services/platform.service';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent implements OnInit, OnDestroy {
-  private subscription = new Subscription();
+  private themeService = inject(ThemeService);
+  private platformService = inject(PlatformService);
 
-  constructor(
-    private themeService: ThemeService,
-    private platformService: PlatformService
-  ) {}
+  private subscription = new Subscription();
 
   public ngOnInit(): void {
     void this.handleThemeChange();

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, inject } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -19,7 +19,6 @@ import { finalize, Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { NgOtpInputComponent, NgOtpInputModule } from 'ng-otp-input';
 import { TranslateModule } from '@ngx-translate/core';
-import { Config } from 'ng-otp-input/lib/models/config';
 import { otpInputConfig } from '@shared/configs/otp-input.config';
 import { collapse } from '@shared/animations';
 import { ValidationCodePayload } from '@auth/pages/validation-code/validation-code.model';
@@ -50,19 +49,19 @@ import { SvgIconComponent } from 'angular-svg-icon';
   ],
 })
 export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter, OnDestroy {
-  public config: Config = otpInputConfig;
+  private navController = inject(NavController);
+  private loadingController = inject(LoadingController);
+  private storageService = inject(StorageService);
+  private authService = inject(AuthService);
+  private modalService = inject(ModalService);
+
+  public config = otpInputConfig;
   public validationCodeControl = new FormControl('');
   public message = signal('');
   private ngOtpInput = viewChild.required(NgOtpInputComponent);
   private subscription = new Subscription();
 
-  constructor(
-    private navController: NavController,
-    private loadingController: LoadingController,
-    private storageService: StorageService,
-    private authService: AuthService,
-    private modalService: ModalService
-  ) {
+  constructor() {
     addIcons({ closeCircle, chevronBackOutline });
   }
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -47,16 +47,16 @@ import { SvgIconComponent } from 'angular-svg-icon';
   ],
 })
 export class ForgotPasswordComponent implements OnInit, OnDestroy {
+  private navController = inject(NavController);
+  private loadingController = inject(LoadingController);
+  private authService = inject(AuthService);
+  private storageService = inject(StorageService);
+
   public forgotPasswordForm!: FormGroup;
   public readonly validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 
-  constructor(
-    private navController: NavController,
-    private loadingController: LoadingController,
-    private authService: AuthService,
-    private storageService: StorageService
-  ) {
+  constructor() {
     addIcons({ chevronBackOutline });
   }
 

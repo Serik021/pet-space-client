@@ -1,9 +1,8 @@
-import { Inject, Injectable } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Injectable, DOCUMENT, inject } from '@angular/core';
 
 @Injectable()
 export class PlatformService {
-  constructor(@Inject(DOCUMENT) private document: Document) {}
+  private document = inject<Document>(DOCUMENT);
 
   public getDocument(): Document | undefined {
     return this.document;

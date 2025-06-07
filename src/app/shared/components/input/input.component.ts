@@ -7,6 +7,7 @@ import {
   input,
   OnInit,
   signal,
+  inject,
 } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IonInput } from '@ionic/angular/standalone';
@@ -26,6 +27,9 @@ import { IonInput } from '@ionic/angular/standalone';
   imports: [IonInput],
 })
 export class InputComponent implements ControlValueAccessor, OnInit {
+  private controlContainer = inject(ControlContainer);
+  private cdr = inject(ChangeDetectorRef);
+
   public label = input<string>();
   public placeholder = input<string>();
   public type = input<string>('text');
@@ -41,11 +45,6 @@ export class InputComponent implements ControlValueAccessor, OnInit {
   public onTouched: () => void = () => {};
   private onChange: (value: string) => void = () => {};
   private control?: AbstractControl | null;
-
-  constructor(
-    private controlContainer: ControlContainer,
-    private cdr: ChangeDetectorRef
-  ) {}
 
   public ngOnInit(): void {
     const formControlName = this.formControlName();

@@ -7,6 +7,7 @@ import {
   input,
   OnInit,
   signal,
+  inject,
 } from '@angular/core';
 import {
   AbstractControl,
@@ -36,6 +37,10 @@ import { Presentation } from '@shared/components/datetime/datetime.model';
   imports: [IonDatetime, IonDatetimeButton, IonModal, ReactiveFormsModule],
 })
 export class DatetimeComponent implements ControlValueAccessor, OnInit {
+  private i18nService = inject(I18nService);
+  private controlContainer = inject(ControlContainer);
+  private cdr = inject(ChangeDetectorRef);
+
   public localCode = this.i18nService.localCode;
   public preferWheel = input<boolean>(false);
   public presentation = input<Presentation>('date-time');
@@ -49,12 +54,6 @@ export class DatetimeComponent implements ControlValueAccessor, OnInit {
   public onTouched: () => void = () => {};
   private onChange: (value?: string | string[] | null) => void = () => {};
   private control?: AbstractControl | null;
-
-  constructor(
-    private i18nService: I18nService,
-    private controlContainer: ControlContainer,
-    private cdr: ChangeDetectorRef
-  ) {}
 
   public ngOnInit(): void {
     const formControlName = this.formControlName();

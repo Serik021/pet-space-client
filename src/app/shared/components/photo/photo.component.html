@@ -3,7 +3,7 @@
 } @else {
   <div class="profile-image" [formGroup]="formGroup()">
     @if (profileImage()) {
-      <img [src]="profileImage()" alt="profile-image" />
+      <ion-img [src]="profileImage()" alt="profile-image" />
     } @else {
       <svg-icon [src]="placeholder()" />
     }

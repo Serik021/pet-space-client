@@ -10,6 +10,7 @@ export class UserCacheHandler {
    */
   public static clearUserProfileCache(): void {
     HttpCache.clear(UserService.USER_CACHE, environment.userProfile.userProfile);
+    UserCacheHandler.clearUserProfileImageCache();
   }
 
   /**

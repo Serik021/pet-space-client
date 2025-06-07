@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+
 import { AbstractControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -36,7 +36,6 @@ import { User } from '@tabs/account/models/user';
   styleUrls: ['./login.page.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CommonModule,
     FormsModule,
     IonButton,
     IonContent,
@@ -51,17 +50,17 @@ import { User } from '@tabs/account/models/user';
   ],
 })
 export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
+  private authService = inject(AuthService);
+  private loadingController = inject(LoadingController);
+  private navController = inject(NavController);
+  private storageService = inject(StorageService);
+  private userService = inject(UserService);
+
   public loginForm!: FormGroup;
   public validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 
-  constructor(
-    private authService: AuthService,
-    private loadingController: LoadingController,
-    private navController: NavController,
-    private storageService: StorageService,
-    private userService: UserService
-  ) {
+  constructor() {
     addIcons({ logoGoogle, logoApple });
   }
 

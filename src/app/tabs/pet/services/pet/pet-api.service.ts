@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from '@environment';
@@ -13,13 +13,11 @@ import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()
 export class PetApiService {
-  private static readonly NAMESPACE = '[PET API]';
+  private apiService = inject(ApiService);
+  private petMapper = inject(PetMapper);
+  private logger = inject(LoggerService);
 
-  constructor(
-    private apiService: ApiService,
-    private petMapper: PetMapper,
-    private logger: LoggerService
-  ) {}
+  private static readonly NAMESPACE = '[PET API]';
 
   public getPetProfile(profileId: string): Observable<Pet> {
     return this.apiService.get<PetDTO>(environment.pet.petProfile, { params: { id: profileId } }).pipe(

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonButton, LoadingController, NavController } from '@ionic/angular/standalone';
@@ -37,18 +37,16 @@ import { Image } from '@shared/directives/upload-image.directive';
   ],
 })
 export class CreateProfileComponent implements OnInit, OnDestroy {
+  private router = inject(Router);
+  private loadingController = inject(LoadingController);
+  private userService = inject(UserService);
+  private navController = inject(NavController);
+
   public stepper = viewChild(StepperComponent);
   public photoForm!: FormGroup;
   public contactInformationForm!: FormGroup;
   public locationForm!: FormGroup;
   private subscription = new Subscription();
-
-  constructor(
-    private router: Router,
-    private loadingController: LoadingController,
-    private userService: UserService,
-    private navController: NavController
-  ) {}
 
   public ngOnInit(): void {
     this.buildForm();

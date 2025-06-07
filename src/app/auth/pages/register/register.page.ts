@@ -1,11 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   IonButton,
   IonCheckbox,
   IonContent,
+  IonImg,
   IonText,
   LoadingController,
   NavController,
@@ -34,7 +34,6 @@ import { RegisterControls } from '@auth/pages/register/register.controls';
   styleUrls: ['./register.page.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     IonContent,
     IonButton,
@@ -44,20 +43,21 @@ import { RegisterControls } from '@auth/pages/register/register.controls';
     TogglePasswordComponent,
     InputComponent,
     ValidationErrorDirective,
+    IonImg,
   ],
 })
 export class RegisterPage implements OnInit, OnDestroy {
+  private authService = inject(AuthService);
+  private loadingController = inject(LoadingController);
+  private navController = inject(NavController);
+  private storageService = inject(StorageService);
+  private modalService = inject(ModalService);
+
   public registerForm!: FormGroup;
   public readonly validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 
-  constructor(
-    private authService: AuthService,
-    private loadingController: LoadingController,
-    private navController: NavController,
-    private storageService: StorageService,
-    private modalService: ModalService
-  ) {
+  constructor() {
     addIcons({ checkmarkOutline });
   }
 

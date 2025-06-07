@@ -7,6 +7,9 @@ import { ValidationErrorComponent } from '@shared/form/validation-error/validati
   selector: '[formControlName]',
 })
 export class ValidationErrorDirective implements OnInit {
+  private elementRef = inject(ElementRef);
+  private vcr = inject(ViewContainerRef);
+
   public formControlName = input.required<string>();
   public customErrors = input<ValidationErrors>();
   public useHostContainer = input<boolean>(false);
@@ -16,11 +19,6 @@ export class ValidationErrorDirective implements OnInit {
       ? this.controlContainer.name + '.' + this.formControlName()
       : this.formControlName();
   });
-
-  constructor(
-    private elementRef: ElementRef,
-    private vcr: ViewContainerRef
-  ) {}
 
   public ngOnInit(): void {
     this.appendValidationErrorComponent();

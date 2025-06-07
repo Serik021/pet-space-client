@@ -15,19 +15,32 @@
     "declaration": false,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "es2020",
-    "lib": ["ES2022", "dom"],
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
     "useDefineForClassFields": false,
     "paths": {
-      "@environment": ["src/environments/index"],
-      "@tabs/*": ["src/app/tabs/*"],
-      "@core/*": ["src/app/core/*"],
-      "@auth/*": ["src/app/auth/*"],
-      "@shared/*": ["src/app/shared/*"],
-    },
+      "@environment": [
+        "src/environments/index"
+      ],
+      "@tabs/*": [
+        "src/app/tabs/*"
+      ],
+      "@core/*": [
+        "src/app/core/*"
+      ],
+      "@auth/*": [
+        "src/app/auth/*"
+      ],
+      "@shared/*": [
+        "src/app/shared/*"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

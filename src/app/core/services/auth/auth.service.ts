@@ -1,10 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { NavController } from '@ionic/angular/standalone';
 import { BehaviorSubject, catchError, finalize, from, Observable, switchMap, throwError } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { AuthSession } from '@auth/models/auth-session';
 import { LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailPayload } from '@auth/models/auth.model';
-import { UnauthorizedService } from '@core/services/unauthorized.service';
 import { StorageService } from '@core/services/storage/storage.service';
 import { AUTH_SESSION_KEY } from '@core/services/storage/storage-keys';
 import { VerificationType } from '@shared/enums/verification-type.enum';
@@ -12,16 +11,13 @@ import { AuthApiService } from '@core/services/auth/auth-api.service';
 
 @Injectable()
 export class AuthService {
+  private authApiService = inject(AuthApiService);
+  private storageService = inject(StorageService);
+  private navController = inject(NavController);
+
   private authSessionSubject = new BehaviorSubject<AuthSession | null>(null);
   public isLoggedIn$ = this.authSessionSubject.pipe(map(session => !!session?.token));
   public token$ = this.authSessionSubject.pipe(map(session => session?.token));
-
-  constructor(
-    private authApiService: AuthApiService,
-    private unauthorizedService: UnauthorizedService,
-    private storageService: StorageService,
-    private navController: NavController
-  ) {}
 
   public login(credentials: LoginPayload): Observable<AuthSession> {
     return this.authApiService.login(credentials).pipe(tap((session: AuthSession) => this.setAuthState(session)));

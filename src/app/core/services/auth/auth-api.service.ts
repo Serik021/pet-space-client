@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -14,14 +14,12 @@ import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()
 export class AuthApiService {
-  private static readonly NAMESPACE = '[AUTH API]';
+  private apiService = inject(ApiService);
+  private unauthorizedService = inject(UnauthorizedService);
+  private authMapper = inject(AuthMapper);
+  private logger = inject(LoggerService);
 
-  constructor(
-    private apiService: ApiService,
-    private unauthorizedService: UnauthorizedService,
-    private authMapper: AuthMapper,
-    private logger: LoggerService
-  ) {}
+  private static readonly NAMESPACE = '[AUTH API]';
 
   public login(credentials: LoginPayload): Observable<AuthSession> {
     return this.apiService.post<AuthResponse>(environment.auth.login, credentials).pipe(

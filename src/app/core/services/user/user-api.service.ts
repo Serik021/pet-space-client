@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from '@environment';
@@ -10,14 +10,12 @@ import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()
 export class UserApiService {
+  private apiService = inject(ApiService);
+  private userMapper = inject(UserMapper);
+  private logger = inject(LoggerService);
+
   private static readonly NAMESPACE = '[USER PROFILE API]';
   private static readonly IMAGES_NAMESPACE = '[IMAGES API]';
-
-  constructor(
-    private apiService: ApiService,
-    private userMapper: UserMapper,
-    private logger: LoggerService
-  ) {}
 
   public getUserProfile(): Observable<User> {
     return this.apiService.get<UserProfile>(environment.userProfile.userProfile).pipe(

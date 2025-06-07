@@ -1,11 +1,11 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform, inject } from '@angular/core';
 import { I18nService } from '@core/i18n/i18n.service';
 
 @Pipe({
   name: 'isoDate',
 })
 export class IsoDatePipe implements PipeTransform {
-  constructor(private i18nService: I18nService) {}
+  private i18nService = inject(I18nService);
 
   public transform(value: string | Date, format: string = 'MMM d, y'): string {
     if (!value) return '';

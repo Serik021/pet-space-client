@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { validateSync } from 'class-validator';
 import { mapErrorListToString } from '@shared/helpers/class-validator';
 import { PetDTO, PetTypeDTO } from '@tabs/pet/models/pet.model';
@@ -8,9 +8,9 @@ import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()
 export class PetMapper {
-  public static readonly NAMESPACE = '[PET MAPPER]';
+  private logger = inject(LoggerService);
 
-  constructor(private logger: LoggerService) {}
+  public static readonly NAMESPACE = '[PET MAPPER]';
 
   public mapResponse(petDTO: PetDTO): Pet {
     if (!petDTO) {

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CitiesPayload, CountriesPayload } from '@tabs/account/models/places.model';
 import { I18nService } from '@core/i18n/i18n.service';
@@ -8,10 +8,8 @@ import { PlacesApiService } from '@tabs/account/services/places/places-api.servi
 
 @Injectable()
 export class PlacesService {
-  constructor(
-    private placesApiService: PlacesApiService,
-    private i18nService: I18nService
-  ) {}
+  private placesApiService = inject(PlacesApiService);
+  private i18nService = inject(I18nService);
 
   public getCountries(payload: CountriesPayload): Observable<Country[]> {
     return this.placesApiService.getCountries(payload, this.i18nService.currentLanguage);

@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
 
 @Injectable()
 export class StorageService {
-  constructor(private storage: Storage) {}
+  private storage = inject(Storage);
 
   public get<T>(key: string): Promise<T> {
     return this.storage?.get(key) ?? Promise.resolve(null);

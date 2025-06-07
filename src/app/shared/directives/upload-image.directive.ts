@@ -1,4 +1,4 @@
-import { Directive, HostListener, output } from '@angular/core';
+import { Directive, HostListener, output, inject } from '@angular/core';
 import { ActionSheetController } from '@ionic/angular/standalone';
 import { Camera, CameraResultType, CameraSource, Photo } from '@capacitor/camera';
 import { LoggerService } from '@core/logger/logger.service';
@@ -13,12 +13,10 @@ export interface Image {
   selector: '[appUploadImage]',
 })
 export class UploadImageDirective {
-  public selectedImage = output<Image>();
+  private actionSheetCtrl = inject(ActionSheetController);
+  private logger = inject(LoggerService);
 
-  constructor(
-    private actionSheetCtrl: ActionSheetController,
-    private logger: LoggerService
-  ) {}
+  public selectedImage = output<Image>();
 
   @HostListener('click')
   public async onClick(): Promise<void> {

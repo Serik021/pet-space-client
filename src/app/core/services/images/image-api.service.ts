@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from '@environment';
@@ -7,12 +7,10 @@ import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()
 export class ImageApiService {
-  private static readonly NAMESPACE = '[IMAGES API]';
+  private apiService = inject(ApiService);
+  private logger = inject(LoggerService);
 
-  constructor(
-    private apiService: ApiService,
-    private logger: LoggerService
-  ) {}
+  private static readonly NAMESPACE = '[IMAGES API]';
 
   public getImageById(imageId: string): Observable<string> {
     return this.apiService.getArrayBuffer(environment.images.imageById(imageId)).pipe(

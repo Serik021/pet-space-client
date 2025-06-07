@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {
   IonBackButton,
@@ -51,18 +51,18 @@ import { SvgIconComponent } from 'angular-svg-icon';
   ],
 })
 export class NewPasswordComponent implements OnInit, OnDestroy {
+  private loadingController = inject(LoadingController);
+  private authService = inject(AuthService);
+  private storageService = inject(StorageService);
+  private navController = inject(NavController);
+  private modalService = inject(ModalService);
+
   public newPasswordForm!: FormGroup;
   public readonly validationMessages = VALIDATION_MESSAGES;
   public readonly routeAnimationDuration = 200;
   private subscription = new Subscription();
 
-  constructor(
-    private loadingController: LoadingController,
-    private authService: AuthService,
-    private storageService: StorageService,
-    private navController: NavController,
-    private modalService: ModalService
-  ) {
+  constructor() {
     addIcons({ chevronBackOutline });
   }
 

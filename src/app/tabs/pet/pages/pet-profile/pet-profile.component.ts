@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AbstractControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
@@ -87,6 +87,13 @@ import { PetCacheHandler } from '@tabs/pet/services/pet/pet-cache.handler';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
+  private route = inject(ActivatedRoute);
+  private petService = inject(PetService);
+  private imageService = inject(ImageService);
+  private loadingController = inject(LoadingController);
+  private navController = inject(NavController);
+  private measurementUnitService = inject(MeasurementUnitService);
+
   public petAccountInformationForm!: FormGroup;
   public editMode = signal(false);
   public isImageLoading = signal(false);
@@ -105,14 +112,7 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
   private formStateBeforeEdit?: PetPayload;
   private subscription = new Subscription();
 
-  constructor(
-    private route: ActivatedRoute,
-    private petService: PetService,
-    private imageService: ImageService,
-    private loadingController: LoadingController,
-    private navController: NavController,
-    private measurementUnitService: MeasurementUnitService
-  ) {
+  constructor() {
     addIcons({ chevronBackOutline });
   }
 
@@ -282,7 +282,6 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
   public handleRefresh(event: CustomEvent): void {
     const profileId = this.petAccountInformationForm.value.id;
     PetCacheHandler.clearPetProfileCache(profileId);
-    PetCacheHandler.clearImageFromCache(this.petAccountInformationForm.value.imageId);
     this.getPetProfile(profileId, () => void (event.target as HTMLIonRefresherElement).complete());
   }
 

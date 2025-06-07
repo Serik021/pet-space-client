@@ -6,9 +6,9 @@ import {
   forwardRef,
   input,
   OnInit,
-  Optional,
   output,
   signal,
+  inject,
 } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IonIcon, IonInput, IonModal } from '@ionic/angular/standalone';
@@ -36,6 +36,9 @@ import { countries, defaultCountry } from '@shared/components/phone-input/countr
   imports: [IonInput, MaskitoDirective, IonIcon, SvgIconComponent, IonModal, CountryListModalComponent],
 })
 export class PhoneInputComponent implements ControlValueAccessor, OnInit {
+  private controlContainer = inject(ControlContainer, { optional: true });
+  private cdr = inject(ChangeDetectorRef);
+
   public label = input<string>();
   public type = input<string>('text');
   public clearOnEdit = input<boolean>(false);
@@ -57,10 +60,7 @@ export class PhoneInputComponent implements ControlValueAccessor, OnInit {
   private onChange: (value: string) => void = () => {};
   private control?: AbstractControl | null;
 
-  constructor(
-    @Optional() private controlContainer: ControlContainer,
-    private cdr: ChangeDetectorRef
-  ) {
+  constructor() {
     addIcons({ lockClosed, chevronDownOutline });
   }
 

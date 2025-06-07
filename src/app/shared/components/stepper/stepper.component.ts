@@ -6,6 +6,7 @@ import {
   contentChildren,
   input,
   signal,
+  inject,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { UrlTree } from '@angular/router';
@@ -23,6 +24,8 @@ import { TranslateModule } from '@ngx-translate/core';
   imports: [NgTemplateOutlet, TranslateModule, IonTitle, IonToolbar, IonHeader, IonContent, IonIcon],
 })
 export class StepperComponent implements AfterContentInit {
+  private navController = inject(NavController);
+
   public steps = contentChildren(StepComponent);
   public step = signal(0);
 
@@ -32,7 +35,7 @@ export class StepperComponent implements AfterContentInit {
   public currentStepTemplate = computed(() => this.currentStepComponent().templateRef());
   public currentProgress = computed(() => ((this.step() + 1) / this.steps().length) * 100);
 
-  constructor(private navController: NavController) {
+  constructor() {
     addIcons({ chevronBackOutline });
   }
 

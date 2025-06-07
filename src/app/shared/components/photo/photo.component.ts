@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { IonIcon, IonSkeletonText } from '@ionic/angular/standalone';
+import { IonIcon, IonImg, IonSkeletonText } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { pencil } from 'ionicons/icons';
 import { Subscription } from 'rxjs';
@@ -21,7 +21,7 @@ import { SvgIconComponent } from 'angular-svg-icon';
   templateUrl: './photo.component.html',
   styleUrls: ['./photo.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [UploadImageDirective, SvgIconComponent, ReactiveFormsModule, IonIcon, IonSkeletonText],
+  imports: [UploadImageDirective, SvgIconComponent, ReactiveFormsModule, IonIcon, IonSkeletonText, IonImg],
 })
 export class PhotoComponent implements OnInit, AfterContentInit, OnDestroy {
   private subscription = new Subscription();

@@ -1,11 +1,8 @@
 import { HttpBackend, HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 @Injectable()
 export class UnauthorizedService {
-  public http: HttpClient;
-
-  constructor(private httpBackend: HttpBackend) {
-    this.http = new HttpClient(httpBackend);
-  }
+  private httpBackend = inject(HttpBackend);
+  public http = new HttpClient(this.httpBackend);
 }

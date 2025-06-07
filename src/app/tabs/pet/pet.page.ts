@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -50,14 +50,12 @@ import { PetCacheHandler } from '@tabs/pet/services/pet/pet-cache.handler';
   ],
 })
 export class PetPage implements ViewDidEnter {
+  private petService = inject(PetService);
+  private cdr = inject(ChangeDetectorRef);
+
   public petProfiles$!: Observable<Pet[]>;
   public requestState = signal(RequestState.Loading);
   public readonly RequestState = RequestState;
-
-  constructor(
-    private petService: PetService,
-    private cdr: ChangeDetectorRef
-  ) {}
 
   public ionViewDidEnter(): void {
     this.requestState.set(RequestState.Loading);

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, filter, take, switchMap } from 'rxjs/operators';
@@ -7,10 +7,10 @@ import { AuthSession } from '@auth/models/auth-session';
 
 @Injectable()
 export class RefreshTokenInterceptor implements HttpInterceptor {
+  private authService = inject(AuthService);
+
   private refreshTokenInProgress = false;
   private refreshTokenSubject = new BehaviorSubject<string | null>(null);
-
-  constructor(private authService: AuthService) {}
 
   public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(

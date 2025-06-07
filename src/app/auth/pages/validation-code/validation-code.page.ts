@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, inject } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -16,7 +15,6 @@ import { finalize, Subscription } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgOtpInputComponent, NgOtpInputModule } from 'ng-otp-input';
-import { Config } from 'ng-otp-input/lib/models/config';
 import { collapse } from '@shared/animations';
 import { Utils } from '@shared/helpers/utils';
 import { EMAIL_TO_VERIFY_KEY } from '@core/services/storage/storage-keys';
@@ -33,28 +31,28 @@ import { SvgIconComponent } from 'angular-svg-icon';
   styleUrls: ['./validation-code.page.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [collapse],
-  imports: [IonContent, CommonModule, TranslateModule, IonButton, NgOtpInputModule, IonIcon, SvgIconComponent],
+  imports: [IonContent, TranslateModule, IonButton, NgOtpInputModule, IonIcon, SvgIconComponent],
 })
 export class ValidationCodePage implements OnInit, ViewDidEnter, OnDestroy {
+  private loadingController = inject(LoadingController);
+  private navController = inject(NavController);
+  private storageService = inject(StorageService);
+  private modalService = inject(ModalService);
+  private authService = inject(AuthService);
+
   private ngOtpInput = viewChild.required(NgOtpInputComponent);
   private subscription = new Subscription();
 
   public readonly routeAnimationDuration = 200;
   public validationCodeControl = new FormControl('');
   public message = signal('');
-  public config: Config = {
+  public config = {
     length: 6,
     allowNumbersOnly: true,
     placeholder: '_',
   };
 
-  constructor(
-    private loadingController: LoadingController,
-    private navController: NavController,
-    private storageService: StorageService,
-    private modalService: ModalService,
-    private authService: AuthService
-  ) {
+  constructor() {
     addIcons({ closeCircleOutline, closeCircle, checkmarkOutline });
   }
 

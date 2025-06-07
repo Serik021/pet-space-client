@@ -9,6 +9,7 @@ import {
   OnInit,
   signal,
   ViewChild,
+  inject,
 } from '@angular/core';
 import {
   AbstractControl,
@@ -42,6 +43,10 @@ import { format, toZonedTime } from 'date-fns-tz';
   imports: [IonDatetime, IonDatetimeButton, IonModal, ReactiveFormsModule, SvgIconComponent, TranslateModule, AgePipe],
 })
 export class DateCardComponent implements ControlValueAccessor, OnInit {
+  private i18nService = inject(I18nService);
+  private controlContainer = inject(ControlContainer);
+  private cdr = inject(ChangeDetectorRef);
+
   public localCode = this.i18nService.localCode;
   public preferWheel = input<boolean>(false);
   public label = input.required<string>();
@@ -65,12 +70,6 @@ export class DateCardComponent implements ControlValueAccessor, OnInit {
   public handleClick(): void {
     this.datetimeButton.nativeElement.shadowRoot.querySelector('button')?.click();
   }
-
-  constructor(
-    private i18nService: I18nService,
-    private controlContainer: ControlContainer,
-    private cdr: ChangeDetectorRef
-  ) {}
 
   public ngOnInit(): void {
     const formControlName = this.formControlName();

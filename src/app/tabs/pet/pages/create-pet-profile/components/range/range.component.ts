@@ -12,6 +12,7 @@ import {
   effect,
   linkedSignal,
   OnDestroy,
+  inject,
 } from '@angular/core';
 import { AbstractControl, ControlContainer, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IonRange } from '@ionic/angular/standalone';
@@ -34,6 +35,10 @@ import { MeasurementUnitService } from '@core/services/measurement-unit.service'
   imports: [IonRange],
 })
 export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewInit, OnDestroy {
+  private controlContainer = inject(ControlContainer);
+  private cdr = inject(ChangeDetectorRef);
+  private measurementUnitService = inject(MeasurementUnitService);
+
   public min = 0;
   public step = 0.1;
   public max = input<number>(100);
@@ -55,11 +60,7 @@ export class RangeComponent implements ControlValueAccessor, OnInit, AfterViewIn
     this.inputElement.nativeElement.setSelectionRange(-1, -1);
   }
 
-  constructor(
-    private controlContainer: ControlContainer,
-    private cdr: ChangeDetectorRef,
-    private measurementUnitService: MeasurementUnitService
-  ) {
+  constructor() {
     this.skipConversionOnInit = this.measurementUnitService.measurementUnit() === MeasurementUnit.Kg;
     this.handleMetricSystemChange();
   }

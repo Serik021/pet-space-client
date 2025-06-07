@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { environment } from '@environment';
@@ -12,13 +12,11 @@ import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()
 export class PlacesApiService {
-  private static readonly NAMESPACE = '[PLACES API]';
+  private apiService = inject(ApiService);
+  private placesMapper = inject(PlacesMapper);
+  private logger = inject(LoggerService);
 
-  constructor(
-    private apiService: ApiService,
-    private placesMapper: PlacesMapper,
-    private logger: LoggerService
-  ) {}
+  private static readonly NAMESPACE = '[PLACES API]';
 
   public getCountries(payload: CountriesPayload, languageCode: Language): Observable<Country[]> {
     return this.apiService

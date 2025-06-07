@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, inject } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {
   IonBackButton,
@@ -51,6 +51,9 @@ import { UserCacheHandler } from '@core/services/user/user-cache.handler';
   ],
 })
 export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
+  private userService = inject(UserService);
+  private loadingController = inject(LoadingController);
+
   public editMode = signal(false);
   public accountInformationForm!: FormGroup;
   public isLoading = signal(true);
@@ -58,10 +61,7 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
   public validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 
-  constructor(
-    private userService: UserService,
-    private loadingController: LoadingController
-  ) {
+  constructor() {
     addIcons({ createOutline, checkmarkOutline, chevronBackOutline });
   }
 
@@ -174,7 +174,6 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
   public handleRefresh(event: CustomEvent): void {
     this.isLoading.set(true);
     UserCacheHandler.clearUserProfileCache();
-    UserCacheHandler.clearUserProfileImageCache();
 
     this.getProfilePhoto();
     this.getUserProfile(() => void (event.target as HTMLIonRefresherElement).complete());

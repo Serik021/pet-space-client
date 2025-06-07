@@ -1,5 +1,5 @@
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { ApplicationConfig, importProvidersFrom } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom, provideZonelessChangeDetection } from '@angular/core';
 import { PreloadAllModules, provideRouter, RouteReuseStrategy, withPreloading } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
@@ -22,6 +22,7 @@ export const APP_CONFIG: ApplicationConfig = {
     provideIonicAngular({
       loadingSpinner: 'bubbles',
     }),
+    provideZonelessChangeDetection(),
     provideCore(),
     provideRouter(routes, withPreloading(PreloadAllModules)),
     provideHttpClient(withInterceptorsFromDi()),

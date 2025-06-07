@@ -1,11 +1,11 @@
 import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { defaultIfEmpty, Observable } from 'rxjs';
 import { I18nService } from '@core/i18n/i18n.service';
 
 @Injectable()
 export class I18nResolver {
-  constructor(private i18nService: I18nService) {}
+  private i18nService = inject(I18nService);
 
   public resolve(
     route: ActivatedRouteSnapshot,

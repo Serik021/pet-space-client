@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   ActionSheetController,
@@ -56,19 +56,19 @@ interface MeasurementUnitPayload {
   ],
 })
 export class AccountPage implements OnDestroy {
+  private authService = inject(AuthService);
+  private loadingController = inject(LoadingController);
+  private actionSheetCtrl = inject(ActionSheetController);
+  private themeService = inject(ThemeService);
+  private i18nService = inject(I18nService);
+  private measurementUnitService = inject(MeasurementUnitService);
+
   public selectedTheme = this.themeService.selectedThemeTitle;
   public selectedLanguage = this.i18nService.selectedLanguageTitle;
   public selectedMeasurementUnit = this.measurementUnitService.selectedMeasurementUnitTitle;
   private subscription = new Subscription();
 
-  constructor(
-    private authService: AuthService,
-    private loadingController: LoadingController,
-    private actionSheetCtrl: ActionSheetController,
-    private themeService: ThemeService,
-    private i18nService: I18nService,
-    private measurementUnitService: MeasurementUnitService
-  ) {
+  constructor() {
     addIcons({ exitOutline });
   }
 

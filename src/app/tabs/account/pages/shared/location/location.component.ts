@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, inject } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
 import { IonSkeletonText, ModalController } from '@ionic/angular/standalone';
@@ -31,15 +31,13 @@ import { ValidationErrorDirective } from '@shared/directives/validation-error.di
   ],
 })
 export class LocationComponent {
+  private modalController = inject(ModalController);
+  private placesService = inject(PlacesService);
+
   public formGroup = input.required<FormGroup>();
   public editMode = input<boolean>(false);
   public isLoading = input<boolean>(false);
   public readonly validationMessages = VALIDATION_MESSAGES;
-
-  constructor(
-    private modalController: ModalController,
-    private placesService: PlacesService
-  ) {}
 
   public async openCountryAutocomplete(): Promise<void> {
     const modal = await this.modalController.create({

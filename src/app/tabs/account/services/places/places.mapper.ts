@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { validateSync } from 'class-validator';
 import { mapErrorListToString } from '@shared/helpers/class-validator';
 import { CitiesDTO, CityDTO, CountriesDTO, CountryDTO } from '@tabs/account/models/places.model';
@@ -8,9 +8,9 @@ import { City } from '@tabs/account/models/city';
 
 @Injectable()
 export class PlacesMapper {
-  public static readonly NAMESPACE = '[PLACES MAPPER]';
+  private logger = inject(LoggerService);
 
-  constructor(private logger: LoggerService) {}
+  public static readonly NAMESPACE = '[PLACES MAPPER]';
 
   public mapCountriesResponse(countriesDTO: CountriesDTO): Country[] {
     if (!countriesDTO || !Array.isArray(countriesDTO)) {

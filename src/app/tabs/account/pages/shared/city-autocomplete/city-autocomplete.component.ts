@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, viewChild, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { SearchbarInputEventDetail } from '@ionic/angular';
 import { IonSearchbarCustomEvent } from '@ionic/core';
@@ -40,6 +40,8 @@ import { TranslateModule } from '@ngx-translate/core';
   ],
 })
 export class CityAutocompleteComponent implements ViewDidEnter {
+  private modalController = inject(ModalController);
+
   @Input({ required: true }) public handler!: (term: string) => Observable<City[]>;
 
   public searchbar = viewChild.required(IonSearchbar);
@@ -47,7 +49,7 @@ export class CityAutocompleteComponent implements ViewDidEnter {
   public cities$: Observable<City[]>;
   public disablePreventBlur = false;
 
-  constructor(private modalController: ModalController) {
+  constructor() {
     addIcons({ closeCircleOutline, closeOutline });
     this.cities$ = this.inputChange.pipe(
       filter(Boolean),

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { BehaviorSubject, EMPTY, Observable, of, zip } from 'rxjs';
 import { catchError, filter, mergeMap, tap } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
@@ -13,6 +13,11 @@ import { LocaleCode, LocaleCodes } from '@shared/enums/locale-code';
 
 @Injectable()
 export class I18nService {
+  private http = inject(HttpClient);
+  private logger = inject(LoggerService);
+  private translateService = inject(TranslateService);
+  private storageService = inject(StorageService);
+
   private supportedLanguages: Language[] = [Language.en, Language.uk];
   private currentLanguageSubject = new BehaviorSubject<Language>(Language.en);
   private sourceNames = new Set<string>();
@@ -22,12 +27,7 @@ export class I18nService {
   public localCode = signal(LocaleCode.EN);
   public currentLanguage$ = this.currentLanguageSubject.asObservable();
 
-  constructor(
-    private http: HttpClient,
-    private logger: LoggerService,
-    private translateService: TranslateService,
-    private storageService: StorageService
-  ) {
+  constructor() {
     this.currentLanguageSubject
       .pipe(
         filter(() => !!this.sourceNames.size),

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, OnDestroy, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, OnDestroy, OnInit, signal, inject } from '@angular/core';
 import { IonImg, IonSkeletonText } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
 import { Pet } from '@tabs/pet/models/pet';
@@ -17,17 +17,15 @@ import { PetService } from '@tabs/pet/services/pet/pet.service';
   imports: [IonImg, IonSkeletonText, SvgIconComponent, TranslateModule],
 })
 export class PetProfileCardComponent implements OnInit, OnDestroy {
+  private imageService = inject(ImageService);
+  private petService = inject(PetService);
+
   public petProfile = input.required<Pet>();
   public petProfileImage = signal<string | undefined>(undefined);
   public imageRequestState = signal<RequestState>(RequestState.Initial);
   public readonly RequestState = RequestState;
   public readonly petTypesMapper = PetTypeMapper;
   private subscription = new Subscription();
-
-  constructor(
-    private imageService: ImageService,
-    private petService: PetService
-  ) {}
 
   public ngOnInit(): void {
     this.getPetImage();

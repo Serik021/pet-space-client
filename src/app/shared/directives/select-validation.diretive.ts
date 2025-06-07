@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Renderer2, OnInit, Optional, Self } from '@angular/core';
+import { Directive, ElementRef, Renderer2, OnInit, inject } from '@angular/core';
 import { NgControl, ValidatorFn } from '@angular/forms';
 
 @Directive({
@@ -6,13 +6,11 @@ import { NgControl, ValidatorFn } from '@angular/forms';
   selector: 'ion-select',
 })
 export class IonSelectValidationDirective implements OnInit {
-  private originalValidators: ValidatorFn | ValidatorFn[] | null = null;
+  private el = inject(ElementRef);
+  private renderer = inject(Renderer2);
+  private ngControl = inject(NgControl, { optional: true, self: true });
 
-  constructor(
-    private el: ElementRef,
-    private renderer: Renderer2,
-    @Optional() @Self() private ngControl: NgControl
-  ) {}
+  private originalValidators: ValidatorFn | ValidatorFn[] | null = null;
 
   public ngOnInit(): void {
     if (!this.ngControl) {

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError, timer } from 'rxjs';
 import { retry } from 'rxjs/operators';
@@ -32,6 +32,8 @@ interface HttpRequestOptions {
 
 @Injectable()
 export class ApiService {
+  private http = inject(HttpClient);
+
   private readonly defaultRetryConfig: RetryConfig = {
     maxRetries: 3,
     initialDelayMs: 1000,
@@ -51,8 +53,6 @@ export class ApiService {
    * Can be full URLs or partial URL patterns
    */
   private noRetryUrls: string[] = [environment.auth.revokeToken, environment.auth.refreshToken];
-
-  constructor(private http: HttpClient) {}
 
   /**
    * Check if a URL should skip retry logic

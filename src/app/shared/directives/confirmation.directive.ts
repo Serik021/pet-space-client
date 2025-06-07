@@ -1,4 +1,4 @@
-import { Directive, HostListener, input, output } from '@angular/core';
+import { Directive, HostListener, input, output, inject } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { I18nService } from '@core/i18n/i18n.service';
 
@@ -6,6 +6,9 @@ import { I18nService } from '@core/i18n/i18n.service';
   selector: '[appConfirm]',
 })
 export class ConfirmationDirective {
+  private alertController = inject(AlertController);
+  private i18nService = inject(I18nService);
+
   public confirmMessage = input<string>('confirmation_directive_message');
   public confirmTitle = input<string>('confirmation_directive_title');
   public confirmButton = input<string>('confirmation_directive_confirm_btn');
@@ -15,11 +18,6 @@ export class ConfirmationDirective {
 
   public confirmed = output<void>();
   public cancelled = output<void>();
-
-  constructor(
-    private alertController: AlertController,
-    private i18nService: I18nService
-  ) {}
 
   @HostListener('click', ['$event'])
   public async onClick(event: Event): Promise<void> {

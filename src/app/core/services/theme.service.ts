@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
 import { StorageService } from '@core/services/storage/storage.service';
@@ -7,15 +7,15 @@ import { PlatformService } from '@core/services/platform.service';
 
 @Injectable()
 export class ThemeService {
+  private platformService = inject(PlatformService);
+  private storageService = inject(StorageService);
+
   public selectedThemeTitle = signal(ThemeTitle[Theme.System]);
   public darkMode$ = new BehaviorSubject<boolean>(false);
   public prefDark = this.platformService.getWindow()?.matchMedia('(prefers-color-scheme: dark)');
   private readonly applyColorModeChangesBound: (event: MediaQueryListEvent) => void;
 
-  constructor(
-    private platformService: PlatformService,
-    private storageService: StorageService
-  ) {
+  constructor() {
     this.applyColorModeChangesBound = this.applyColorModeChanges.bind(this);
   }
 

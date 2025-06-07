@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { environment } from '@environment';
@@ -12,6 +12,8 @@ import { PetApiService } from '@tabs/pet/services/pet/pet-api.service';
 
 @Injectable()
 export class PetService {
+  private petApiService = inject(PetApiService);
+
   // Cache namespaces
   public static readonly TYPES_CACHE = 'pet-types';
   public static readonly BREEDS_CACHE = 'pet-breeds';
@@ -22,8 +24,6 @@ export class PetService {
 
   private imageUpdateSubject = new Subject<void>();
   public imageUpdate$ = this.imageUpdateSubject.asObservable();
-
-  constructor(private petApiService: PetApiService) {}
 
   @HttpCache.cache<Pet>(PetService.PROFILE_CACHE, (profileId: string) => `${environment.pet.petProfile}:${profileId}`)
   public getPetProfile(profileId: string): Observable<Pet> {
@@ -46,8 +46,14 @@ export class PetService {
   public replaceProfileImage(petProfileId: string, formData: FormData): Observable<string> {
     return this.petApiService.replaceProfileImage(petProfileId, formData).pipe(
       tap((imageId: string) => {
-        PetCacheHandler.updateCacheAfterImageReplace(petProfileId, imageId);
-        this.imageUpdateSubject.next();
+        // TODO: Remove else statement when backend is ready
+        if (imageId) {
+          PetCacheHandler.updateCacheAfterImageReplace(petProfileId, imageId);
+          this.imageUpdateSubject.next();
+        } else {
+          PetCacheHandler.clearPetProfileListCacheWithImages();
+          PetCacheHandler.clearPetProfileCache(petProfileId);
+        }
       })
     );
   }

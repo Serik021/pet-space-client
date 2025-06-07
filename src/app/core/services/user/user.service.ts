@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, tap } from 'rxjs/operators';
 import { environment } from '@environment';
@@ -10,15 +10,15 @@ import { UserCacheHandler } from '@core/services/user/user-cache.handler';
 
 @Injectable()
 export class UserService {
+  private userApiService = inject(UserApiService);
+  private authService = inject(AuthService);
+
   private user = new BehaviorSubject<User | null>(null);
   public user$ = this.user.asObservable();
   public static readonly USER_CACHE = 'user';
   public static readonly USER_IMAGE_CACHE = 'user-image';
 
-  constructor(
-    private userApiService: UserApiService,
-    private authService: AuthService
-  ) {
+  constructor() {
     this.authService.isLoggedIn$
       .pipe(filter(isLoggedIn => !isLoggedIn))
       .subscribe({ next: () => this.user.next(null) });

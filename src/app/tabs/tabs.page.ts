@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal, OnInit, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, OnInit, OnDestroy, inject } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -25,6 +25,9 @@ interface Tab {
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, TranslateModule],
 })
 export class TabsPage implements OnInit, OnDestroy {
+  private layoutService = inject(LayoutService);
+  private router = inject(Router);
+
   private subscription = new Subscription();
 
   public hideTabs = this.layoutService.hideTabs;
@@ -61,10 +64,7 @@ export class TabsPage implements OnInit, OnDestroy {
     },
   ]);
 
-  constructor(
-    private layoutService: LayoutService,
-    private router: Router
-  ) {
+  constructor() {
     addIcons({ personCircle, paw, storefront, medkit, chatboxEllipses });
   }
 

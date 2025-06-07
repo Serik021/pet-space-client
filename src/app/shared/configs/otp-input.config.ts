@@ -1,6 +1,4 @@
-import { Config } from 'ng-otp-input/lib/models/config';
-
-export const otpInputConfig: Config = {
+export const otpInputConfig = {
   length: 6,
   allowNumbersOnly: true,
   placeholder: '_',

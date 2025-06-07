@@ -30,6 +30,9 @@ import { collapse } from '@shared/animations';
   animations: [collapse],
 })
 export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewInit {
+  private logger = inject(LoggerService);
+  private elementRef = inject(ElementRef);
+
   private formGroupDirective = inject(FormGroupDirective);
   private subscription = new Subscription();
   private blurSubject = new Subject<void>();
@@ -42,10 +45,7 @@ export class ValidationErrorComponent implements OnInit, OnDestroy, AfterViewIni
   public readonly errors = inject(FORM_ERRORS);
   public message = signal('');
 
-  constructor(
-    private logger: LoggerService,
-    private elementRef: ElementRef
-  ) {
+  constructor() {
     addIcons({ closeCircle });
     this.triggerBlurEventBound = this.triggerBlurEvent.bind(this);
   }

@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, inject } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
 import {
   IonButton,
@@ -73,6 +72,11 @@ import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
   ],
 })
 export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
+  private loadingController = inject(LoadingController);
+  private navController = inject(NavController);
+  private petService = inject(PetService);
+  private measurementUnitService = inject(MeasurementUnitService);
+
   public stepper = viewChild(StepperComponent);
   public petInformationForm!: FormGroup;
   public petPhotoNameForm!: FormGroup;
@@ -90,14 +94,6 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
   public readonly petMaxWeightMapper = PetMaxWeightMapper;
   private subscription = new Subscription();
   private preventLeave = true;
-
-  constructor(
-    private router: Router,
-    private loadingController: LoadingController,
-    private navController: NavController,
-    private petService: PetService,
-    private measurementUnitService: MeasurementUnitService
-  ) {}
 
   public ngOnInit(): void {
     this.buildForm();
