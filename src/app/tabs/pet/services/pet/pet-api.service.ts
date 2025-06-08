@@ -51,7 +51,7 @@ export class PetApiService {
 
   public replaceProfileImage(petProfileId: string, formData: FormData): Observable<string> {
     return this.apiService
-      .put<string>(environment.pet.replaceImage(petProfileId), formData)
+      .put<string>(environment.pet.replaceImage(petProfileId), formData, { responseType: 'text' })
       .pipe(catchError(error => this.handleError('Replace pet profile image', error)));
   }
 

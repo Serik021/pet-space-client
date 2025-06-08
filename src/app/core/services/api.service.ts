@@ -28,6 +28,7 @@ interface HttpOptions {
 interface HttpRequestOptions {
   params?: HttpParams | Record<string, string | number | boolean | ReadonlyArray<string | number | boolean>>;
   headers?: Record<string, string>;
+  responseType?: 'arraybuffer' | 'blob' | 'json' | 'text';
 }
 
 @Injectable()
@@ -105,6 +106,7 @@ export class ApiService {
     const headers = new HttpHeaders(options?.headers || {});
 
     return {
+      ...options,
       params,
       headers,
     };

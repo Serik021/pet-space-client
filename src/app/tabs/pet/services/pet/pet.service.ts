@@ -46,14 +46,8 @@ export class PetService {
   public replaceProfileImage(petProfileId: string, formData: FormData): Observable<string> {
     return this.petApiService.replaceProfileImage(petProfileId, formData).pipe(
       tap((imageId: string) => {
-        // TODO: Remove else statement when backend is ready
-        if (imageId) {
-          PetCacheHandler.updateCacheAfterImageReplace(petProfileId, imageId);
-          this.imageUpdateSubject.next();
-        } else {
-          PetCacheHandler.clearPetProfileListCacheWithImages();
-          PetCacheHandler.clearPetProfileCache(petProfileId);
-        }
+        PetCacheHandler.updateCacheAfterImageReplace(petProfileId, imageId);
+        this.imageUpdateSubject.next();
       })
     );
   }

@@ -19,6 +19,12 @@ ion-datetime-button {
     border-color: var(--gray-200);
     background-color: var(--input-background-color-light);
   }
+
+  ion-datetime {
+    --background: var(--light-background);
+    --background-rgb: var(--light-background);
+    --wheel-highlight-background: rgba(0, 0, 0, .1);
+  }
 }
 
 :root.ios, :root.md {
@@ -26,6 +32,12 @@ ion-datetime-button {
     ion-datetime-button {
       border-color: var(--gray-700);
       background-color: var(--input-background-color-dark);
+    }
+
+    ion-datetime {
+      --background: var(--dark-background);
+      --background-rgb: var(--dark-background);
+      --wheel-highlight-background: rgba(0, 0, 0, .2);
     }
   }
 }

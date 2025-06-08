@@ -45,8 +45,8 @@ export class LocationComponent {
       componentProps: {
         handler: this.searchCountry.bind(this),
       },
-      initialBreakpoint: 1,
-      breakpoints: [0, 1],
+      initialBreakpoint: 0.6,
+      breakpoints: [0, 0.6, 1],
     });
 
     await modal.present();
@@ -72,8 +72,8 @@ export class LocationComponent {
       componentProps: {
         handler: this.searchCity.bind(this),
       },
-      initialBreakpoint: 1,
-      breakpoints: [0, 1],
+      initialBreakpoint: 0.6,
+      breakpoints: [0, 0.6, 1],
     });
 
     await modal.present();

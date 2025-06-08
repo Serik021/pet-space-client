@@ -8,6 +8,7 @@ import { StorageService } from '@core/services/storage/storage.service';
 import { AUTH_SESSION_KEY } from '@core/services/storage/storage-keys';
 import { VerificationType } from '@shared/enums/verification-type.enum';
 import { AuthApiService } from '@core/services/auth/auth-api.service';
+import { HttpCache } from '@core/cache/http-cache.decorator';
 
 @Injectable()
 export class AuthService {
@@ -42,6 +43,7 @@ export class AuthService {
     this.authSessionSubject.next(session);
 
     if (navigateToLoginPage && !session) {
+      HttpCache.clearAll();
       void this.navController.navigateRoot(['/', 'auth', 'login']);
     }
   }
