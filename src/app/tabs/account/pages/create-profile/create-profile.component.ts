@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, inject, signal } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonButton, LoadingController, NavController } from '@ionic/angular/standalone';
-import { finalize, Subscription } from 'rxjs';
+import { finalize, iif, of, Subscription, switchMap } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { StepperComponent } from '@shared/components/stepper/stepper.component';
 import { StepComponent } from '@shared/components/stepper/step/step.component';
@@ -46,11 +46,12 @@ export class CreateProfileComponent implements OnInit, OnDestroy {
   public photoForm!: FormGroup;
   public contactInformationForm!: FormGroup;
   public locationForm!: FormGroup;
+  public imageLoading = signal(true);
   private subscription = new Subscription();
 
   public ngOnInit(): void {
     this.buildForm();
-    this.getProfilePhoto();
+    this.fetchProfileImageIfExist();
 
     const navigation = this.router.getCurrentNavigation();
     this.contactInformationForm.patchValue({ email: navigation?.extras?.state?.email });
@@ -76,12 +77,27 @@ export class CreateProfileComponent implements OnInit, OnDestroy {
     this.subscription.add(
       this.userService
         .getProfileImage()
-        .pipe(filter(Boolean))
+        .pipe(
+          filter(Boolean),
+          finalize(() => this.imageLoading.set(false))
+        )
         .subscribe({
           next: (profileImage: string) => {
             this.photoForm.patchValue({
               profileImage,
             });
+          },
+        })
+    );
+  }
+
+  private fetchProfileImageIfExist(): void {
+    this.subscription.add(
+      this.userService.user$
+        .pipe(switchMap(user => iif(() => !!user, of(user), this.userService.getUserProfile())))
+        .subscribe({
+          next: user => {
+            user?.imageId ? this.getProfilePhoto() : this.imageLoading.set(false);
           },
         })
     );

@@ -38,9 +38,9 @@ export class UserApiService {
     );
   }
 
-  public uploadProfileImage(formData: FormData): Observable<void> {
+  public uploadProfileImage(formData: FormData): Observable<string> {
     return this.apiService
-      .post<void>(environment.images.userProfile, formData, { responseType: 'text' })
+      .post<string>(environment.images.userProfile, formData, { responseType: 'text' })
       .pipe(catchError(error => this.handleError(UserApiService.IMAGES_NAMESPACE, 'Upload profile image', error)));
   }
 

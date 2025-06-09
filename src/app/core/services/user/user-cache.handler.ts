@@ -14,6 +14,14 @@ export class UserCacheHandler {
   }
 
   /**
+   * Clears the user's profile image from cache
+   * Used when the profile image has been updated or needs to be refreshed
+   */
+  public static clearUserProfileImageCache(): void {
+    HttpCache.clear(UserService.USER_IMAGE_CACHE, environment.images.userProfile);
+  }
+
+  /**
    * Updates the cached user profile with new data
    * @param user - The updated user profile data to store in cache
    */
@@ -22,10 +30,19 @@ export class UserCacheHandler {
   }
 
   /**
-   * Clears the user's profile image from cache
-   * Used when the profile image has been updated or needs to be refreshed
+   * Updates the cached user profile with new image
+   * @param imageId - The ID of the new image
    */
-  public static clearUserProfileImageCache(): void {
-    HttpCache.clear(UserService.USER_IMAGE_CACHE, environment.images.userProfile);
+  public static updateUserProfileImageCache(imageId: string): void {
+    const userCache = HttpCache.getCache<User>(UserService.USER_CACHE, environment.userProfile.userProfile);
+
+    if (userCache?.value.imageId) {
+      UserCacheHandler.clearUserProfileImageCache();
+    }
+
+    if (userCache) {
+      const updatedUser = Object.assign(userCache.value, { imageId });
+      HttpCache.setCache(UserService.USER_CACHE, environment.userProfile.userProfile, updatedUser);
+    }
   }
 }

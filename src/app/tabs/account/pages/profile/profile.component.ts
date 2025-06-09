@@ -57,6 +57,7 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
   public editMode = signal(false);
   public accountInformationForm!: FormGroup;
   public isLoading = signal(true);
+  public isImageLoading = signal(true);
   public formStateBeforeEdit!: string;
   public validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
@@ -76,10 +77,15 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
   }
 
   private getProfilePhoto(): void {
+    this.isImageLoading.set(true);
+
     this.subscription.add(
       this.userService
         .getProfileImage()
-        .pipe(filter(Boolean))
+        .pipe(
+          filter(Boolean),
+          finalize(() => this.isImageLoading.set(false))
+        )
         .subscribe({
           next: (profileImage: string) => {
             this.accountInformationForm.patchValue({

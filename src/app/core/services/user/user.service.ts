@@ -43,9 +43,9 @@ export class UserService {
     return this.userApiService.getProfileImage();
   }
 
-  public uploadProfileImage(formData: FormData): Observable<void> {
+  public uploadProfileImage(formData: FormData): Observable<string> {
     return this.userApiService
       .uploadProfileImage(formData)
-      .pipe(tap(() => UserCacheHandler.clearUserProfileImageCache()));
+      .pipe(tap(imageId => UserCacheHandler.updateUserProfileImageCache(imageId)));
   }
 }
