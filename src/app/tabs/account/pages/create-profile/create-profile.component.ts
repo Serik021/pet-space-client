@@ -16,7 +16,6 @@ import {
   PhotoControls,
 } from '@tabs/account/pages/create-profile/account-controls';
 import { LocationComponent } from '@tabs/account/pages/shared/location/location.component';
-import { User } from '@tabs/account/models/user';
 import { UserService } from '@core/services/user/user.service';
 import { Image } from '@shared/directives/upload-image.directive';
 
@@ -43,9 +42,9 @@ export class CreateProfileComponent implements OnInit, OnDestroy {
   private navController = inject(NavController);
 
   public stepper = viewChild(StepperComponent);
-  public photoForm!: FormGroup;
-  public contactInformationForm!: FormGroup;
-  public locationForm!: FormGroup;
+  public photoForm!: FormGroup<PhotoControls>;
+  public contactInformationForm!: FormGroup<ContactInformationControls>;
+  public locationForm!: FormGroup<LocationControls>;
   public imageLoading = signal(true);
   private subscription = new Subscription();
 
@@ -110,10 +109,10 @@ export class CreateProfileComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const userPayload = new User({
+    const userPayload = {
       ...this.contactInformationForm.getRawValue(),
       ...this.locationForm.value,
-    });
+    };
 
     const loading = await this.loadingController.create();
     await loading.present();

@@ -56,7 +56,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   private storageService = inject(StorageService);
   private userService = inject(UserService);
 
-  public loginForm!: FormGroup;
+  public loginForm!: FormGroup<LoginControls>;
   public validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 
@@ -93,11 +93,11 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   }
 
   public get emailControl(): AbstractControl | null {
-    return this.loginForm.get('email');
+    return this.loginForm.controls.email;
   }
 
   public get passwordControl(): AbstractControl | null {
-    return this.loginForm.get('password');
+    return this.loginForm.controls.password;
   }
 
   public async login(): Promise<void> {
@@ -107,7 +107,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
       return;
     }
 
-    const payload: LoginPayload = this.loginForm.value;
+    const payload: LoginPayload = this.loginForm.getRawValue();
     const loading = await this.loadingController.create();
 
     await loading.present();

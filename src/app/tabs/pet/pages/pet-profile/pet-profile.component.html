@@ -74,8 +74,8 @@
                   }
                 } @else {
                   <p class="profile-details text--secondary">
-                    {{ petTypesMapper.get(petAccountInformationForm.value?.petType) ?? '' | translate }} |
-                    {{ petAccountInformationForm.value?.breed }}
+                    {{ petTypesMapper.get(petAccountInformationForm.getRawValue().petType) ?? '' | translate }} |
+                    {{ petAccountInformationForm.getRawValue().breed }}
                   </p>
                 }
               </div>
@@ -104,7 +104,9 @@
             } @else {
               <div class="distinct-element">
                 <p class="text text--sm text--secondary">{{ 'pet_profile_gender_p' | translate }}</p>
-                <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.gender }}</p>
+                <p class="text text--sm text--primary text--semibold">
+                  {{ petAccountInformationForm.getRawValue().gender }}
+                </p>
               </div>
             }
 
@@ -124,10 +126,12 @@
                 <ion-skeleton-text [animated]="true" class="skeleton--select" />
               }
             } @else {
-              @if (petAccountInformationForm.value?.color) {
+              @if (petAccountInformationForm.getRawValue().color) {
                 <div class="distinct-element">
                   <p class="text text--sm text--secondary">{{ 'pet_profile_color_p' | translate }}</p>
-                  <p class="text text--sm text--primary text--semibold">{{ petAccountInformationForm.value?.color }}</p>
+                  <p class="text text--sm text--primary text--semibold">
+                    {{ petAccountInformationForm.getRawValue().color }}
+                  </p>
                 </div>
               }
             }
@@ -136,7 +140,7 @@
               <app-range
                 formControlName="weightInKg"
                 [metricSystem]="currentMetricSystem"
-                [max]="petMaxWeightMapper.get(petAccountInformationForm.value?.petType) ?? 100" />
+                [max]="petMaxWeightMapper.get(petAccountInformationForm.getRawValue().petType) ?? 100" />
 
               <ion-segment [value]="currentMetricSystem" (ionChange)="changeMetricSystem($event)">
                 <ion-segment-button [value]="MetricSystem.Kg">
@@ -147,11 +151,11 @@
                 </ion-segment-button>
               </ion-segment>
             } @else {
-              @if (petAccountInformationForm.value?.weightInKg) {
+              @if (petAccountInformationForm.getRawValue().weightInKg) {
                 <div class="distinct-element">
                   <p class="text text--sm text--secondary">{{ 'pet_profile_weight_p' | translate }}</p>
                   <p class="text text--sm text--primary text--semibold">
-                    {{ petAccountInformationForm.value?.weightInKg | weight: measurementUnit() }}
+                    {{ petAccountInformationForm.getRawValue().weightInKg | weight: measurementUnit() }}
                     {{ selectedMeasurementUnit() | translate }}
                   </p>
                 </div>
@@ -160,8 +164,8 @@
           </section>
 
           @if (
-            petAccountInformationForm.getRawValue()?.dateOfBirth ||
-            petAccountInformationForm.getRawValue()?.dateOfAdoption ||
+            petAccountInformationForm.getRawValue().dateOfBirth ||
+            petAccountInformationForm.getRawValue().dateOfAdoption ||
             editMode()
           ) {
             <section>
@@ -170,7 +174,7 @@
               </p>
 
               <div class="dates">
-                @if (petAccountInformationForm.getRawValue()?.dateOfBirth || editMode()) {
+                @if (petAccountInformationForm.getRawValue().dateOfBirth || editMode()) {
                   <div class="date-card-wrapper">
                     <app-date-card
                       formControlName="dateOfBirth"
@@ -182,7 +186,7 @@
                   </div>
                 }
 
-                @if (petAccountInformationForm.getRawValue()?.dateOfAdoption || editMode()) {
+                @if (petAccountInformationForm.getRawValue().dateOfAdoption || editMode()) {
                   <div class="date-card-wrapper">
                     <app-date-card
                       formControlName="dateOfAdoption"

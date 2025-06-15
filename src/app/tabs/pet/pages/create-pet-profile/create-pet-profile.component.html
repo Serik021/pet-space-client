@@ -24,7 +24,7 @@
           <ion-skeleton-text [animated]="true" class="skeleton--select" />
         }
 
-        @if (Utils.isValueDefined(petInformationForm.value?.petType)) {
+        @if (Utils.isValueDefined(petInformationForm.getRawValue().petType)) {
           @if (breeds) {
             <ion-select
               formControlName="breed"
@@ -155,7 +155,7 @@
         <app-range
           formControlName="weightInKg"
           [metricSystem]="currentMetricSystem"
-          [max]="petMaxWeightMapper.get(petInformationForm.value?.petType) ?? 100"
+          [max]="petMaxWeightMapper.get(petInformationForm.getRawValue().petType) ?? 100"
           [forceFocus]="true" />
 
         <ion-segment [value]="currentMetricSystem" (ionChange)="changeMetricSystem($event)">

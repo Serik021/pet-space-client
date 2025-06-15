@@ -55,7 +55,7 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
   private loadingController = inject(LoadingController);
 
   public editMode = signal(false);
-  public accountInformationForm!: FormGroup;
+  public accountInformationForm!: FormGroup<AccountControls>;
   public isLoading = signal(true);
   public isImageLoading = signal(true);
   public formStateBeforeEdit!: string;
@@ -127,7 +127,7 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
       return;
     }
 
-    const payload = new User(this.accountInformationForm.value);
+    const payload = this.accountInformationForm.getRawValue();
     const loading = await this.loadingController.create();
 
     await loading.present();

@@ -78,10 +78,10 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
   private measurementUnitService = inject(MeasurementUnitService);
 
   public stepper = viewChild(StepperComponent);
-  public petInformationForm!: FormGroup;
-  public petPhotoNameForm!: FormGroup;
-  public petDatesForm!: FormGroup;
-  public petWeightForm!: FormGroup;
+  public petInformationForm!: FormGroup<PetInformationControls>;
+  public petPhotoNameForm!: FormGroup<PetPhotoNameControls>;
+  public petDatesForm!: FormGroup<PetDatesControls>;
+  public petWeightForm!: FormGroup<PetWeightControls>;
   public validationMessages = VALIDATION_MESSAGES;
   public MetricSystem = MeasurementUnit;
   public currentMetricSystem = this.measurementUnitService.measurementUnit();
@@ -119,10 +119,10 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
 
   public async createPetProfile(): Promise<void> {
     const petPayload: PetPayload = {
-      ...this.petInformationForm.value,
-      name: this.petPhotoNameForm.value.name,
-      ...this.petDatesForm.value,
-      ...this.petWeightForm.value,
+      ...this.petInformationForm.getRawValue(),
+      name: this.petPhotoNameForm.getRawValue().name,
+      ...this.petDatesForm.getRawValue(),
+      ...this.petWeightForm.getRawValue(),
     };
 
     if (this.currentMetricSystem === MeasurementUnit.Lb && petPayload.weightInKg) {

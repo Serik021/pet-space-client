@@ -94,7 +94,7 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
   private navController = inject(NavController);
   private measurementUnitService = inject(MeasurementUnitService);
 
-  public petAccountInformationForm!: FormGroup;
+  public petAccountInformationForm!: FormGroup<PetAccountControls>;
   public editMode = signal(false);
   public isImageLoading = signal(false);
   public requestState = signal(RequestState.Loading);
@@ -189,7 +189,7 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
 
     this.subscription.add(
       this.petService
-        .replaceProfileImage(this.petAccountInformationForm.value.id, image.formData)
+        .replaceProfileImage(this.petAccountInformationForm.getRawValue().id, image.formData)
         .pipe(finalize(() => loading.dismiss()))
         .subscribe({
           next: () => this.petAccountInformationForm.patchValue({ profileImage: image.sourceUrl }),
@@ -214,7 +214,7 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
           this.currentMetricSystem === MeasurementUnit.Lb
             ? MetricConverter.LbToKg(formState.weightInKg)
             : formState.weightInKg,
-      };
+      } as PetDTO;
     }
 
     return formState as PetDTO;
@@ -263,7 +263,7 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
 
     this.subscription.add(
       this.petService
-        .deletePetProfile(this.petAccountInformationForm.value.id)
+        .deletePetProfile(this.petAccountInformationForm.getRawValue().id)
         .pipe(finalize(() => loading.dismiss()))
         .subscribe({
           next: () => void this.navController.navigateBack(['/', 'tabs', 'pet']),
@@ -280,7 +280,7 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
   }
 
   public handleRefresh(event: CustomEvent): void {
-    const profileId = this.petAccountInformationForm.value.id;
+    const profileId = this.petAccountInformationForm.getRawValue().id;
     PetCacheHandler.clearPetProfileCache(profileId);
     this.getPetProfile(profileId, () => void (event.target as HTMLIonRefresherElement).complete());
   }

@@ -57,7 +57,7 @@ export class NewPasswordComponent implements OnInit, OnDestroy {
   private navController = inject(NavController);
   private modalService = inject(ModalService);
 
-  public newPasswordForm!: FormGroup;
+  public newPasswordForm!: FormGroup<NewPasswordControls>;
   public readonly validationMessages = VALIDATION_MESSAGES;
   public readonly routeAnimationDuration = 200;
   private subscription = new Subscription();

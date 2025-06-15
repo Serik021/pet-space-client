@@ -56,7 +56,7 @@ export class ForgotPasswordVerificationComponent implements OnInit, ViewDidEnter
   private modalService = inject(ModalService);
 
   public config = otpInputConfig;
-  public validationCodeControl = new FormControl('');
+  public validationCodeControl = new FormControl<string>('');
   public message = signal('');
   private ngOtpInput = viewChild.required(NgOtpInputComponent);
   private subscription = new Subscription();

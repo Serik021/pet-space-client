@@ -52,7 +52,7 @@ export class ForgotPasswordComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private storageService = inject(StorageService);
 
-  public forgotPasswordForm!: FormGroup;
+  public forgotPasswordForm!: FormGroup<ForgotPasswordControls>;
   public readonly validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 

@@ -6,9 +6,9 @@ import { MetricConverter } from '@shared/helpers/metric-converter';
   name: 'weight',
 })
 export class WeightPipe implements PipeTransform {
-  public transform(value: string, measurementUnit: MeasurementUnit = MeasurementUnit.Kg): string {
+  public transform(value: string | number, measurementUnit: MeasurementUnit = MeasurementUnit.Kg): string {
     if (measurementUnit === MeasurementUnit.Kg) {
-      return value;
+      return value.toString();
     }
 
     return MetricConverter.KgToLb(Number(value)).toString();

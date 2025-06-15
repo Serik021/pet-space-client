@@ -53,7 +53,7 @@ export class RegisterPage implements OnInit, OnDestroy {
   private storageService = inject(StorageService);
   private modalService = inject(ModalService);
 
-  public registerForm!: FormGroup;
+  public registerForm!: FormGroup<RegisterControls>;
   public readonly validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
 
@@ -76,7 +76,7 @@ export class RegisterPage implements OnInit, OnDestroy {
       return;
     }
 
-    const payload: RegisterPayload = this.registerForm.value;
+    const payload: RegisterPayload = this.registerForm.getRawValue();
     const loading = await this.loadingController.create();
 
     await loading.present();
