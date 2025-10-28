@@ -1,6 +1,6 @@
 import { FormControl, Validators } from '@angular/forms';
-import { PetTypes } from '@tabs/pet/models/pet-types.enum';
-import { PetGender } from '@tabs/pet/models/pet.model';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
+import { PetGender } from '@tabs/pet/models/pet/pet.model';
 
 export interface PetPhotoNameControls {
   profileImage: FormControl<string | undefined>;

@@ -18,5 +18,25 @@ export const routes: Routes = [
     path: 'pet-profile/:id',
     component: PetProfileComponent,
     canDeactivate: [SafeLeaveGuard],
+    children: [],
+  },
+  {
+    path: 'pet-profile/:id/medical-events',
+    loadComponent: () =>
+      import('./pages/pet-profile/medical-events/medical-events.component').then(c => c.MedicalEventsComponent),
+  },
+  {
+    path: 'pet-profile/:id/medical-events/create',
+    loadComponent: () =>
+      import('./pages/pet-profile/create-medical-event/create-medical-event.component').then(
+        c => c.CreateMedicalEventComponent
+      ),
+  },
+  {
+    path: 'pet-profile/:id/medical-events/:eventId/create-notification',
+    loadComponent: () =>
+      import('./pages/pet-profile/create-medical-event-notification/create-medical-event-notification.component').then(
+        c => c.CreateMedicalEventNotificationComponent
+      ),
   },
 ];

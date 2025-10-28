@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, input, OnDestroy, OnInit, signal, inject } from '@angular/core';
 import { IonImg, IonSkeletonText } from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
-import { Pet } from '@tabs/pet/models/pet';
+import { Pet } from '@tabs/pet/models/pet/pet';
 import { ImageService } from '@core/services/images/image.service';
 import { RequestState } from '@shared/enums/request-state';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
+import { PetTypeMapper } from '@tabs/pet/models/pet/pet-types.enum';
 import { TranslateModule } from '@ngx-translate/core';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 

@@ -19,7 +19,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CarouselComponent } from '@shared/components/carousel/carousel.component';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 import { PetProfileCardComponent } from '@tabs/pet/components/pet-profile-card/pet-profile-card.component';
-import { Pet } from '@tabs/pet/models/pet';
+import { Pet } from '@tabs/pet/models/pet/pet';
 import { CarouselSlideComponent } from '@shared/components/carousel/carousel-slide/carousel-slide.component';
 import { RequestState } from '@shared/enums/request-state';
 import { SvgIconComponent } from 'angular-svg-icon';

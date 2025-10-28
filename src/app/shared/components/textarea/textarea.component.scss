@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  width: 100%;
+  position: relative;
+
+  &:not(:first-child) {
+    margin: .75rem 0 0;
+  }
+}
+
+ion-item::part(native) {
+  padding: 0;
+  --inner-padding-end: 0;
+  --inner-border-width: 0;
+}
+
+ion-textarea.custom {
+  font-family: var(--font-family-input), sans-serif;
+}
+
+ion-textarea {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid;
+  --padding-start: 12px;
+  --padding-end: 12px;
+
+  ::ng-deep label.textarea-wrapper {
+    transform: translateY(-3px);
+  }
+}
+
+:host {
+  background-color: transparent;
+
+  ion-textarea {
+    border-color: var(--gray-200);
+    background-color: var(--input-background-color-light);
+
+    ::ng-deep label.textarea-wrapper .label-text {
+      color: var(--gray-600);
+    }
+  }
+}
+
+:host-context(.dark-mode) {
+  background-color: transparent;
+
+  ion-textarea {
+    border-color: var(--gray-700);
+    background-color: var(--input-background-color-dark);
+
+    ::ng-deep label.textarea-wrapper .label-text {
+      color: var(--gray-000);
+    }
+  }
+}
+
+:host.ng-touched.ng-invalid {
+  ion-textarea {
+    border-color: var(--red-900);
+    border-width: 2px;
+  }
+}

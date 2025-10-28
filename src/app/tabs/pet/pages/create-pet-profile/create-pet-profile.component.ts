@@ -34,10 +34,10 @@ import { DateCardComponent } from '@tabs/pet/pages/create-pet-profile/components
 import { RangeComponent } from '@tabs/pet/pages/create-pet-profile/components/range/range.component';
 import { MetricConverter } from '@shared/helpers/metric-converter';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
-import { PetType } from '@tabs/pet/models/pet-type';
-import { PetMaxWeightMapper, PetTypeMapper, PetTypes } from '@tabs/pet/models/pet-types.enum';
+import { PetType } from '@tabs/pet/models/pet/pet-type';
+import { PetMaxWeightMapper, PetTypeMapper, PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
 import { Utils } from '@shared/helpers/utils';
-import { PetPayload } from '@tabs/pet/models/pet.model';
+import { PetPayload } from '@tabs/pet/models/pet/pet.model';
 import { IonSelectValidationDirective } from '@shared/directives/select-validation.diretive';
 import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';

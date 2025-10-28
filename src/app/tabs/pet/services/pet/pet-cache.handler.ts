@@ -1,6 +1,6 @@
 import { environment } from '@environment';
 import { HttpCache } from '@core/cache/http-cache.decorator';
-import { Pet } from '@tabs/pet/models/pet';
+import { Pet } from '@tabs/pet/models/pet/pet';
 import { updateInstanceById } from '@shared/helpers/update-instance-by-id';
 import { ImageService } from '@core/services/images/image.service';
 import { PetService } from '@tabs/pet/services/pet/pet.service';

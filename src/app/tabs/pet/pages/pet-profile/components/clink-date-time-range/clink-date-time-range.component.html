@@ -1,0 +1,8 @@
+<app-custom-ion-datetime
+  class="clink-date-time-range"
+  [locale]="localCode()"
+  [multiple]="true"
+  [showAdjacentDays]="true"
+  [value]="currentUserSelection"
+  (ionChange)="handleDateChange($event)"
+  [highlightedDates]="defineHighlightStyle" />

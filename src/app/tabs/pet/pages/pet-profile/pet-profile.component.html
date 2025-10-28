@@ -77,6 +77,18 @@
                     {{ petTypesMapper.get(petAccountInformationForm.getRawValue().petType) ?? '' | translate }} |
                     {{ petAccountInformationForm.getRawValue().breed }}
                   </p>
+
+                  <ion-button
+                    [routerLink]="['medical-events']"
+                    class="ion-margin-top"
+                    shape="round"
+                    fill="outline"
+                    type="button"
+                    color="warning"
+                    expand="block"
+                    size="medium">
+                    Medical Events
+                  </ion-button>
                 }
               </div>
             </div>

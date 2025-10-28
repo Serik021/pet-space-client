@@ -26,7 +26,7 @@ import { Presentation } from '@shared/components/datetime/datetime.model';
 import { SvgIconComponent } from 'angular-svg-icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { AgePipe } from '@tabs/pet/pipes/age.pipe';
-import { format, toZonedTime } from 'date-fns-tz';
+import { Utils } from '@shared/helpers/utils';
 
 @Component({
   selector: 'app-date-card',
@@ -53,10 +53,11 @@ export class DateCardComponent implements ControlValueAccessor, OnInit {
   public icon = input.required<string>();
   public displayAge = input<boolean>(false);
   public presentation = input<Presentation>('date-time');
+  public showDefaultButtons = input<boolean>(false);
   public disabledState = signal<boolean | null>(null);
   public formControlName = input<string>();
   public datetimeId = crypto.randomUUID();
-  public today = new Date().toISOString();
+  public today = Utils.convertToZonedTime(new Date().toISOString());
 
   public value?: string | string[] | null;
 
@@ -104,11 +105,7 @@ export class DateCardComponent implements ControlValueAccessor, OnInit {
       return;
     }
 
-    const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const date = new Date(inputValue);
-    const zonedTime = toZonedTime(date, userTimeZone);
-    this.value = format(zonedTime, "yyyy-MM-dd'T'HH:mm:ssXXX", { timeZone: userTimeZone });
-
+    this.value = Utils.convertToZonedTime(inputValue);
     this.onChange(this.value);
   }
 

@@ -1,4 +1,4 @@
-import { PetTypes } from '@tabs/pet/models/pet-types.enum';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
 
 export type Environment = EnvironmentCommon & API;
 
@@ -14,6 +14,7 @@ export interface API {
   userProfile: UserProfileAPI;
   pet: PetAPI;
   images: ImagesAPI;
+  medicalEvent: MedicalEventAPI;
 }
 
 export interface FeatureFlags {
@@ -54,4 +55,14 @@ export interface PetAPI {
 export interface ImagesAPI {
   userProfile: string;
   imageById: (imageId: string) => string;
+}
+
+export interface MedicalEventAPI {
+  eventById: string;
+  eventList: string;
+  createEvent: (petId: string) => string;
+  updateEvent: (eventId: string) => string;
+  deleteEvent: (eventId: string) => string;
+  notification: (eventId: string) => string;
+  notificationById: (eventId: string, notificationId: string) => string;
 }

@@ -1,4 +1,4 @@
-import { PetTypes } from '@tabs/pet/models/pet-types.enum';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
 import { API } from './environment.common';
 
 export const apiLinks = (baseUrl: string): API => ({
@@ -32,5 +32,15 @@ export const apiLinks = (baseUrl: string): API => ({
   images: {
     userProfile: baseUrl + '/images/user-profile',
     imageById: (imageId: string) => baseUrl + `/images/${imageId}`,
+  },
+  medicalEvent: {
+    eventById: baseUrl + '/medical-event',
+    eventList: baseUrl + '/medical-event/events',
+    createEvent: (petId: string) => baseUrl + `/medical-event/${petId}`,
+    updateEvent: (eventId: string) => baseUrl + `/medical-event/${eventId}`,
+    deleteEvent: (eventId: string) => baseUrl + `/medical-event/${eventId}`,
+    notification: (eventId: string) => baseUrl + `/medical-event/${eventId}/notification`,
+    notificationById: (eventId: string, notificationId: string) =>
+      baseUrl + `/medical-event/${eventId}/notification/${notificationId}`,
   },
 });

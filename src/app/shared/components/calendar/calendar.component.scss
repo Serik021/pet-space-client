@@ -1,0 +1,120 @@
+:host {
+  width: 100%;
+  display: block;
+}
+
+:host.ng-touched.ng-invalid {
+  ion-datetime-button {
+    border-color: var(--red-900);
+    border-width: 2px;
+  }
+}
+
+ion-datetime-button {
+  border: none;
+  padding: 0;
+
+  &::part(native) {
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    font-weight: 600;
+  }
+}
+
+.date-wrapper {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto auto;
+  width: 100%;
+  border-radius: 16px;
+  padding: 1rem;
+  border: 1px solid;
+
+  &.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  & + & {
+    margin-top: 1rem;
+  }
+
+  ion-img {
+    width: 20px;
+  }
+
+  .date-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .icon-wrapper {
+    display: flex;
+    justify-content: center;
+    border-radius: 12px;
+    width: fit-content;
+    max-width: 2rem;
+    margin-right: 16px;
+  }
+}
+
+:host.ng-touched.ng-invalid {
+  .date-wrapper {
+    border-color: var(--red-900);
+    border-width: 2px;
+  }
+}
+
+:host {
+  .date-wrapper {
+    background-color: var(--gray-000);
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.05);
+    border-color: var(--gray-200);
+
+    .text-date {
+      color: var(--gray-850);
+    }
+
+    .icon-wrapper {
+      svg-icon {
+        * {
+          stroke: var(--blue-500);
+
+          circle {
+            fill: var(--blue-500);
+          }
+        }
+      }
+    }
+  }
+}
+
+:host-context(.dark-mode) {
+  .date-wrapper {
+    background-color: var(--gray-850);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, .1);
+    border-color: var(--gray-700);
+
+    .text-date {
+      color: var(--gray-000);
+    }
+
+    .icon-wrapper {
+      svg-icon {
+        * {
+          stroke: var(--blue-100);
+
+          circle {
+            fill: var(--blue-100);
+          }
+        }
+      }
+    }
+  }
+}

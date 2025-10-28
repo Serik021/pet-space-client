@@ -1,9 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { validateSync } from 'class-validator';
 import { mapErrorListToString } from '@shared/helpers/class-validator';
-import { PetDTO, PetTypeDTO } from '@tabs/pet/models/pet.model';
-import { Pet } from '@tabs/pet/models/pet';
-import { PetType } from '@tabs/pet/models/pet-type';
+import { PetDTO, PetTypeDTO } from '@tabs/pet/models/pet/pet.model';
+import { Pet } from '@tabs/pet/models/pet/pet';
+import { PetType } from '@tabs/pet/models/pet/pet-type';
 import { LoggerService } from '@core/logger/logger.service';
 
 @Injectable()

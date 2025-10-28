@@ -21,6 +21,7 @@ export const APP_CONFIG: ApplicationConfig = {
     },
     provideIonicAngular({
       loadingSpinner: 'bubbles',
+      useSetInputAPI: true,
     }),
     provideZonelessChangeDetection(),
     provideCore(),

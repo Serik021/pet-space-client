@@ -1,0 +1,21 @@
+<div class="wrapper">
+  <app-custom-ion-datetime
+    [presentation]="presentation()"
+    [locale]="locale()"
+    [max]="max()"
+    [min]="min()"
+    [showAdjacentDays]="showAdjacentDays()"
+    (ionChange)="changeInput($event)">
+    <span slot="time-label">{{ 'time_label' | translate }}</span>
+  </app-custom-ion-datetime>
+
+  <ion-button
+    class="ion-margin-top"
+    type="button"
+    color="primary"
+    fill="outline"
+    expand="block"
+    (click)="confirmSelectedDate()">
+    Confirm
+  </ion-button>
+</div>

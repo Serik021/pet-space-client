@@ -1,5 +1,6 @@
 :host {
-  width: 100%
+  width: 100%;
+  display: block;
 }
 
 :host.ng-touched.ng-invalid {
@@ -54,6 +55,7 @@ ion-datetime-button {
     background: coral;
     border-radius: 12px;
     width: fit-content;
+    max-width: 2.5rem;
     margin-right: 16px;
   }
 

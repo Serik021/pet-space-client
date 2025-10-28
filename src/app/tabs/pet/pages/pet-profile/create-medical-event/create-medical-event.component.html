@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <header>
+        <div class="right-slot">
+          <ion-back-button
+            [attr.default-href]="`/tabs/pet/pet-profile/${petProfileId}/medical-events`"
+            icon="chevron-back-outline" />
+        </div>
+        <div class="title-wrapper">
+          <h4 class="ion-no-margin">{{ 'create_medical_event_title' | translate }}</h4>
+        </div>
+        <div class="left-slot"></div>
+      </header>
+    </ion-title>
+  </ion-toolbar>
+  <div class="border"></div>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div [formGroup]="createMedicalEventForm">
+    <app-input
+      class="ion-margin-bottom"
+      type="text"
+      [label]="'create_medical_event_name' | translate"
+      formControlName="name"
+      [customErrors]="validationMessages.name" />
+
+    <app-calendar
+      class="ion-margin-bottom"
+      formControlName="eventDate"
+      [min]="minDate"
+      [icon]="'assets/icons/calendar.svg'"
+      [label]="'create_medical_event_date' | translate"
+      [customErrors]="validationMessages.eventDate" />
+
+    <ion-select
+      class="ion-margin-bottom"
+      formControlName="medicalEventType"
+      [useHostContainer]="true"
+      [label]="'create_medical_event_type' | translate"
+      [customErrors]="validationMessages.medicalEventType">
+      @for (medicalEventType of medicalEventTypes | keyvalue; track medicalEventType.key) {
+        <ion-select-option [value]="medicalEventType.key">{{ medicalEventType.value | translate }}</ion-select-option>
+      }
+    </ion-select>
+
+    <app-textarea
+      class="ion-margin-top"
+      formControlName="description"
+      [label]="'create_medical_event_description' | translate"
+      [placeholder]="'create_medical_event_description' | translate"
+      [customErrors]="validationMessages.description" />
+  </div>
+
+  <ion-button
+    class="ion-margin-top"
+    type="button"
+    color="primary"
+    fill="outline"
+    expand="block"
+    (click)="createMedicalEvent()">
+    {{ 'create_medical_event_button' | translate }}
+  </ion-button>
+</ion-content>

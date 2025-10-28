@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AbstractControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import {
@@ -10,6 +10,7 @@ import {
   IonLabel,
   IonRefresher,
   IonRefresherContent,
+  IonRouterLink,
   IonSegment,
   IonSegmentButton,
   IonSelect,
@@ -31,7 +32,7 @@ import { FormUtils } from '@shared/form/form-utils';
 import { PetAccountControls } from '@tabs/pet/pages/create-pet-profile/pet-account-controls';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 import { Image } from '@shared/directives/upload-image.directive';
-import { PetMaxWeightMapper, PetTypeMapper } from '@tabs/pet/models/pet-types.enum';
+import { PetMaxWeightMapper, PetTypeMapper } from '@tabs/pet/models/pet/pet-types.enum';
 import { DateCardComponent } from '@tabs/pet/pages/create-pet-profile/components/date-card/date-card.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { RequestState } from '@shared/enums/request-state';
@@ -40,7 +41,7 @@ import { IonSelectValidationDirective } from '@shared/directives/select-validati
 import { VALIDATION_MESSAGES } from '@tabs/pet/pages/create-pet-profile/pet-create-profile-form';
 import { RangeComponent } from '@tabs/pet/pages/create-pet-profile/components/range/range.component';
 import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
-import { PetDTO, PetPayload } from '@tabs/pet/models/pet.model';
+import { PetDTO, PetPayload } from '@tabs/pet/models/pet/pet.model';
 import { InputComponent } from '@shared/components/input/input.component';
 import { ImageService } from '@core/services/images/image.service';
 import { MeasurementUnitService } from '@core/services/measurement-unit.service';
@@ -83,6 +84,8 @@ import { PetCacheHandler } from '@tabs/pet/services/pet/pet-cache.handler';
     ConfirmationDirective,
     IonRefresher,
     IonRefresherContent,
+    IonRouterLink,
+    RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -204,8 +207,11 @@ export class PetProfileComponent implements OnInit, OnDestroy, CanComponentDeact
   }
 
   private currentFormState(): PetDTO {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { profileImage, profileImageFormData, ...formState } = this.petAccountInformationForm.getRawValue();
+    const {
+      profileImage: _profileIMage,
+      profileImageFormData: _profileImageFormData,
+      ...formState
+    } = this.petAccountInformationForm.getRawValue();
 
     if (this.currentMetricSystem !== this.measurementUnitService.measurementUnit()) {
       return {

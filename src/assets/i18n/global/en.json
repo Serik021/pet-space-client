@@ -26,5 +26,6 @@
   "leave_guard_header": "Unsaved Changes",
   "leave_guard_message": "You have unsaved changes. Are you sure you want to leave this page?",
   "leave_guard_confirm_btn": "Leave",
-  "leave_guard_cancel_btn": "Cancel"
+  "leave_guard_cancel_btn": "Cancel",
+  "time_label": "Time"
 }

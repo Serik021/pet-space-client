@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <header>
+        <div class="right-slot">
+          <ion-back-button
+            [attr.default-href]="`/tabs/pet/pet-profile/${petProfileId}/medical-events`"
+            icon="chevron-back-outline" />
+        </div>
+        <div class="title-wrapper">
+          <h4 class="ion-no-margin">{{ 'create_medical_event_notification_title' | translate }}</h4>
+        </div>
+        <div class="left-slot"></div>
+      </header>
+    </ion-title>
+  </ion-toolbar>
+  <div class="border"></div>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div [formGroup]="medicalEventNotificationForm">
+    <app-input
+      type="text"
+      [label]="'create_medical_event_notification_name' | translate"
+      formControlName="name"
+      [customErrors]="validationMessages.name" />
+
+    <app-textarea
+      formControlName="description"
+      [label]="'create_medical_event_notification_description' | translate"
+      [placeholder]="'create_medical_event_notification_description' | translate"
+      [customErrors]="validationMessages.description" />
+
+    <app-calendar
+      class="ion-margin-top"
+      formControlName="notificationDate"
+      [min]="minDate"
+      [icon]="'assets/icons/calendar.svg'"
+      [label]="'create_medical_event_notification_date' | translate"
+      [customErrors]="validationMessages.notificationDate" />
+  </div>
+
+  <ion-button
+    class="ion-margin-top"
+    type="button"
+    color="primary"
+    fill="outline"
+    expand="block"
+    (click)="createNotificationEvent()">
+    {{ 'create_medical_event_notification_button' | translate }}
+  </ion-button>
+</ion-content>

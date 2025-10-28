@@ -24,6 +24,14 @@ ion-datetime-button {
     --background: var(--light-background);
     --background-rgb: var(--light-background);
     --wheel-highlight-background: rgba(0, 0, 0, .1);
+
+    &::part(time-button) {
+      background: var(--gray-150);
+    }
+
+    &::part(days-of-week) {
+      color: var(--gray-400);
+    }
   }
 }
 
@@ -38,6 +46,19 @@ ion-datetime-button {
       --background: var(--dark-background);
       --background-rgb: var(--dark-background);
       --wheel-highlight-background: rgba(0, 0, 0, .2);
+
+      &::part(time-button) {
+        background: var(--gray-850);
+      }
+
+      &::part(days-of-week) {
+        color: var(--gray-700);
+      }
+
+      &::part(calendar-day active) {
+        color: var(--gray-900);
+        background: #506b8b;
+      }
     }
   }
 }

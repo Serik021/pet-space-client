@@ -1,0 +1,9 @@
+<div class="date-wrapper" [class.disabled]="disabledState()">
+  <div class="icon-wrapper">
+    <svg-icon [src]="icon()" />
+  </div>
+  <div class="date-info">
+    <p class="text text--sm">{{ label() }}</p>
+    <p class="text text--lg text--semibold text-date">{{ valueDate | date: 'dd/MM/yyyy h:mm a' }}</p>
+  </div>
+</div>

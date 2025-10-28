@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <header>
+        <div class="right-slot">
+          <ion-back-button [attr.default-href]="`/tabs/pet/pet-profile/${petProfileId}`" icon="chevron-back-outline" />
+        </div>
+        <div class="title-wrapper">
+          <h4 class="ion-no-margin">{{ 'medical_events_title' | translate }}</h4>
+        </div>
+        <div class="left-slot">
+          <svg-icon
+            class="plus-circle-icon"
+            src="assets/icons/plus-circle.svg"
+            routerLink="/tabs/pet/pet-profile/{{ petProfileId }}/medical-events/create" />
+        </div>
+      </header>
+    </ion-title>
+  </ion-toolbar>
+  <div class="border"></div>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <app-clink-date-time-range
+    class="ion-margin-bottom"
+    [start]="start"
+    [end]="end"
+    (startChange)="onStartDateChange($event)"
+    (endChange)="onEndDateChange($event)" />
+
+  @for (event of events$ | async; track event.petId) {
+    <div class="event">
+      <div class="event-left">
+        <p class="text--primary text--semibold text--lg">{{ event.name }}</p>
+        <p class="text--sm text--secondary text-info">
+          <ion-icon name="calendar-clear-outline"></ion-icon>
+          {{ event.eventDate | date: 'dd.MM.yyyy' }} |
+          {{ MedicalEventTypeMap.get(event.medicalEventType)! | translate }}
+        </p>
+      </div>
+      <div class="event-right">
+        <ion-icon name="add-circle-outline" [routerLink]="[event.id, 'create-notification']"></ion-icon>
+      </div>
+    </div>
+  }
+</ion-content>

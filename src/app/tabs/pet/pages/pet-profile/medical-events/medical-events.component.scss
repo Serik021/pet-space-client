@@ -1,0 +1,62 @@
+.event {
+  width: 100%;
+  border-radius: 16px;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 50px;
+
+  & + & {
+    margin-top: 1rem;
+  }
+
+  &-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .text-info {
+    display: flex;
+    align-items: center;
+    margin-top: .25rem;
+
+    ion-icon {
+      margin-right: 3px;
+    }
+  }
+}
+
+.plus-circle-icon {
+  width: 1.75rem;
+}
+
+:host {
+  .event {
+    background-color: var(--gray-000);
+    box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.05);
+  }
+
+  .plus-circle-icon {
+    * {
+      fill: var(--gray-800);
+    }
+  }
+}
+
+:host-context(.dark-mode) {
+  .event {
+    background-color: var(--gray-850);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, .1);
+  }
+
+  .plus-circle-icon {
+    * {
+      fill: var(--gray-400);
+    }
+  }
+}
