@@ -29,6 +29,7 @@ import { StorageService } from '@core/services/storage/storage.service';
 import { LoginControls } from '@auth/pages/login/login.controls';
 import { UserService } from '@core/services/user/user.service';
 import { User } from '@tabs/account/models/user';
+import { PushNotificationService } from '@core/services/push-notification/push-notification.service';
 
 @Component({
   selector: 'app-login',
@@ -55,6 +56,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   private navController = inject(NavController);
   private storageService = inject(StorageService);
   private userService = inject(UserService);
+  private pushNotificationService = inject(PushNotificationService);
 
   public loginForm!: FormGroup<LoginControls>;
   public validationMessages = VALIDATION_MESSAGES;
@@ -126,6 +128,8 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
               : this.navController.navigateRoot(['/', 'tabs', 'account', 'create-profile'], {
                   state: { email: user.email },
                 });
+
+            this.pushNotificationService.initPushNotifications();
           },
           error: (error: HttpErrorResponse) => {
             if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {

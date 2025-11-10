@@ -15,13 +15,14 @@ export interface API {
   pet: PetAPI;
   images: ImagesAPI;
   medicalEvent: MedicalEventAPI;
+  pushNotifications: PushNotificationsAPI;
 }
 
-export interface FeatureFlags {
+interface FeatureFlags {
   enableConsoleLogger: boolean;
 }
 
-export interface AuthAPI {
+interface AuthAPI {
   login: string;
   register: string;
   externalLogin: string;
@@ -33,16 +34,16 @@ export interface AuthAPI {
   resetPassword: string;
 }
 
-export interface PlacesAPI {
+interface PlacesAPI {
   countries: string;
   cities: string;
 }
 
-export interface UserProfileAPI {
+interface UserProfileAPI {
   userProfile: string;
 }
 
-export interface PetAPI {
+interface PetAPI {
   petProfile: string;
   petTypes: string;
   petBreeds: (petType: PetTypes) => string;
@@ -52,12 +53,12 @@ export interface PetAPI {
   replaceImage: (petProfileId: string) => string;
 }
 
-export interface ImagesAPI {
+interface ImagesAPI {
   userProfile: string;
   imageById: (imageId: string) => string;
 }
 
-export interface MedicalEventAPI {
+interface MedicalEventAPI {
   eventById: string;
   eventList: string;
   createEvent: (petId: string) => string;
@@ -65,4 +66,8 @@ export interface MedicalEventAPI {
   deleteEvent: (eventId: string) => string;
   notification: (eventId: string) => string;
   notificationById: (eventId: string, notificationId: string) => string;
+}
+
+interface PushNotificationsAPI {
+  subscribe: string;
 }

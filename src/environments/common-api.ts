@@ -43,4 +43,7 @@ export const apiLinks = (baseUrl: string): API => ({
     notificationById: (eventId: string, notificationId: string) =>
       baseUrl + `/medical-event/${eventId}/notification/${notificationId}`,
   },
+  pushNotifications: {
+    subscribe: baseUrl + '/subscriptions',
+  },
 });
