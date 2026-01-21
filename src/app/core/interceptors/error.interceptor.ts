@@ -1,11 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpErrorResponse } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
-import { ModalService } from '@core/services/modal.service';
+import { DialogService } from '@core/services/dialog.service';
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
-  private modalService = inject(ModalService);
+  private dialogService = inject(DialogService);
 
   public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
@@ -21,7 +21,7 @@ export class ErrorInterceptor implements HttpInterceptor {
 
   private handleServerSideError(error: HttpErrorResponse): void {
     if (error.status >= 500) {
-      void this.modalService.error([{ key: 'internal_server_error' }], 1500);
+      void this.dialogService.error([{ key: 'internal_server_error' }], 1500);
     }
   }
 }

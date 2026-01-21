@@ -1,58 +1,119 @@
-<ion-content class="ion-padding">
-  <div class="content-center">
-    <div class="ion-margin-bottom">
-      <ion-text class="ion-text-center">
-        <h2>{{ 'register_title' | translate }}</h2>
-      </ion-text>
-      <ion-text class="ion-text-center">
-        <p class="text">{{ 'register_sub_title' | translate }}</p>
-      </ion-text>
-    </div>
-    <form [formGroup]="registerForm" (keydown.enter)="createAccount()">
-      <app-input
-        type="email"
-        [label]="'register_input_email_placeholder' | translate"
-        formControlName="email"
-        [customErrors]="validationMessages.email" />
+<ion-content class="safe-area" [forceOverscroll]="false">
+  <div class="py-4 px-5 min-h-full flex flex-col">
+    <header>
+      <div class="mb-6">
+        @if (!unfinishedRegistration) {
+          <app-back-button class="inline-block" (click)="stepper.back()" />
+        }
+      </div>
+    </header>
 
-      <app-toggle-password>
-        <app-input
-          type="password"
-          [label]="'register_input_password_placeholder' | translate"
-          formControlName="password"
-          [customErrors]="validationMessages.password" />
-      </app-toggle-password>
+    <app-stepper #stepper [backNavigationLink]="'/auth/login'" class="flex flex-1 flex-col">
+      <app-step title="register_title">
+        <ng-template>
+          <div class="flex flex-1 flex-col justify-between">
+            <ion-content [forceOverscroll]="false">
+              <div class="max-w-md" [formGroup]="firstStepRegisterForm">
+                <p class="text-primary text-sm font-medium leading-5 mb-1">{{ 'step' | translate }} 1:</p>
 
-      <app-toggle-password>
-        <app-input
-          type="password"
-          [label]="'register_input_confirm_password_placeholder' | translate"
-          formControlName="confirmPassword"
-          [customErrors]="validationMessages.confirmPassword" />
-      </app-toggle-password>
+                <p class="text-primary-accent text-sm leading-5 mb-6">
+                  {{ 'register_step_1_sub_title' | translate }}
+                </p>
 
-      <ion-checkbox
-        labelPlacement="end"
-        formControlName="termsAndConditions"
-        [customErrors]="validationMessages.termsAndConditions"
-        [useHostContainer]="true">
-        <span class="text--sm">{{ 'register_terms_and_conditions' | translate }}</span>
-      </ion-checkbox>
+                <app-input
+                  class="block mb-3"
+                  type="email"
+                  [inputMode]="'email'"
+                  formControlName="email"
+                  [label]="'register_input_email_placeholder' | translate"
+                  [customErrors]="validationMessages.email">
+                  <div #start ngProjectAs="start" class="flex items-center">
+                    <svg-icon src="assets/icons/email.svg"></svg-icon>
+                    <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+                  </div>
+                </app-input>
+              </div>
+            </ion-content>
+            <div class="mt-6">
+              <app-button class="block max-w-md mx-auto" (click)="goToStep2()">
+                {{ 'register_step_button' | translate }}
+              </app-button>
+            </div>
+          </div>
+        </ng-template>
+      </app-step>
 
-      <ion-button
-        class="ion-margin-top"
-        type="button"
-        color="primary"
-        expand="block"
-        size="large"
-        (click)="createAccount()">
-        {{ 'register_button' | translate }}
-      </ion-button>
-    </form>
-    <p class="text text-link ion-text-center">
-      {{ 'register_account_exists' | translate }}
-      <a class="link" (click)="back()">{{ 'register_login_here' | translate }}</a>
-    </p>
-    <ion-img src="assets/icons/logo.png" alt="logo" class="ion-align-self-center ion-margin-top" />
+      <app-step title="register_title">
+        <ng-template>
+          <div class="flex flex-1 flex-col justify-between">
+            <ion-content [forceOverscroll]="false">
+              <div class="max-w-md" [formGroup]="secondStepRegisterForm">
+                <p class="text-primary text-sm font-medium leading-5 mb-1">{{ 'step' | translate }} 2:</p>
+
+                <p class="text-primary-accent text-sm leading-5 mb-6">
+                  {{ 'register_step_2_sub_title' | translate }}
+                </p>
+
+                <app-toggle-password
+                  class="block mb-3"
+                  formControlName="password"
+                  [label]="'register_input_password_placeholder' | translate"
+                  [customErrors]="validationMessages.password" />
+
+                <app-toggle-password
+                  formControlName="confirmPassword"
+                  [label]="'register_input_confirm_password_placeholder' | translate"
+                  [customErrors]="validationMessages.confirmPassword" />
+              </div>
+            </ion-content>
+            <div class="mt-6">
+              <app-button class="block max-w-md mx-auto" (click)="createAccount()">
+                {{ 'register_step_button' | translate }}
+              </app-button>
+            </div>
+          </div>
+        </ng-template>
+      </app-step>
+
+      <app-step title="register_title">
+        <ng-template>
+          <div class="flex flex-1 flex-col justify-between">
+            <ion-content [forceOverscroll]="false">
+              <div class="max-w-md" [formGroup]="thirdStepRegisterForm">
+                <p class="text-primary text-sm font-medium leading-5 mb-1">{{ 'step' | translate }} 3:</p>
+                <p
+                  class="text-primary-accent text-sm leading-5 mb-6"
+                  [innerHTML]="
+                    'register_step_3_sub_title'
+                      | translate: { email: `<span class='text-primary'>${firstStepRegisterForm.value.email}</span>` }
+                  "></p>
+
+                <app-otp-input
+                  class="block mb-6"
+                  [config]="config"
+                  formControlName="validationCode"
+                  [customErrors]="validationMessages.validationCode"
+                  (keydown.enter)="submitCode()" />
+              </div>
+            </ion-content>
+            <div class="mt-6">
+              @if (this.timerInProgress()) {
+                <p class="text-center">
+                  <span class="text-primary-accent">{{ 'validation_code_resend_in' | translate }} </span>
+                  <app-timer [config]="{ seconds: 30 }" (timerStopped)="setTimerState(false)" />
+                </p>
+              } @else {
+                <p class="text-primary-alt text-center">
+                  <span class="mr-1">{{ 'validation_code_question' | translate }}</span>
+                  <a class="text-primary-accent underline cursor-pointer" (click)="resendCode()">
+                    {{ 'validation_code_resend' | translate }}
+                  </a>
+                </p>
+              }
+            </div>
+          </div>
+        </ng-template>
+      </app-step>
+    </app-stepper>
   </div>
 </ion-content>

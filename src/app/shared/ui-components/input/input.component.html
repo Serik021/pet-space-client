@@ -1,0 +1,42 @@
+<div
+  class="relative bg-primary grid rounded-full px-4 py-2 transition-colors border-[1px] border-transparent
+    focus-within:border-primary"
+  [ngClass]="{
+    'grid-cols-1': !hasStart() && !hasEnd(),
+    'grid-cols-[auto_1fr]': hasStart() && !hasEnd(),
+    'grid-cols-[1fr_auto]': !hasStart() && hasEnd(),
+    'grid-cols-[auto_1fr_auto]': hasStart() && hasEnd(),
+    '!border-danger': hasError$ | async,
+  }">
+  <ng-content select="start"></ng-content>
+
+  <div class="relative">
+    <input
+      #inputElement
+      [type]="computedType()"
+      [attr.inputmode]="inputMode()"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onBlur($event)"
+      [disabled]="disabled()"
+      [id]="id"
+      [tabindex]="enableBackdrop() ? -1 : 0"
+      [attr.autocomplete]="enableBackdrop() ? 'off' : 'on'"
+      class="text-primary text-heading bg-transparent peer block w-full appearance-none pt-4 text-base focus:ring-0
+        outline-none"
+      placeholder=" " />
+    <label
+      [for]="id"
+      class="text-primary-alt peer-focus:text-fg-brand absolute top-2 z-10 origin-[0] -translate-y-3 scale-75 transform
+        text-base duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100
+        peer-focus:-translate-y-3 peer-focus:scale-75 rtl:peer-focus:left-auto rtl:peer-focus:translate-x-1/4">
+      {{ label() }}
+    </label>
+  </div>
+
+  <ng-content select="end"></ng-content>
+
+  @if (enableBackdrop()) {
+    <div class="absolute top-0 left-0 w-full h-full z-10"></div>
+  }
+</div>

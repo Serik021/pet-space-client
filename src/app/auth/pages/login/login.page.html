@@ -1,55 +1,80 @@
-<ion-content class="ion-padding">
-  <div class="content-center">
-    <div class="ion-margin-bottom">
-      <ion-text class="ion-text-center">
-        <h2>{{ 'login_title' | translate }}</h2>
-      </ion-text>
-      <ion-text class="ion-text-center">
-        <p class="text">{{ 'login_sub_title' | translate }}</p>
-      </ion-text>
+<ion-content class="safe-area" [forceOverscroll]="false">
+  <div class="h-full flex flex-col justify-between p-4">
+    <header class="flex justify-end">
+      <div class="flex items-center gap-2 text-primary-alt cursor-pointer" (click)="presentLanguageOptions()">
+        <span>{{ languageTitle() | translate | uppercase | slice: 0 : 3 }}</span>
+        <svg-icon src="assets/icons/arrow-down.svg" />
+      </div>
+    </header>
+    <div class="min-w-full sm:min-w-sm mx-auto">
+      <div class="h-full flex flex-col justify-center">
+        <div class="flex justify-center mb-14">
+          @if (darkMode()) {
+            <svg-icon src="assets/icons/logo-dark.svg" />
+          } @else {
+            <svg-icon src="assets/icons/logo-light.svg" />
+          }
+        </div>
+
+        <div class="mb-6">
+          <h1 class="font-normal !text-xl text-center text-primary">{{ 'login_title' | translate }}</h1>
+        </div>
+
+        <form [formGroup]="loginForm" (keydown.enter)="login()">
+          <app-input
+            class="block mb-3"
+            type="email"
+            [inputMode]="'email'"
+            [label]="'login_input_email_placeholder' | translate"
+            formControlName="email"
+            [customErrors]="validationMessages.email">
+            <div #start ngProjectAs="start" class="flex items-center">
+              <svg-icon src="assets/icons/email.svg" />
+              <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+            </div>
+          </app-input>
+
+          <app-toggle-password
+            formControlName="password"
+            [label]="'login_input_password_placeholder' | translate"
+            [customErrors]="validationMessages.password" />
+
+          <p class="text-right mt-2 mb-6">
+            <a class="text-link text-xs underline" [routerLink]="['/', 'auth', 'forgot-password']">
+              {{ 'login_forgot_password' | translate }}
+            </a>
+          </p>
+
+          <app-button class="block mb-10" (clickEvent)="login()">
+            {{ 'login_button' | translate }}
+          </app-button>
+        </form>
+
+        <div class="flex items-center justify-center gap-4 w-full mb-5">
+          <div class="flex-1 h-px bg-white/20 max-w-[80px]"></div>
+          <span class="text-primary-alt italic">{{ 'login_option_text' | translate }}</span>
+          <div class="flex-1 h-px bg-white/20 max-w-[80px]"></div>
+        </div>
+
+        <div class="flex gap-3">
+          <button class="bg-primary flex flex-1 justify-center items-center !rounded-full !p-4 cursor-pointer">
+            <svg-icon src="assets/icons/google-logo.svg" class="mr-2"></svg-icon>
+            <span class="mt-1">Google</span>
+          </button>
+          <button class="bg-primary flex flex-1 justify-center items-center !rounded-full !p-4 cursor-pointer">
+            <svg-icon src="assets/icons/apple-logo.svg" class="mr-1"></svg-icon>
+            <span class="mt-2">Apple</span>
+          </button>
+        </div>
+      </div>
     </div>
-    <form [formGroup]="loginForm" (keydown.enter)="login()">
-      <app-input
-        type="email"
-        [label]="'login_input_email_placeholder' | translate"
-        formControlName="email"
-        [customErrors]="validationMessages.email" />
-
-      <app-toggle-password>
-        <app-input
-          type="password"
-          [label]="'login_input_password_placeholder' | translate"
-          formControlName="password"
-          [customErrors]="validationMessages.password" />
-      </app-toggle-password>
-
-      <ion-text class="ion-text-end ion-margin-bottom">
-        <p class="forgot-password">
-          <a class="link text--sm" [routerLink]="['/', 'auth', 'forgot-password']">
-            {{ 'login_forgot_password' | translate }}
-          </a>
-        </p>
-      </ion-text>
-      <ion-button type="button" size="large" color="primary" expand="block" (click)="login()">
-        {{ 'login_button' | translate }}
-      </ion-button>
-    </form>
-    <ion-text class="ion-text-center ion-margin-top">
-      <p class="text text-link">
-        {{ 'login_account_does_not_exist' | translate }}
-        <a class="link" [routerLink]="['/', 'auth', 'register']">{{ 'login_register_button' | translate }}</a>
+    <div class="text-center mt-4 pt-4 max-w-md mx-auto">
+      <p class="text-primary-alt">
+        <span class="mr-1">{{ 'login_account_does_not_exist' | translate }}</span>
+        <a class="text-primary-accent underline" [routerLink]="['/', 'auth', 'register']">
+          {{ 'login_register_button' | translate }}
+        </a>
       </p>
-    </ion-text>
-    <p class="ion-text-center centered-text-with-line">{{ 'login_option_text' | translate }}</p>
-    <div class="ion-text-center">
-      <ion-button fill="outline" expand="block" size="large">
-        <ion-icon slot="start" name="logo-google" />
-        {{ 'login_with_google' | translate }}
-      </ion-button>
-      <ion-button fill="outline" expand="block" size="large">
-        <ion-icon slot="start" name="logo-apple" />
-        {{ 'login_with_apple' | translate }}
-      </ion-button>
     </div>
   </div>
 </ion-content>

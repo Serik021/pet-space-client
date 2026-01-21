@@ -1,4 +1,4 @@
-import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types';
 
 export type Environment = EnvironmentCommon & API;
 
@@ -48,7 +48,6 @@ interface PetAPI {
   petTypes: string;
   petBreeds: (petType: PetTypes) => string;
   petGenders: (petType: PetTypes) => string;
-  petColors: (petType: PetTypes) => string;
   myPets: string;
   replaceImage: (petProfileId: string) => string;
 }

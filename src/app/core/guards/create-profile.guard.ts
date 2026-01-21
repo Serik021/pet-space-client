@@ -17,7 +17,7 @@ export const CreateProfileGuard: CanActivateFn = (
         return true;
       }
 
-      void navController.navigateRoot('/tabs/account');
+      void navController.navigateRoot('/account');
       return true;
     })
   );

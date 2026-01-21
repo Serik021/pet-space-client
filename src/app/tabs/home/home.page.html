@@ -1,0 +1,15 @@
+<app-header>
+  <div slot="start" class="w-5 h-5 flex justify-center items-center"></div>
+  <div class="h-9 flex flex-col justify-center">
+    <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ 'home_title' | translate }}</h4>
+  </div>
+  <div slot="end" class="w-5 h-5 flex justify-center items-center"></div>
+</app-header>
+
+<ion-content [fullscreen]="true">
+  <div class="px-4 py-3 h-full flex justify-center items-center nav-bar-safe">
+    <h1 class="text-3xl">{{ 'home_title' | translate }}</h1>
+  </div>
+</ion-content>
+
+<app-nav-bar />

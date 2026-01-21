@@ -31,7 +31,7 @@ interface HttpRequestOptions {
   responseType?: 'arraybuffer' | 'blob' | 'json' | 'text';
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ApiService {
   private http = inject(HttpClient);
 

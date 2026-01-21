@@ -1,0 +1,20 @@
+<footer class="relative text-primary backdrop-blur-[12px] bg-navbar rounded-full border nav-bar-border px-1">
+  <div class="relative grid grid-cols-5 py-1 items-center justify-around">
+    <!-- Active indicator -->
+    <div
+      class="absolute top-1 bottom-1 rounded-full bg-navbar-active transition-transform duration-300 ease-out"
+      [style.width.%]="100 / tabs().length"
+      [style.transform]="indicatorTransform()"></div>
+
+    <!-- Tabs -->
+    @for (tab of tabs(); let i = $index; track tab.link) {
+      <div
+        class="relative z-10 flex flex-col items-center cursor-pointer select-none py-1"
+        [ngClass]="{ 'nav-bar-text-active': isActive(tab.link) }"
+        (click)="onTabClick(tab.link)">
+        <svg-icon [src]="isActive(tab.link) ? tab.iconFilled : tab.icon"></svg-icon>
+        <div class="text-[10px]">{{ tab.title | translate }}</div>
+      </div>
+    }
+  </div>
+</footer>

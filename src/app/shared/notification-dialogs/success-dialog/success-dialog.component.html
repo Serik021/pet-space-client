@@ -1,0 +1,42 @@
+<div class="py-4 px-5">
+  <div class="w-[80px] h-[80px] mx-auto mb-6 relative">
+    <!-- Check icon circle -->
+    <div class="relative w-[80px] h-[80px] rounded-full border-4 border-green-500 box-content">
+      <!-- circle rotation (replaces ::before/::after) -->
+      <div
+        class="absolute w-[60px] h-[100px] top-0 left-[30px] rounded-[0_100px_100px_0] origin-[0_50%] bg-primary
+          [animation:rotate-circle_4.25s_ease-in]"></div>
+      <div
+        class="absolute w-[30px] h-[100px] top-[3px] left-[-2px] rounded-[100px_0_0_100px] origin-[100%_50%] bg-primary"></div>
+
+      <!-- checkmark lines -->
+      <span
+        class="absolute h-[5px] bg-green-500 rounded-[2px] z-[10] rotate-[45deg] left-[1px] top-[19px] w-0
+          [animation:icon-line-tip_0.75s_0.2s_forwards]">
+      </span>
+
+      <span
+        class="absolute h-[5px] bg-green-500 rounded-[2px] z-[10] rotate-[-45deg] right-[46px] top-[54px] w-0
+          [animation:icon-line-long_0.75s_0.35s_forwards]">
+      </span>
+
+      <!-- outer circle border -->
+      <div
+        class="absolute top-[-4px] left-[-4px] w-[80px] h-[80px] rounded-full border-4 border-green-700 box-content
+          z-[10]"></div>
+
+      <!-- fix line -->
+      <div class="absolute w-[5px] h-[85px] left-[26px] top-[8px] rotate-[-45deg] z-[1] bg-primary"></div>
+    </div>
+  </div>
+
+  @for (message of messages; track message) {
+    <p class="text-center m-0">
+      @if (message.isNotTranslationKey) {
+        {{ message.key }}
+      } @else {
+        {{ message.key | translate }}
+      }
+    </p>
+  }
+</div>

@@ -11,6 +11,7 @@ import { CustomMissingTranslationHandler } from '@core/i18n/missing-translation-
 import { LoggerService } from '@core/logger/logger.service';
 import { Language } from '@core/i18n/language.enum';
 import { AngularSvgIconModule } from 'angular-svg-icon';
+import { customPageTransition } from '@core/animations/page-transition.animation';
 import { routes } from './app.routes';
 
 export const APP_CONFIG: ApplicationConfig = {
@@ -22,6 +23,8 @@ export const APP_CONFIG: ApplicationConfig = {
     provideIonicAngular({
       loadingSpinner: 'bubbles',
       useSetInputAPI: true,
+      mode: 'ios',
+      navAnimation: customPageTransition,
     }),
     provideZonelessChangeDetection(),
     provideCore(),

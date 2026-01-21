@@ -10,7 +10,7 @@ export const LoginGuard: CanActivateFn = (
 ): Observable<UrlTree | boolean> => {
   const router = inject(Router);
   const authService = inject(AuthService);
-  const url = '/tabs/account';
+  const url = '/account';
 
   return authService.isLoggedIn$.pipe(map(isLoggedIn => !isLoggedIn || router.parseUrl(url)));
 };

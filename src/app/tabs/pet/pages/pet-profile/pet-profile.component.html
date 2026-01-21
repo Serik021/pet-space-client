@@ -1,280 +1,140 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>
-      <header>
-        <div class="right-slot">
-          <ion-back-button default-href="/tabs/pet" icon="chevron-back-outline" />
-        </div>
-        <div class="title-wrapper">
-          <h4 class="ion-no-margin">{{ 'pet_profile_title' | translate }}</h4>
-        </div>
-        <div class="left-slot">
-          @if (editMode()) {
-            <svg-icon class="check-mark-icon" src="assets/icons/check-mark.svg" (click)="updateProfile()" />
-          }
-        </div>
-      </header>
-    </ion-title>
-  </ion-toolbar>
-  <div class="border"></div>
-</ion-header>
+<app-header>
+  <div slot="start" class="w-5 h-5 flex justify-center items-center">
+    <svg-icon
+      src="assets/icons/arrow-left.svg"
+      slot="start"
+      class="text-primary cursor-pointer"
+      routerLink="/pet"
+      routerDirection="back" />
+  </div>
+  <div class="h-9 flex flex-col justify-center">
+    <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ petProfile()?.name }}</h4>
+    <p class="text-primary-alt text-center text-xs">{{ 'pet_profile_title' | translate }}</p>
+  </div>
+  <div slot="end" class="w-5 h-5 flex justify-center items-center">
+    <svg-icon src="assets/icons/three-dots.svg" slot="end" class="text-primary cursor-pointer" />
+  </div>
+</app-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content refreshingSpinner="dots" />
+<ion-content [fullscreen]="true">
+  <ion-refresher class="!h-20" slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content refreshingSpinner="dots" pullingIcon="dots" />
   </ion-refresher>
 
-  @switch (requestState()) {
-    @case (RequestState.Loading) {
-      <ng-container *ngTemplateOutlet="loading" />
-    }
-    @case (RequestState.Success) {
-      <form [formGroup]="petAccountInformationForm">
-        <div class="profile-wrapper ion-margin-bottom">
-          <section class="main-info">
-            <app-photo
-              [formGroup]="petAccountInformationForm"
-              [editMode]="editMode()"
-              [isLoading]="isImageLoading()"
-              [placeholder]="'assets/icons/pet-placeholder.svg'"
-              (imageChange)="submitPhoto($event)" />
-            <div class="info">
-              <div class="profile-info">
-                <div class="profile-info-h">
-                  @if (editMode()) {
-                    <app-input
-                      id="petName"
-                      type="text"
-                      [label]="'pet_profile_name_label' | translate"
-                      formControlName="name"
-                      [customErrors]="validationMessages.name" />
-                  } @else {
-                    <h1 class="profile-name text--primary">{{ petAccountInformationForm.value.name }}</h1>
-                  }
+  <div class="px-4 py-5 max-w-[678px] mx-auto min-h-full flex flex-col">
+    <div class="flex flex-col flex-1">
+      @switch (requestState()) {
+        @case (RequestState.Loading) {
+          <ng-container *ngTemplateOutlet="loading" />
+        }
 
-                  @if (!editMode()) {
-                    <svg-icon class="edit-icon" src="assets/icons/edit.svg" (click)="toggleEditMode()" />
+        @case (RequestState.Success) {
+          <div class="bg-primary rounded-[32px] overflow-hidden h-[250px] sm:h-[300px]">
+            @if (isImageLoading()) {
+              <ion-skeleton-text [animated]="true" class="w-full h-full object-cover" />
+            } @else {
+              @if (profileImage()) {
+                <ion-img class="w-full h-full object-cover" [src]="profileImage()" alt="profile-image" />
+              } @else {
+                <svg-icon
+                  class="w-full h-full object-cover flex justify-center items-center p-5"
+                  [src]="petTypesMapper.get(petProfile()!.petType)?.icon ?? 'assets/icons/pet-placeholder.svg'" />
+              }
+            }
+          </div>
+
+          @let profile = petProfile();
+
+          @if (profile) {
+            <div class="bg-primary grid gap-1.5 p-2 rounded-primary mt-3">
+              <div class="grid grid-cols-[auto_1fr_1fr] gap-1.5">
+                <div class="bg-surface rounded-primary px-4 flex items-center justify-center">
+                  @switch (profile.gender) {
+                    @case ('Male') {
+                      <svg-icon src="assets/icons/gender-male.svg" />
+                    }
+
+                    @case ('Female') {
+                      <svg-icon src="assets/icons/gender-female.svg" />
+                    }
+
+                    @default {
+                      -
+                    }
                   }
                 </div>
+                <div class="bg-surface rounded-primary px-2.5 py-2 flex flex-col justify-center">
+                  <div class="whitespace-nowrap">
+                    {{ (profile.dateOfBirth | timeAgo) || '-' }}
+                  </div>
+                  <div class="text-primary-alt text-xs">{{ 'pet_age_label' | translate }}</div>
+                </div>
+                <div class="bg-surface rounded-primary px-4 flex flex-col justify-center">
+                  <div>
+                    {{ (profile.weightInKg ?? 0 | weight: measurementUnit()) || '-' }}
+                    {{ selectedMeasurementUnit() | translate }}
+                  </div>
+                  <div class="text-primary-alt text-xs">{{ 'pet_profile_weight_p' | translate }}</div>
+                </div>
+              </div>
 
-                @if (editMode()) {
-                  @let breeds = breeds$ | async;
-
-                  @if (breeds) {
-                    <ion-select
-                      formControlName="breed"
-                      [customErrors]="validationMessages.petBreed"
-                      [useHostContainer]="true">
-                      @for (breed of breeds; track breed) {
-                        <ion-select-option [value]="breed">{{ breed }}</ion-select-option>
-                      }
-                    </ion-select>
-                  } @else {
-                    <ion-skeleton-text [animated]="true" class="skeleton--select" />
-                  }
-                } @else {
-                  <p class="profile-details text--secondary">
-                    {{ petTypesMapper.get(petAccountInformationForm.getRawValue().petType) ?? '' | translate }} |
-                    {{ petAccountInformationForm.getRawValue().breed }}
-                  </p>
-
-                  <ion-button
-                    [routerLink]="['medical-events']"
-                    class="ion-margin-top"
-                    shape="round"
-                    fill="outline"
-                    type="button"
-                    color="warning"
-                    expand="block"
-                    size="medium">
-                    Medical Events
-                  </ion-button>
-                }
+              <div class="grid grid-cols-[1fr] gap-1.5">
+                <div class="bg-surface rounded-primary px-2.5 py-2 flex flex-col justify-center">
+                  <div>{{ profile.breed }}</div>
+                  <div class="text-primary-alt text-xs">{{ 'pet_breed_label' | translate }}</div>
+                </div>
               </div>
             </div>
-          </section>
+          }
 
-          <section class="appearance">
-            <p class="text text--lg text--semibold text--primary">{{ 'pet_profile_appearance_header' | translate }}</p>
-
-            @if (editMode()) {
-              @let genders = genders$ | async;
-
-              @if (genders) {
-                <ion-select
-                  formControlName="gender"
-                  [customErrors]="validationMessages.petGender"
-                  [useHostContainer]="true"
-                  [label]="'create_pet_profile_gender_label' | translate">
-                  @for (gender of genders; track gender) {
-                    <ion-select-option [value]="gender">{{ gender }}</ion-select-option>
-                  }
-                </ion-select>
-              } @else {
-                <ion-skeleton-text [animated]="true" class="skeleton--select" />
-              }
-            } @else {
-              <div class="distinct-element">
-                <p class="text text--sm text--secondary">{{ 'pet_profile_gender_p' | translate }}</p>
-                <p class="text text--sm text--primary text--semibold">
-                  {{ petAccountInformationForm.getRawValue().gender }}
-                </p>
-              </div>
-            }
-
-            @if (editMode()) {
-              @let colors = colors$ | async;
-
-              @if (colors) {
-                <ion-select
-                  formControlName="color"
-                  [useHostContainer]="true"
-                  [label]="'create_pet_profile_color_label' | translate">
-                  @for (color of colors; track color) {
-                    <ion-select-option [value]="color">{{ color }}</ion-select-option>
-                  }
-                </ion-select>
-              } @else {
-                <ion-skeleton-text [animated]="true" class="skeleton--select" />
-              }
-            } @else {
-              @if (petAccountInformationForm.getRawValue().color) {
-                <div class="distinct-element">
-                  <p class="text text--sm text--secondary">{{ 'pet_profile_color_p' | translate }}</p>
-                  <p class="text text--sm text--primary text--semibold">
-                    {{ petAccountInformationForm.getRawValue().color }}
-                  </p>
-                </div>
-              }
-            }
-
-            @if (editMode()) {
-              <app-range
-                formControlName="weightInKg"
-                [metricSystem]="currentMetricSystem"
-                [max]="petMaxWeightMapper.get(petAccountInformationForm.getRawValue().petType) ?? 100" />
-
-              <ion-segment [value]="currentMetricSystem" (ionChange)="changeMetricSystem($event)">
-                <ion-segment-button [value]="MetricSystem.Kg">
-                  <ion-label>{{ 'kg_metric_abbr' | translate }}</ion-label>
-                </ion-segment-button>
-                <ion-segment-button [value]="MetricSystem.Lb">
-                  <ion-label>{{ 'lb_metric_abbr' | translate }}</ion-label>
-                </ion-segment-button>
-              </ion-segment>
-            } @else {
-              @if (petAccountInformationForm.getRawValue().weightInKg) {
-                <div class="distinct-element">
-                  <p class="text text--sm text--secondary">{{ 'pet_profile_weight_p' | translate }}</p>
-                  <p class="text text--sm text--primary text--semibold">
-                    {{ petAccountInformationForm.getRawValue().weightInKg | weight: measurementUnit() }}
-                    {{ selectedMeasurementUnit() | translate }}
-                  </p>
-                </div>
-              }
-            }
-          </section>
-
-          @if (
-            petAccountInformationForm.getRawValue().dateOfBirth ||
-            petAccountInformationForm.getRawValue().dateOfAdoption ||
-            editMode()
-          ) {
-            <section>
-              <p class="text text--lg text--semibold text--primary">
-                {{ 'pet_profile_important_dates_header' | translate }}
+          <div class="grid grid-cols-3 gap-2 mt-3">
+            <div class="bg-primary rounded-primary p-3 grid gap-2 items-center justify-items-center">
+              <svg-icon src="assets/icons/vet-visits.svg" />
+              <p class="text-sm leading-[1] text-center truncate max-w-full">
+                {{ 'pet_profile_vet_visits' | translate }}
               </p>
-
-              <div class="dates">
-                @if (petAccountInformationForm.getRawValue().dateOfBirth || editMode()) {
-                  <div class="date-card-wrapper">
-                    <app-date-card
-                      formControlName="dateOfBirth"
-                      [presentation]="'date'"
-                      [preferWheel]="true"
-                      [icon]="'assets/icons/birthday.svg'"
-                      [label]="'create_pet_profile_birthday_text'"
-                      [displayAge]="true" />
-                  </div>
-                }
-
-                @if (petAccountInformationForm.getRawValue().dateOfAdoption || editMode()) {
-                  <div class="date-card-wrapper">
-                    <app-date-card
-                      formControlName="dateOfAdoption"
-                      [presentation]="'date'"
-                      [preferWheel]="true"
-                      [icon]="'assets/icons/adoption.svg'"
-                      [label]="'create_pet_profile_adoption_day_text'" />
-                  </div>
-                }
-              </div>
-            </section>
-          }
-
-          @if (!editMode()) {
-            <ion-button
-              class="ion-margin-top"
-              color="danger"
-              fill="outline"
-              expand="block"
-              size="large"
-              appConfirm
-              [confirmMessage]="
-                'delete_account_confirmation_message' | translate: { petName: petAccountInformationForm.value.name }
-              "
-              (confirmed)="deleteProfile()">
-              {{ 'pet_profile_delete_button' | translate }}
-            </ion-button>
-          }
-        </div>
-      </form>
-    }
-  }
+            </div>
+            <div class="bg-primary rounded-primary p-3 grid gap-2 items-center justify-items-center">
+              <svg-icon src="assets/icons/vaccination.svg" />
+              <p class="text-sm leading-[1] text-center truncate max-w-full">
+                {{ 'pet_profile_vaccination' | translate }}
+              </p>
+            </div>
+            <div class="bg-primary rounded-primary p-3 grid gap-2 items-center justify-items-center">
+              <svg-icon src="assets/icons/parasite-treatment.svg" />
+              <p class="text-sm leading-[1] text-center truncate max-w-full">
+                {{ 'pet_profile_parasite_treatment' | translate }}
+              </p>
+            </div>
+            <div class="bg-primary rounded-primary p-3 grid gap-2 items-center justify-items-center">
+              <svg-icon src="assets/icons/notes.svg" />
+              <p class="text-sm leading-[1] text-center truncate max-w-full">
+                {{ 'pet_profile_notes' | translate }}
+              </p>
+            </div>
+            <div class="bg-primary rounded-primary p-3 grid gap-2 items-center justify-items-center">
+              <svg-icon src="assets/icons/co-owners.svg" />
+              <p class="text-sm leading-[1] text-center truncate max-w-full">
+                {{ 'pet_profile_co_owners' | translate }}
+              </p>
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>
 </ion-content>
 
 <ng-template #loading>
-  <div class="profile-wrapper ion-margin-bottom">
-    <section class="main-info">
-      <ion-skeleton-text [animated]="true" class="skeleton--pet-profile-image" />
+  <ion-skeleton-text [animated]="true" class="rounded-[32px] h-[250px] sm:h-[300px]" />
 
-      <div class="info">
-        <div class="profile-info">
-          <ion-skeleton-text [animated]="true" class="skeleton--pet-info-h1" />
-          <ion-skeleton-text [animated]="true" class="skeleton--p" />
-        </div>
-      </div>
-    </section>
+  <ion-skeleton-text [animated]="true" class="w-full h-33.5 rounded-primary mt-3" />
 
-    <section class="appearance">
-      <ion-skeleton-text [animated]="true" class="skeleton--h1" />
-      <div class="distinct-element">
-        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
-        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
-      </div>
-
-      <div class="distinct-element">
-        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
-        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
-      </div>
-
-      <div class="distinct-element">
-        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
-        <ion-skeleton-text [animated]="true" class="skeleton--appearance-p" />
-      </div>
-    </section>
-
-    <section>
-      <ion-skeleton-text [animated]="true" class="skeleton--h1" />
-
-      <div class="dates">
-        <div class="date-card-wrapper">
-          <ion-skeleton-text [animated]="true" class="skeleton--date-card" />
-        </div>
-        <div class="date-card-wrapper">
-          <ion-skeleton-text [animated]="true" class="skeleton--date-card" />
-        </div>
-      </div>
-    </section>
+  <div class="grid grid-cols-3 gap-2 mt-3">
+    <ion-skeleton-text [animated]="true" class="w-full h-20.5 rounded-primary" />
+    <ion-skeleton-text [animated]="true" class="w-full h-20.5 rounded-primary" />
+    <ion-skeleton-text [animated]="true" class="w-full h-20.5 rounded-primary" />
+    <ion-skeleton-text [animated]="true" class="w-full h-20.5 rounded-primary" />
+    <ion-skeleton-text [animated]="true" class="w-full h-20.5 rounded-primary" />
   </div>
 </ng-template>

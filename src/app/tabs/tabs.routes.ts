@@ -1,13 +1,11 @@
 import { Routes } from '@angular/router';
 import { I18nResolver } from '@core/i18n/i18n.resolver';
-import { accountProviders } from '@tabs/account/account.providers';
-import { petProviders } from '@tabs/pet/pet.providers';
-import { TabsPage } from './tabs.page';
+import { LayoutComponent } from './layout.component';
 
 export const routes: Routes = [
   {
-    path: 'tabs',
-    component: TabsPage,
+    path: '',
+    component: LayoutComponent,
     children: [
       {
         path: 'account',
@@ -16,7 +14,6 @@ export const routes: Routes = [
         data: {
           i18nSourceName: 'account',
         },
-        providers: accountProviders,
       },
       {
         path: 'pet',
@@ -25,22 +22,21 @@ export const routes: Routes = [
         data: {
           i18nSourceName: 'pet',
         },
-        providers: petProviders,
       },
       {
-        path: 'shop',
-        loadComponent: () => import('./shop/shop.page').then(m => m.ShopPage),
+        path: 'map',
+        loadComponent: () => import('@tabs/map/map.page').then(m => m.MapPage),
         resolve: { i18n: I18nResolver },
         data: {
-          i18nSourceName: 'shop',
+          i18nSourceName: 'map',
         },
       },
       {
-        path: 'shelter',
-        loadComponent: () => import('./shelter/shelter.page').then(m => m.ShelterPage),
+        path: 'home',
+        loadComponent: () => import('@tabs/home/home.page').then(m => m.HomePage),
         resolve: { i18n: I18nResolver },
         data: {
-          i18nSourceName: 'shelter',
+          i18nSourceName: 'home',
         },
       },
       {
@@ -53,14 +49,14 @@ export const routes: Routes = [
       },
       {
         path: '',
-        redirectTo: '/tabs/account',
+        redirectTo: '/home',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/account',
+    redirectTo: '/home',
     pathMatch: 'full',
   },
 ];

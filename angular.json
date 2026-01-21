@@ -24,10 +24,7 @@
             "index": "src/index.html",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "allowedCommonJsDependencies": [
-              "localforage",
-              "validator"
-            ],
+            "allowedCommonJsDependencies": ["localforage", "validator"],
             "assets": [
               {
                 "glob": "**/*",
@@ -35,10 +32,7 @@
                 "output": "assets"
               }
             ],
-            "styles": [
-              "src/global.scss",
-              "src/theme/variables.scss"
-            ],
+            "styles": ["src/global.scss"],
             "scripts": [],
             "optimization": true,
             "extractLicenses": true,

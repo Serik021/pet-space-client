@@ -3,7 +3,7 @@
     <ion-title>
       <header>
         <div class="right-slot">
-          <ion-back-button [attr.default-href]="`/tabs/pet/pet-profile/${petProfileId}`" icon="chevron-back-outline" />
+          <ion-back-button [attr.default-href]="`/pet/pet-profile/${petProfileId}`" icon="chevron-back-outline" />
         </div>
         <div class="title-wrapper">
           <h4 class="ion-no-margin">{{ 'medical_events_title' | translate }}</h4>
@@ -12,7 +12,7 @@
           <svg-icon
             class="plus-circle-icon"
             src="assets/icons/plus-circle.svg"
-            routerLink="/tabs/pet/pet-profile/{{ petProfileId }}/medical-events/create" />
+            routerLink="/pet/pet-profile/{{ petProfileId }}/medical-events/create" />
         </div>
       </header>
     </ion-title>

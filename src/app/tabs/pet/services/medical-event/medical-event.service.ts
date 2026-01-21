@@ -6,7 +6,7 @@ import { MedicalEventDTO, MedicalEventPayload } from '@tabs/pet/models/medical-e
 import { MedicalEventNotification } from '@tabs/pet/models/medical-event/medical-event-notification';
 import { MedicalEventNotificationDTO } from '@tabs/pet/models/medical-event/medical-event-notification.model';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MedicalEventService {
   private mediaEventApiService = inject(MedicalEventApiService);
 

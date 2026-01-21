@@ -15,8 +15,9 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/register/register.page').then(m => m.RegisterPage),
   },
   {
-    path: 'validation-code',
-    loadComponent: () => import('./pages/validation-code/validation-code.page').then(m => m.ValidationCodePage),
+    path: 'register/success',
+    loadComponent: () =>
+      import('./pages/success-registration/success-registration.component').then(c => c.SuccessRegistrationComponent),
   },
   {
     path: 'forgot-password',
@@ -24,14 +25,10 @@ export const routes: Routes = [
       import('./pages/forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent),
   },
   {
-    path: 'forgot-password-verification',
+    path: 'update-password-success',
     loadComponent: () =>
-      import('./pages/forgot-password-verification/forgot-password-verification.component').then(
-        m => m.ForgotPasswordVerificationComponent
+      import('@auth/pages/update-password-success/update-password-success.component').then(
+        m => m.UpdatePasswordSuccessComponent
       ),
-  },
-  {
-    path: 'new-password',
-    loadComponent: () => import('./pages/new-password/new-password.component').then(m => m.NewPasswordComponent),
   },
 ];

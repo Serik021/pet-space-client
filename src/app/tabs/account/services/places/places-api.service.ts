@@ -10,7 +10,7 @@ import { ApiService } from '@core/services/api.service';
 import { Language } from '@core/i18n/language.enum';
 import { LoggerService } from '@core/logger/logger.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PlacesApiService {
   private apiService = inject(ApiService);
   private placesMapper = inject(PlacesMapper);

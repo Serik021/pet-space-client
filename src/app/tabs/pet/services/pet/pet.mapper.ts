@@ -6,7 +6,7 @@ import { Pet } from '@tabs/pet/models/pet/pet';
 import { PetType } from '@tabs/pet/models/pet/pet-type';
 import { LoggerService } from '@core/logger/logger.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PetMapper {
   private logger = inject(LoggerService);
 

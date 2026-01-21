@@ -10,7 +10,7 @@ import { VerificationType } from '@shared/enums/verification-type.enum';
 import { AuthApiService } from '@core/services/auth/auth-api.service';
 import { HttpCache } from '@core/cache/http-cache.decorator';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AuthService {
   private authApiService = inject(AuthApiService);
   private storageService = inject(StorageService);

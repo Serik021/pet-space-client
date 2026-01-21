@@ -1,43 +1,121 @@
-<app-stepper #stepper>
-  <app-step title="create_profile_photo_title">
-    <ng-template>
-      <div class="photo-container ion-margin-vertical" [formGroup]="photoForm">
-        <div class="circle circle-outer">
-          <div class="circle">
-            <app-photo
-              [formGroup]="photoForm"
-              [editMode]="true"
-              [isLoading]="imageLoading()"
-              (imageChange)="submitPhoto($event)"
-              [placeholder]="'assets/icons/user-profile.svg'" />
+<div class="py-4 px-5 min-h-full flex flex-col safe-area">
+  @if (stepper.currentStep() > 0) {
+    <header>
+      <div class="mb-6">
+        <app-back-button class="inline-block" (click)="stepper.back()" />
+      </div>
+    </header>
+  }
+
+  <app-stepper #stepper class="flex flex-1 flex-col">
+    <app-step title="create_profile_photo_title">
+      <ng-template>
+        <div class="flex flex-1 flex-col justify-between">
+          <ion-content [forceOverscroll]="false">
+            <div class="h-full flex flex-col">
+              <p class="text-primary-accent text-sm leading-5 mb-6">{{ 'create_profile_step_1_title' | translate }}</p>
+              <div class="flex flex-1 justify-center items-center w-full" [formGroup]="photoForm">
+                <app-photo
+                  class="block max-w-[200px] max-h-[200px]"
+                  [formGroup]="photoForm"
+                  [editMode]="true"
+                  [isLoading]="imageLoading()"
+                  (imageChange)="submitPhoto($event)"
+                  [placeholder]="'assets/icons/camera.svg'" />
+              </div>
+            </div>
+          </ion-content>
+          <div class="mt-6">
+            <app-button class="block max-w-md mx-auto" (click)="stepper.nextStep()">
+              {{ 'create_profile_continue_btn' | translate }}
+            </app-button>
           </div>
         </div>
-      </div>
-      <div class="navigation-buttons">
-        <ion-button fill="outline" expand="block" size="large" (click)="stepper.nextStep()">
-          {{ 'create_profile_continue_btn' | translate }}
-        </ion-button>
-      </div>
-    </ng-template>
-  </app-step>
-  <app-step title="create_profile_contact_information_title">
-    <ng-template>
-      <app-contact-information [formGroup]="contactInformationForm" [editMode]="true" />
-      <div class="navigation-buttons">
-        <ion-button fill="outline" expand="block" size="large" (click)="nextStep(contactInformationForm)">
-          {{ 'create_profile_continue_btn' | translate }}
-        </ion-button>
-      </div>
-    </ng-template>
-  </app-step>
-  <app-step title="create_profile_location_title">
-    <ng-template>
-      <app-location [formGroup]="locationForm" [editMode]="true" />
-      <div class="navigation-buttons">
-        <ion-button fill="outline" expand="block" size="large" (click)="createProfile(locationForm)">
-          {{ 'create_profile_create_profile_btn' | translate }}
-        </ion-button>
-      </div>
-    </ng-template>
-  </app-step>
-</app-stepper>
+      </ng-template>
+    </app-step>
+    <app-step title="create_profile_personal_info_title">
+      <ng-template>
+        <div class="flex flex-1 flex-col justify-between">
+          <ion-content [forceOverscroll]="false">
+            <div class="h-full flex flex-col">
+              <p class="text-primary-accent text-sm leading-5 mb-6">{{ 'create_profile_step_2_title' | translate }}</p>
+              <form class="flex-1 w-full" [formGroup]="contactInformationForm">
+                <app-input
+                  class="block mb-3"
+                  type="text"
+                  [label]="'profile_first_name_label' | translate"
+                  formControlName="firstName"
+                  [customErrors]="validationMessages.firstName">
+                  <div #start ngProjectAs="start" class="flex items-center">
+                    <svg-icon class="text-secondary" src="assets/icons/user.svg"></svg-icon>
+                    <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+                  </div>
+                </app-input>
+                <app-input
+                  class="block mb-3"
+                  type="text"
+                  [label]="'profile_last_name_label' | translate"
+                  formControlName="lastName"
+                  [customErrors]="validationMessages.lastName">
+                  <div #start ngProjectAs="start" class="flex items-center">
+                    <svg-icon class="text-secondary" src="assets/icons/user.svg"></svg-icon>
+                    <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+                  </div>
+                </app-input>
+
+                <app-input
+                  class="block mb-3 cursor-pointer"
+                  type="text"
+                  [label]="'profile_birthday_label' | translate"
+                  [enableBackdrop]="true"
+                  formControlName="dateOfBirth"
+                  [customErrors]="validationMessages.dateOfBirth"
+                  (click)="openDateOfBirthSelector()">
+                  <div #start ngProjectAs="start" class="flex items-center">
+                    <svg-icon class="text-secondary" src="assets/icons/calendar.svg"></svg-icon>
+                    <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+                  </div>
+                </app-input>
+
+                <div [formGroup]="contactInformationForm.controls.address">
+                  <app-input
+                    class="block mb-3 cursor-pointer"
+                    type="text"
+                    [label]="'profile_country_label' | translate"
+                    [enableBackdrop]="true"
+                    formControlName="country"
+                    [customErrors]="validationMessages.country"
+                    (click)="openCountryAutocomplete()">
+                    <div #start ngProjectAs="start" class="flex items-center">
+                      <svg-icon class="text-secondary" src="assets/icons/location.svg"></svg-icon>
+                      <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+                    </div>
+                  </app-input>
+
+                  <app-input
+                    class="block mb-3 cursor-pointer"
+                    type="text"
+                    [label]="'profile_city_label' | translate"
+                    [enableBackdrop]="true"
+                    formControlName="city"
+                    [customErrors]="validationMessages.city"
+                    (click)="openCityAutocomplete()">
+                    <div #start ngProjectAs="start" class="flex items-center">
+                      <svg-icon class="text-secondary" src="assets/icons/location.svg"></svg-icon>
+                      <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+                    </div>
+                  </app-input>
+                </div>
+              </form>
+            </div>
+          </ion-content>
+          <div class="mt-6">
+            <app-button class="block max-w-md mx-auto" (click)="createProfile()">
+              {{ 'create_profile_create_profile_btn' | translate }}
+            </app-button>
+          </div>
+        </div>
+      </ng-template>
+    </app-step>
+  </app-stepper>
+</div>

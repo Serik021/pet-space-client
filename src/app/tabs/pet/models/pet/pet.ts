@@ -1,5 +1,5 @@
 import { IsDateString, IsEnum, IsIn, IsNumber, IsOptional, IsString } from 'class-validator';
-import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types';
 import { PetDTO, PetGender } from '@tabs/pet/models/pet/pet.model';
 
 export class Pet {

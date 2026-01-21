@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { Platform } from '@ionic/angular';
 import { BehaviorSubject } from 'rxjs';
 import { take } from 'rxjs/operators';
+import { Capacitor } from '@capacitor/core';
 import { Device } from '@capacitor/device';
 import {
   ActionPerformed,
@@ -14,12 +14,9 @@ import { PushNotificationApiService } from '@core/services/push-notification/pus
 import { SubscriptionDeviceType } from '@shared/enums/subscription-device-type';
 // import { LocalNotifications } from '@capacitor/local-notifications';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class PushNotificationService {
   private pushNotificationApiService = inject(PushNotificationApiService);
-  private platform = inject(Platform);
   // private localNotifications = inject(LocalNotifications);
 
   public deviceToken = new BehaviorSubject<string | null>(null);
@@ -29,8 +26,8 @@ export class PushNotificationService {
     if (this.isInitialized) return;
     this.isInitialized = true;
 
-    if (!this.platform.is('hybrid')) {
-      // [Notifications] Skipped: not running on a device
+    if (!Capacitor.isNativePlatform()) {
+      // [Notifications] Skipped: not a native platform
       return;
     }
 

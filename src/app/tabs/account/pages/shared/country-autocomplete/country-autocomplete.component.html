@@ -1,38 +1,32 @@
+<app-searchbar [debounce]="500" [preventBlur]="true" (closeEvent)="dismiss()" (inputEvent)="handleInput($event)" />
+
 <ion-content>
-  <div class="searchbar">
-    <ion-searchbar
-      [placeholder]="'autocomplete_search_placeholder' | translate"
-      showClearButton="never"
-      debounce="500"
-      (ionFocus)="disablePreventBlur = false"
-      (ionInput)="handleInput($event)"
-      (ionBlur)="preventBlur($event)" />
-    <div class="icon-wrapper" (click)="dismiss()">
-      <ion-icon name="close-outline" />
+  @let countries = countries$ | async;
+
+  @if (loading()) {
+    <div class="p-4 mt-4 flex justify-center">
+      <ion-spinner name="dots" />
     </div>
-  </div>
-
-  <ion-list>
-    @if (countries$ | async; as countries) {
-      @for (country of countries; track country.id) {
-        <ion-item (click)="dismiss(country)">
-          <ion-avatar slot="start">
-            <svg-icon src="assets/icons/world-map.svg" class="default" />
-          </ion-avatar>
-          <ion-label>
-            <h2>{{ country.name }}</h2>
-
+  } @else {
+    @if (countries) {
+      <div class="p-4 grid gap-3">
+        @for (country of countries; track country.id) {
+          <div
+            class="bg-primary rounded-full font-normal"
+            [ngClass]="{
+              'p-4': country.name === country.fullName,
+              'py-2 px-4': country.name !== country.fullName,
+            }"
+            (click)="dismiss(country)">
+            <div class="text-primary text-base">{{ country.name }}</div>
             @if (country.name !== country.fullName) {
-              <p class="text--sub">{{ country.fullName }}</p>
+              <div class="text-primary-accent text-xs">{{ country.fullName }}</div>
             }
-          </ion-label>
-        </ion-item>
-      } @empty {
-        <div class="empty">
-          <svg-icon src="assets/icons/open-box.svg" class="default" />
-          <div>{{ 'autocomplete_no_results_placeholder' | translate }}</div>
-        </div>
-      }
+          </div>
+        } @empty {
+          <div class="text-lg text-center mt-4">{{ 'no_results_placeholder' | translate }}</div>
+        }
+      </div>
     }
-  </ion-list>
+  }
 </ion-content>

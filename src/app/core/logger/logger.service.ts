@@ -4,7 +4,7 @@ import { LogLevel, LoggerTransport } from '@core/logger/logger.type';
 import { environment } from '@environment';
 import { ConsoleLoggerTransport } from '@core/logger/transports/console-logger-transport';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LoggerService {
   private readonly transports: LoggerTransport[] = [];
 

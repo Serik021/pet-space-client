@@ -1,0 +1,49 @@
+<div class="bg-primary py-4 px-5">
+  <div class="w-[80px] h-[80px] mx-auto mb-6 relative">
+    <!-- Outer circle -->
+    <div
+      class="relative w-[80px] h-[80px] rounded-full border-[4px] border-red-300 box-content bg-primary
+        [animation:animateErrorIcon_0.5s_forwards]">
+      <!-- before replacement -->
+      <div
+        class="absolute w-[26px] h-[80px] top-[-17px] left-[5px] rounded-[40px_0_0_40px] origin-[60px_60px]
+          rotate-[-45deg] bg-primary"></div>
+
+      <!-- after replacement -->
+      <div
+        class="absolute w-[60px] h-[120px] top-[-11px] left-[30px] rounded-[0_120px_120px_0] origin-[0_60px]
+          rotate-[-45deg] bg-primary [animation:rotatePlaceholder_4.25s_ease-in]"></div>
+
+      <!-- X wrapper -->
+      <div class="relative z-[2]">
+        <!-- X Left -->
+        <div
+          class="absolute h-[5px] bg-red-300 rounded-[2px] z-[2] rotate-[-135deg]
+            [animation:animateXLeft_0.75s_0.1s_forwards]"></div>
+
+        <!-- X Right -->
+        <div
+          class="absolute h-[5px] bg-red-300 rounded-[2px] z-[2] rotate-[135deg]
+            [animation:animateXRight_0.75s_0.2s_forwards]"></div>
+      </div>
+
+      <!-- Error placeholder circle -->
+      <div
+        class="absolute top-[-4px] left-[-4px] w-[80px] h-[80px] rounded-full border-[4px] border-[#9a4848] box-content
+          z-[2]"></div>
+
+      <!-- Fix line -->
+      <div class="absolute w-[5px] h-[90px] left-[28px] top-[8px] rotate-[-45deg] z-[1] bg-primary"></div>
+    </div>
+  </div>
+
+  @for (message of messages; track message) {
+    <p class="text-center m-0">
+      @if (message.isNotTranslationKey) {
+        {{ message.key }}
+      } @else {
+        {{ message.key | translate }}
+      }
+    </p>
+  }
+</div>

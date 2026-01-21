@@ -1,0 +1,33 @@
+<div class="relative bg-primary rounded-full">
+  @if (isLoading()) {
+    <ion-skeleton-text [animated]="true" />
+  } @else {
+    <div class="flex justify-center items-center w-full h-full" [formGroup]="formGroup()">
+      @if (profileImage()) {
+        <div class="w-full h-full aspect-square overflow-hidden rounded-full">
+          <ion-img class="w-full h-full object-cover" [src]="profileImage()" alt="profile-image" />
+        </div>
+      } @else {
+        <div class="w-full h-full aspect-square flex justify-center items-center">
+          <svg-icon
+            class="w-[50px] h-[50px] object-cover flex justify-center items-center"
+            [src]="placeholder()"
+            appUploadImage
+            (selectedImage)="onImageChange($event)" />
+        </div>
+      }
+    </div>
+
+    @if (profileImage()) {
+      <div
+        class="absolute bg-white/60 text-[#697177] backdrop-blur-[2px] z-[2] bottom-[5%] right-[5%] w-[50px] h-[50px]
+          rounded-full box-content flex items-center justify-center p-[2px]">
+        <svg-icon
+          class="w-[75%] h-[75%]"
+          src="assets/icons/camera.svg"
+          appUploadImage
+          (selectedImage)="onImageChange($event)" />
+      </div>
+    }
+  }
+</div>

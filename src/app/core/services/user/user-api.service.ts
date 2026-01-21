@@ -8,7 +8,7 @@ import { User } from '@tabs/account/models/user';
 import { ApiService } from '@core/services/api.service';
 import { LoggerService } from '@core/logger/logger.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserApiService {
   private apiService = inject(ApiService);
   private userMapper = inject(UserMapper);

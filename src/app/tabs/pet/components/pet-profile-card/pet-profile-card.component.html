@@ -1,25 +1,53 @@
-<div class="profile-card">
-  <div class="content">
-    <div class="profile-info">
-      <h1 class="profile-name">{{ petProfile().name }}</h1>
-      <p class="profile-details">
-        {{ petTypesMapper.get(petProfile().petType) ?? '' | translate }} | {{ petProfile().breed }}
-      </p>
-    </div>
-
+<div class="bg-primary text-primary grid grid-cols-1 sm:grid-cols-[1fr_2fr] rounded-primary overflow-hidden">
+  <div class="relative w-full max-w-full h-[240px] overflow-hidden flex justify-center items-center">
     @switch (imageRequestState()) {
       @case (RequestState.Success) {
-        <ion-img [src]="petProfileImage()" [alt]="petProfile().name" class="profile-image" />
+        <ion-img [src]="petProfileImage()" [alt]="petProfile().name" class="w-full h-full object-cover" />
       }
+
       @case (RequestState.Loading) {
-        <ion-skeleton-text [animated]="true" class="skeleton--profile-image" />
+        <ion-skeleton-text [animated]="true" class="w-full h-full" />
       }
+
       @default {
-        <svg-icon src="assets/icons/pet-placeholder.svg" class="profile-image" />
+        <svg-icon
+          class="w-full h-full object-cover flex justify-center items-center p-5 max-w-80 max-h-50"
+          [src]="petTypesMapper.get(petProfile()!.petType)?.icon ?? 'assets/icons/pet-placeholder.svg'" />
       }
     }
   </div>
-  <div class="circle-big"></div>
-  <div class="circle-medium"></div>
-  <div class="circle-small"></div>
+  <div class="grid gap-1.5 p-2">
+    <div class="grid grid-cols-[auto_1fr] gap-1.5">
+      <div class="bg-surface rounded-primary px-4 py-2 flex flex-col justify-center">
+        <div>{{ petProfile()?.name }}</div>
+        <div class="text-primary-alt text-xs">{{ 'pet_name_label' | translate }}</div>
+      </div>
+      <div class="bg-surface rounded-primary px-2.5 py-2 flex flex-col justify-center">
+        <div class="whitespace-nowrap">{{ (petProfile()?.dateOfBirth | timeAgo) || '-' }}</div>
+        <div class="text-primary-alt text-xs">{{ 'pet_age_label' | translate }}</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-[1fr_auto] gap-1.5">
+      <div class="bg-surface rounded-primary px-2.5 py-2 flex flex-col justify-center">
+        <div>{{ petProfile().breed }}</div>
+        <div class="text-primary-alt text-xs">{{ 'pet_breed_label' | translate }}</div>
+      </div>
+      <div class="bg-surface rounded-primary px-4 flex items-center justify-center">
+        @switch (petProfile().gender) {
+          @case ('Male') {
+            <svg-icon src="assets/icons/gender-male.svg" />
+          }
+
+          @case ('Female') {
+            <svg-icon src="assets/icons/gender-female.svg" />
+          }
+
+          @default {
+            -
+          }
+        }
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,177 +1,182 @@
-<app-stepper [backNavigationLink]="'/tabs/pet'">
-  <app-step title="create_pet_profile_step_breed">
-    <ng-template>
-      <div class="pet-info-wrapper" [formGroup]="petInformationForm">
-        @let petTypes = petTypes$ | async;
-        @let breeds = breeds$ | async;
-        @let genders = genders$ | async;
-        @let colors = colors$ | async;
+<app-header>
+  <div slot="start" class="w-5 h-5 flex justify-center items-center">
+    @if (stepper()?.currentStep() ?? 0 > 0) {
+      <svg-icon
+        src="assets/icons/arrow-left.svg"
+        slot="start"
+        class="text-primary cursor-pointer"
+        (click)="stepper()?.prevStep()" />
+    }
+  </div>
+  <div class="h-9 flex flex-col justify-center">
+    <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ 'create_pet_profile_title' | translate }}</h4>
+    <p class="text-primary-alt text-center text-xs">
+      @switch (this.stepper()?.currentStep()) {
+        @case (0) {
+          {{ 'create_pet_profile_type_label' | translate }}
+        }
 
-        @if (petTypes) {
-          <ion-select
-            formControlName="petType"
-            [customErrors]="validationMessages.petType"
-            [useHostContainer]="true"
-            [label]="'create_pet_profile_type_label' | translate"
-            (ionChange)="onPetTypeChange($event)">
-            @for (petType of petTypes; track petType.typeEnum) {
-              <ion-select-option [value]="petType.typeEnum">
-                {{ petTypesMapper.get(petType.typeEnum) ?? '' | translate }}
-              </ion-select-option>
+        @case (1) {
+          {{ 'create_pet_profile_information_label' | translate }}
+        }
+      }
+    </p>
+  </div>
+  <div slot="end" class="w-5 h-5 flex justify-center items-center">
+    <svg-icon
+      src="assets/icons/cross.svg"
+      slot="end"
+      class="text-primary cursor-pointer"
+      routerLink="/pet"
+      routerDirection="back" />
+  </div>
+</app-header>
+
+@let petTypes = petTypes$ | async;
+
+<ion-content [forceOverscroll]="false">
+  @if (stepper()?.currentStep() === 0) {
+    <ion-refresher class="!h-20" slot="fixed" (ionRefresh)="handlePetTypesRefresh($event)">
+      <ion-refresher-content refreshingSpinner="dots" pullingIcon="dots" />
+    </ion-refresher>
+  }
+
+  <div class="px-4 py-5 max-w-[678px] mx-auto min-h-full flex flex-col">
+    <div class="flex flex-col flex-1">
+      <app-stepper [backNavigationLink]="'/pet'" class="flex flex-1 flex-col">
+        <app-step>
+          <ng-template>
+            <div class="flex-1 max-w-md sm:max-w-2xl mx-auto w-full">
+              <p class="text-primary text-sm font-medium leading-5 mb-6">
+                {{ 'step' | translate }} 1: {{ 'create_pet_profile_step_1_label' | translate }}
+              </p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                @switch (requestState()) {
+                  @case (RequestState.Loading) {
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                    <ion-skeleton-text [animated]="true" class="w-full h-43 rounded-primary" />
+                  }
+
+                  @case (RequestState.Success) {
+                    @for (petType of petTypes; track petType.typeEnum) {
+                      <div
+                        class="bg-primary flex flex-col gap-2.5 justify-center items-center rounded-primary p-7 border"
+                        [ngClass]="{
+                          'text-primary-main border-primary': petType.typeEnum === selectedPetType?.typeEnum,
+                          'text-primary-accent border-transparent': petType.typeEnum !== selectedPetType?.typeEnum,
+                        }"
+                        (click)="selectPetType(petType)">
+                        <svg-icon
+                          class="max-h-20"
+                          [src]="petTypesMapper.get(petType.typeEnum)?.icon ?? 'assets/icons/pet-placeholder.svg'" />
+                        <span class="text-center">
+                          {{ petTypesMapper.get(petType.typeEnum)?.label ?? '' | translate }}
+                        </span>
+                      </div>
+                    }
+                  }
+                }
+              </div>
+            </div>
+
+            @if (selectedPetType) {
+              <app-button class="sticky bottom-9" (click)="stepper()?.nextStep()">
+                {{ 'create_pet_profile_continue_btn' | translate }}
+              </app-button>
+              <div class="h-4"></div>
             }
-          </ion-select>
-        } @else {
-          <ion-skeleton-text [animated]="true" class="skeleton--select" />
-        }
+          </ng-template>
+        </app-step>
 
-        @if (Utils.isValueDefined(petInformationForm.getRawValue().petType)) {
-          @if (breeds) {
-            <ion-select
-              formControlName="breed"
-              [customErrors]="validationMessages.petBreed"
-              [useHostContainer]="true"
-              [label]="'create_pet_profile_breed_label' | translate">
-              @for (breed of breeds; track breed) {
-                <ion-select-option [value]="breed">{{ breed }}</ion-select-option>
-              }
-            </ion-select>
-          } @else {
-            <ion-skeleton-text [animated]="true" class="skeleton--select" />
-          }
+        <app-step>
+          <ng-template>
+            <div class="max-w-md sm:max-w-2xl flex flex-1 flex-col mx-auto w-full">
+              <p class="text-primary text-sm font-medium leading-5 mb-6">
+                {{ 'step' | translate }} 2: {{ 'create_pet_profile_step_2_label' | translate }}
+              </p>
 
-          @if (genders) {
-            <ion-select
-              formControlName="gender"
-              [customErrors]="validationMessages.petGender"
-              [useHostContainer]="true"
-              [label]="'create_pet_profile_gender_label' | translate">
-              @for (gender of genders; track gender) {
-                <ion-select-option [value]="gender">{{ gender }}</ion-select-option>
-              }
-            </ion-select>
-          } @else {
-            <ion-skeleton-text [animated]="true" class="skeleton--select" />
-          }
+              <form class="flex-1 w-full mb-10" [formGroup]="petInformationForm">
+                <div class="mx-auto mb-6 w-[200px] h-[200px]">
+                  <app-photo
+                    [formGroup]="petInformationForm"
+                    [editMode]="true"
+                    (imageChange)="petImageChange($event)"
+                    [placeholder]="'assets/icons/camera.svg'" />
+                </div>
 
-          @if (colors) {
-            <ion-select
-              formControlName="color"
-              [useHostContainer]="true"
-              [label]="'create_pet_profile_color_label' | translate">
-              @for (color of colors; track color) {
-                <ion-select-option [value]="color">{{ color }}</ion-select-option>
-              }
-            </ion-select>
-          } @else {
-            <ion-skeleton-text [animated]="true" class="skeleton--select" />
-          }
-        }
-      </div>
-      <div class="navigation-buttons">
-        <ion-button fill="outline" expand="block" size="large" (click)="nextStep(petInformationForm)">
-          {{ 'create_pet_profile_continue_btn' | translate }}
-        </ion-button>
-      </div>
-    </ng-template>
-  </app-step>
-  <app-step title="create_pet_profile_step_name">
-    <ng-template>
-      <div class="pet-info-wrapper" [formGroup]="petPhotoNameForm">
-        <div class="photo-container photo-container--md ion-margin-vertical">
-          <div class="circle circle-outer">
-            <div class="circle">
-              <app-photo
-                [formGroup]="petPhotoNameForm"
-                [editMode]="true"
-                (imageChange)="petImageChange($event)"
-                [placeholder]="'assets/icons/pet-placeholder.svg'" />
+                <app-input
+                  class="block mb-3"
+                  type="text"
+                  [label]="'pet_profile_name_label' | translate"
+                  [customErrors]="validationMessages.name"
+                  formControlName="name">
+                </app-input>
+
+                <app-input
+                  class="block mb-3"
+                  type="text"
+                  [label]="'create_pet_profile_breed_label' | translate"
+                  [enableBackdrop]="true"
+                  [customErrors]="validationMessages.petBreed"
+                  formControlName="breed"
+                  (click)="openBreedSelector()">
+                  <div #end ngProjectAs="end" class="pl-4 flex items-center">
+                    <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+                  </div>
+                </app-input>
+
+                <app-input
+                  class="block mb-3"
+                  type="text"
+                  [label]="'create_pet_profile_gender_label' | translate"
+                  [enableBackdrop]="true"
+                  [customErrors]="validationMessages.petGender"
+                  formControlName="gender"
+                  (click)="openGenderSelector()">
+                  <div #end ngProjectAs="end" class="pl-4 flex items-center">
+                    <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+                  </div>
+                </app-input>
+
+                <app-input
+                  class="block mb-3 cursor-pointer"
+                  type="text"
+                  [label]="'create_pet_profile_birthday_text' | translate"
+                  [enableBackdrop]="true"
+                  formControlName="dateOfBirth"
+                  (click)="openDateOfBirthSelector()">
+                  <div #end ngProjectAs="end" class="pl-4 flex items-center">
+                    <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+                  </div>
+                </app-input>
+
+                <app-input
+                  class="block mb-3"
+                  type="text"
+                  [label]="'create_pet_profile_weight_label' | translate"
+                  formControlName="weightInKg">
+                  <div #end ngProjectAs="end" class="pl-4 flex items-center">
+                    <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+                  </div>
+                </app-input>
+              </form>
+
+              <app-button class="sticky bottom-9 z-[11]" (click)="createPetProfile()">
+                {{ 'create_pet_profile_submit_btn' | translate }}
+              </app-button>
+
+              <div class="h-4"></div>
             </div>
-          </div>
-        </div>
-        <p>
-          <label for="petName">{{ 'create_pet_profile_input_label' | translate }}</label>
-        </p>
-        <app-input
-          id="petName"
-          type="text"
-          [label]="'pet_profile_name_label' | translate"
-          formControlName="name"
-          [customErrors]="validationMessages.name" />
-      </div>
-      <div class="navigation-buttons">
-        <ion-button fill="outline" expand="block" size="large" (click)="nextStep(petPhotoNameForm)">
-          {{ 'create_pet_profile_continue_btn' | translate }}
-        </ion-button>
-      </div>
-    </ng-template>
-  </app-step>
-  <app-step title="create_pet_profile_step_dates">
-    <ng-template>
-      <div class="pet-info-wrapper" [formGroup]="petDatesForm">
-        <div class="photo-container photo-container--sm ion-margin-vertical">
-          <div class="circle circle-outer">
-            <div class="circle">
-              <app-photo [formGroup]="petPhotoNameForm" [placeholder]="'assets/icons/pet-placeholder.svg'" />
-            </div>
-          </div>
-        </div>
-
-        <p class="text text--lg">{{ 'create_pet_profile_section_p' | translate }}</p>
-
-        <app-date-card
-          formControlName="dateOfBirth"
-          [presentation]="'date'"
-          [preferWheel]="true"
-          [icon]="'assets/icons/birthday.svg'"
-          [label]="'create_pet_profile_birthday_text'"
-          [displayAge]="true" />
-        <app-date-card
-          formControlName="dateOfAdoption"
-          [presentation]="'date'"
-          [preferWheel]="true"
-          [icon]="'assets/icons/adoption.svg'"
-          [label]="'create_pet_profile_adoption_day_text'" />
-      </div>
-      <div class="navigation-buttons">
-        <ion-button fill="outline" expand="block" size="large" (click)="nextStep(petDatesForm)">
-          {{ 'create_pet_profile_continue_btn' | translate }}
-        </ion-button>
-      </div>
-    </ng-template>
-  </app-step>
-  <app-step title="create_pet_profile_step_weight">
-    <ng-template>
-      <div class="pet-info-wrapper" [formGroup]="petWeightForm">
-        <div class="photo-container photo-container--sm ion-margin-vertical">
-          <div class="circle circle-outer">
-            <div class="circle">
-              <app-photo [formGroup]="petPhotoNameForm" [placeholder]="'assets/icons/pet-placeholder.svg'" />
-            </div>
-          </div>
-        </div>
-        <p class="text--semibold">{{ 'create_pet_profile_weight_question' | translate }}</p>
-        <p class="text-p text--sub text--sm">{{ 'create_pet_profile_weight_p' | translate }}</p>
-
-        <app-range
-          formControlName="weightInKg"
-          [metricSystem]="currentMetricSystem"
-          [max]="petMaxWeightMapper.get(petInformationForm.getRawValue().petType) ?? 100"
-          [forceFocus]="true" />
-
-        <ion-segment [value]="currentMetricSystem" (ionChange)="changeMetricSystem($event)">
-          <ion-segment-button [value]="MetricSystem.Kg">
-            <ion-label>{{ 'kg_metric_abbr' | translate }}</ion-label>
-          </ion-segment-button>
-          <ion-segment-button [value]="MetricSystem.Lb">
-            <ion-label>{{ 'lb_metric_abbr' | translate }}</ion-label>
-          </ion-segment-button>
-        </ion-segment>
-      </div>
-      <div class="navigation-buttons">
-        <ion-button fill="outline" expand="block" size="large" (click)="createPetProfile()">
-          {{ 'create_pet_profile_submit_btn' | translate }}
-        </ion-button>
-      </div>
-    </ng-template>
-  </app-step>
-</app-stepper>
+          </ng-template>
+        </app-step>
+      </app-stepper>
+    </div>
+  </div>
+</ion-content>

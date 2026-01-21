@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class StorageService {
   private storage = inject(Storage);
 

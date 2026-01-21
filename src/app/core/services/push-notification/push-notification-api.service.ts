@@ -6,9 +6,7 @@ import { environment } from '@environment';
 import { PushNotificationDTO } from '@core/services/push-notification/push-notification-dto';
 import { LoggerService } from '@core/logger/logger.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class PushNotificationApiService {
   private apiService = inject(ApiService);
   private logger = inject(LoggerService);

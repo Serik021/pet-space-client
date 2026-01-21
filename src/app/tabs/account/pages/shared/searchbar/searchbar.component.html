@@ -1,0 +1,17 @@
+<div class="grid grid-cols-[1fr_auto] gap-2 p-4 pt-6">
+  <app-input
+    class="block"
+    type="text"
+    [label]="'autocomplete_search_placeholder' | translate"
+    (inputEvent)="handleInput($event)"
+    (blurEvent)="handleBlur($event)">
+    <div #start ngProjectAs="start" class="flex items-center">
+      <svg-icon class="text-primary-alt mr-3" src="assets/icons/search.svg"></svg-icon>
+    </div>
+  </app-input>
+  <button
+    class="text-primary-accent bg-primary w-[58px] h-[58px] p-7.25 flex justify-center items-center !rounded-full
+      cursor-pointer">
+    <svg-icon class="text-primary-alt" src="assets/icons/cross.svg" (click)="closeEvent.emit()" />
+  </button>
+</div>

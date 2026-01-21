@@ -12,7 +12,7 @@ import { VerificationType } from '@shared/enums/verification-type.enum';
 import { ApiService } from '@core/services/api.service';
 import { LoggerService } from '@core/logger/logger.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AuthApiService {
   private apiService = inject(ApiService);
   private unauthorizedService = inject(UnauthorizedService);

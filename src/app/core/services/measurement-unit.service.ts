@@ -3,7 +3,7 @@ import { MeasurementUnit, MeasurementUnitTitle } from '@shared/enums/measurement
 import { StorageService } from '@core/services/storage/storage.service';
 import { MEASUREMENT_UNIT } from '@core/services/storage/storage-keys';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MeasurementUnitService {
   private storageService = inject(StorageService);
 

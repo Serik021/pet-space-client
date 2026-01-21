@@ -1,69 +1,64 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>{{ 'pet_title' | translate }}</ion-title>
-  </ion-toolbar>
-  <div class="border"></div>
-</ion-header>
+<app-header>
+  <div slot="start" class="w-5 h-5 flex justify-center items-center"></div>
+  <div class="h-9 flex flex-col justify-center">
+    <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ 'pet_title' | translate }}</h4>
+  </div>
+  <div slot="end" class="w-5 h-5 flex justify-center items-center">
+    <svg-icon
+      src="assets/icons/paw-plus.svg"
+      slot="end"
+      class="text-primary cursor-pointer"
+      routerLink="create-profile" />
+  </div>
+</app-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content refreshingSpinner="dots" />
+<ion-content>
+  <ion-refresher class="!h-20" slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content refreshingSpinner="dots" pullingIcon="dots" />
   </ion-refresher>
 
-  @let petProfiles = petProfiles$ | async;
+  <div class="px-4 py-5 max-w-[678px] mx-auto min-h-full flex flex-col">
+    <div class="flex flex-col flex-1 nav-bar-safe">
+      @let petProfiles = petProfiles$ | async;
 
-  @switch (requestState()) {
-    @case (RequestState.Loading) {
-      <ng-container *ngTemplateOutlet="loading" />
-    }
-    @case (RequestState.Success) {
-      @if (petProfiles?.length) {
-        <div class="profiles-info">
-          <div class="active-profiles">
-            <h3>{{ 'pet_active_profiles' | translate }}</h3>
-            <span class="badge">{{ petProfiles?.length }}</span>
-          </div>
-          <svg-icon routerLink="create-profile" src="assets/icons/plus-circle.svg" class="add-pet-profile-button" />
-        </div>
+      @switch (requestState()) {
+        @case (RequestState.Loading) {
+          <ng-container *ngTemplateOutlet="loading" />
+        }
 
-        <app-carousel>
-          @for (petProfile of petProfiles; track petProfile.id) {
-            <app-carousel-slide>
-              <ng-template>
+        @case (RequestState.Success) {
+          @if (petProfiles?.length) {
+            <div class="grid gap-3">
+              @for (petProfile of petProfiles; track petProfile.id) {
                 <app-pet-profile-card [petProfile]="petProfile" [routerLink]="['pet-profile', petProfile.id]" />
-              </ng-template>
-            </app-carousel-slide>
+              }
+            </div>
+          } @else {
+            <ng-container *ngTemplateOutlet="emptyTemplate" />
           }
-        </app-carousel>
-      } @else {
-        <ng-container *ngTemplateOutlet="emptyTemplate" />
+        }
       }
-    }
-  }
+    </div>
+  </div>
 </ion-content>
 
+<app-nav-bar />
+
 <ng-template #emptyTemplate>
-  <div class="content">
+  <div class="flex flex-1 flex-col justify-center">
     <div>
-      <svg-icon src="assets/images/no-pet-profiles.svg" class="add-pet-profile-button" />
+      <svg-icon
+        src="assets/images/no-pet-profiles.svg"
+        class="flex justify-center items-center add-pet-profile-button" />
 
-      <div class="text-message">
-        <h2>{{ 'pet_no_profiles_title' | translate }}</h2>
-        <p>{{ 'pet_no_profiles_description' | translate }}</p>
-      </div>
+      <p class="text-center">{{ 'pet_no_profiles_description' | translate }}</p>
     </div>
-
-    <ion-button type="button" color="primary" expand="block" routerLink="create-profile">
-      {{ 'pet_add_profile_button' | translate }}
-    </ion-button>
   </div>
 </ng-template>
 
 <ng-template #loading>
-  <div class="profiles-info">
-    <ion-skeleton-text [animated]="true" class="skeleton--h3" />
-    <ion-skeleton-text [animated]="true" class="skeleton--add-profile" />
+  <div class="grid gap-3">
+    <ion-skeleton-text [animated]="true" class="w-full h-93.5 sm:h-40 rounded-primary" />
+    <ion-skeleton-text [animated]="true" class="w-full h-93.5 sm:h-40 rounded-primary" />
   </div>
-  <ion-skeleton-text [animated]="true" class="skeleton--carousel" />
-  <ion-skeleton-text [animated]="true" class="skeleton--indicators" />
 </ng-template>

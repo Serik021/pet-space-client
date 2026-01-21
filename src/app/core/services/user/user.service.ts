@@ -8,7 +8,7 @@ import { HttpCache } from '@core/cache/http-cache.decorator';
 import { UserApiService } from '@core/services/user/user-api.service';
 import { UserCacheHandler } from '@core/services/user/user-cache.handler';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserService {
   private userApiService = inject(UserApiService);
   private authService = inject(AuthService);

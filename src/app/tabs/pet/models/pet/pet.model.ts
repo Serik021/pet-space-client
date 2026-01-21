@@ -1,4 +1,4 @@
-import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types';
 
 export interface PetPayload {
   name: string;

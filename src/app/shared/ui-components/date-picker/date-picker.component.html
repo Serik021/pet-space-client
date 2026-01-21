@@ -1,0 +1,117 @@
+<div class="bg-primary p-2 rounded-[24px] max-w-[345px] select-none mx-auto">
+  <div class="flex justify-between items-center my-2 min-[330px]:px-4 px-2 font-medium">
+    <button
+      class="cursor-pointer text-lg text-primary w-8 h-8 pl-3 flex justify-start items-center"
+      [ngClass]="{ 'opacity-50 pointer-events-none': !canGoBack() }"
+      type="button"
+      (click)="prev()">
+      <svg-icon src="assets/icons/arrow-left.svg" />
+    </button>
+
+    @switch (viewMode) {
+      @case (ViewMode.Date) {
+        <div class="cursor-pointer text-center font-medium" (click)="changeView(ViewMode.Year)">
+          <div class="text-base leading-5">{{ months[currentDate.getMonth()] | titlecase }}</div>
+          <div class="text-xs leading-3 text-primary-alt">{{ currentDate.getFullYear() }}</div>
+        </div>
+      }
+
+      @case (ViewMode.Month) {
+        <div class="cursor-pointer font-semibold" (click)="changeView(ViewMode.Date)">
+          {{ currentDate.getFullYear() }}
+        </div>
+      }
+
+      @case (ViewMode.Year) {
+        <div class="cursor-pointer font-semibold" (click)="changeView(ViewMode.Date)">
+          {{ years[0] }} - {{ years[years.length - 1] }}
+        </div>
+      }
+    }
+
+    <button
+      class="cursor-pointer text-lg text-primary w-8 h-8 pr-3 flex justify-end items-center"
+      [ngClass]="{ 'opacity-50 pointer-events-none': !canGoNext() }"
+      type="button"
+      (click)="next()">
+      <svg-icon src="assets/icons/arrow-right.svg" />
+    </button>
+  </div>
+
+  @switch (viewMode) {
+    @case (ViewMode.Year) {
+      <div class="grid grid-cols-[repeat(3,_1fr)] text-center text-secondary">
+        @for (year of years; track year) {
+          <div
+            class="py-2 cursor-pointer rounded transition-colors duration-200"
+            [ngClass]="{
+              'bg-secondary text-white': year === getSelectedDate()?.getFullYear(),
+              'opacity-50 pointer-events-none': isYearDisabled(year),
+            }"
+            (click)="selectYear(year)">
+            {{ year }}
+          </div>
+        }
+      </div>
+    }
+
+    @case (ViewMode.Month) {
+      <div class="grid grid-cols-[repeat(3,_1fr)] text-center">
+        @for (month of months; track month; let i = $index) {
+          <div
+            class="py-2 cursor-pointer rounded transition-colors duration-200"
+            [ngClass]="{
+              'bg-secondary text-white':
+                i === getSelectedDate()?.getMonth() && currentDate.getFullYear() === getSelectedDate()?.getFullYear(),
+              'opacity-50 pointer-events-none': isMonthDisabled(i),
+            }"
+            (click)="selectMonth(i)">
+            {{ month }}
+          </div>
+        }
+      </div>
+    }
+
+    @case (ViewMode.Date) {
+      <div class="grid grid-cols-[repeat(7,_1fr)] text-center text-xs py-2 mb-1 text-primary-alt">
+        @for (d of weekDays; track d) {
+          <span>{{ d | titlecase }}</span>
+        }
+      </div>
+      <div class="grid grid-cols-[repeat(7,_1fr)] text-center mb-2">
+        @for (week of daysMatrix; track $index) {
+          @for (day of week; track $index) {
+            <div
+              class="flex flex-col items-center cursor-pointer"
+              [class.py-1]="!calendarEvents().length"
+              (click)="handleDateSelect(day)">
+              <div
+                class="text-sm max-w-7 h-7 w-full flex items-center justify-center rounded-lg transition-colors
+                  duration-200"
+                [ngClass]="{
+                  'bg-secondary text-white': (day && isSelected(day)) || (day && isInRange(day)),
+                  'pointer-events-none': !day,
+                  'opacity-50 pointer-events-none': isDateDisabled(day),
+                }"
+                [class.empty]="!day"
+                [class.selected]="day && isSelected(day)"
+                [class.in-range]="day && isInRange(day)">
+                {{ day?.getDate() }}
+              </div>
+
+              @if (day && calendarEvents().length) {
+                <div class="flex justify-center gap-1 mt-1 mb-1.5 h-1.5 pb-2.5">
+                  @for (event of calendarEvents(); track $index) {
+                    @if (sameDay(day, event.eventDate)) {
+                      <div class="w-0 h-0 border-3 rounded-full {{ eventColors[event.medicalEventType] }}"></div>
+                    }
+                  }
+                </div>
+              }
+            </div>
+          }
+        }
+      </div>
+    }
+  }
+</div>

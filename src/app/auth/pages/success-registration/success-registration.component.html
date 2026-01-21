@@ -1,0 +1,25 @@
+<ion-content>
+  <div class="py-4 px-5 min-h-full flex flex-col">
+    <div class="flex flex-col flex-1">
+      <div class="mb-6 flex justify-end safe-top">
+        <button
+          (click)="navigateToLoginPage()"
+          class="text-primary-accent bg-black/5 dark:bg-white/5 w-[36px] h-[36px] flex justify-center items-center
+            rounded-full cursor-pointer">
+          <svg-icon src="assets/icons/cross.svg" />
+        </button>
+      </div>
+      <h2 class="text-lg text-primary leading-6 mb-6">{{ 'register_success_title' | translate }}</h2>
+      <p class="test-md text-primary-accent mb-6 sm:mb-16">{{ 'register_success_p' | translate }}</p>
+
+      <div class="flex justify-center mb-4">
+        <svg-icon src="assets/images/success-register.svg"></svg-icon>
+      </div>
+    </div>
+    <div class="safe-bottom">
+      <app-button class="block max-w-md mx-auto" (clickEvent)="navigateToLoginPage()">
+        {{ 'register_success_btn' | translate }}
+      </app-button>
+    </div>
+  </div>
+</ion-content>

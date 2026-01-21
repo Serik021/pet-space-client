@@ -5,7 +5,7 @@ import { environment } from '@environment';
 import { ApiService } from '@core/services/api.service';
 import { LoggerService } from '@core/logger/logger.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ImageApiService {
   private apiService = inject(ApiService);
   private logger = inject(LoggerService);

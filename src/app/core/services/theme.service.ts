@@ -5,7 +5,7 @@ import { StorageService } from '@core/services/storage/storage.service';
 import { THEME } from '@core/services/storage/storage-keys';
 import { PlatformService } from '@core/services/platform.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ThemeService {
   private platformService = inject(PlatformService);
   private storageService = inject(StorageService);

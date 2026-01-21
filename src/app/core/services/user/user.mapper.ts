@@ -4,7 +4,7 @@ import { mapErrorListToString } from '@shared/helpers/class-validator';
 import { User } from '@tabs/account/models/user';
 import { UserProfile } from '@tabs/account/models/user-profile.model';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserMapper {
   public mapResponse(response: UserProfile): User {
     if (!response) {

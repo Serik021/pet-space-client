@@ -6,7 +6,7 @@ import { Country } from '@tabs/account/models/country';
 import { LoggerService } from '@core/logger/logger.service';
 import { City } from '@tabs/account/models/city';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PlacesMapper {
   private logger = inject(LoggerService);
 

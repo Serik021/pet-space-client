@@ -5,16 +5,16 @@ import { Pet } from '@tabs/pet/models/pet/pet';
 import { ImageService } from '@core/services/images/image.service';
 import { RequestState } from '@shared/enums/request-state';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { PetTypeMapper } from '@tabs/pet/models/pet/pet-types.enum';
+import { PetTypeMapper } from '@tabs/pet/models/pet/pet-types';
 import { TranslateModule } from '@ngx-translate/core';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
+import { TimeAgoPipe } from '@tabs/pet/pipes/time-ago.pipe';
 
 @Component({
   selector: 'app-pet-profile-card',
   templateUrl: './pet-profile-card.component.html',
-  styleUrls: ['./pet-profile-card.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IonImg, IonSkeletonText, SvgIconComponent, TranslateModule],
+  imports: [IonImg, IonSkeletonText, SvgIconComponent, TranslateModule, TimeAgoPipe],
 })
 export class PetProfileCardComponent implements OnInit, OnDestroy {
   private imageService = inject(ImageService);

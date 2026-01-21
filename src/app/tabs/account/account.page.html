@@ -1,65 +1,40 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>
-      <header>
-        <div class="right-slot"></div>
-        <div class="title-wrapper">
-          <h4 class="ion-no-margin">{{ 'account_title' | translate }}</h4>
-        </div>
-        <div class="left-slot"></div>
-      </header>
-    </ion-title>
-  </ion-toolbar>
-  <div class="border"></div>
-</ion-header>
-<ion-content [fullscreen]="true" class="ion-padding">
-  <div class="content">
-    <ion-img src="assets/images/rb_1661.png" />
-    <div class="bottom-container">
-      <div class="settings-list-wrapper">
-        <div class="settings-option" routerLink="/tabs/account/profile">
-          <ion-img src="assets/icons/user-information.png" alt="user-information" />
-          <div>
-            <p class="text text--semibold">{{ 'settings_account_title' | translate }}</p>
-            <p class="text text--sm">{{ 'settings_account_sub_title' | translate }}</p>
-          </div>
-        </div>
+<app-header>
+  <div slot="start" class="w-5 h-5 flex justify-center items-center"></div>
+  <div class="h-9 flex flex-col justify-center">
+    <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ 'account_title' | translate }}</h4>
+  </div>
+  <div slot="end" class="w-5 h-5 flex justify-center items-center"></div>
+</app-header>
 
-        <div class="border"></div>
+<ion-content [fullscreen]="true">
+  <div class="px-4 py-3 max-w-[678px] mx-auto grid space-y-6 nav-bar-safe">
+    <app-list [label]="'account_title' | translate">
+      <app-list-option routerLink="/account/profile">
+        {{ 'settings_account_title' | translate }}
+      </app-list-option>
+      <app-list-option-base (click)="presentLanguageOptions()">
+        <span class="font-normal text-base leading-5">{{ 'settings_language_title' | translate }}</span>
+        <span class="font-normal text-base leading-5 text-primary-accent">{{ selectedLanguage() | translate }}</span>
+      </app-list-option-base>
+      <app-list-option-base (click)="presentThemeOptions()">
+        <span class="font-normal text-base leading-5">{{ 'settings_theme_title' | translate }}</span>
+        <span class="font-normal text-base leading-5 text-primary-accent">{{ selectedTheme() | translate }}</span>
+      </app-list-option-base>
+      <app-list-option-base (click)="presentMeasurementUnitOptions()">
+        <span class="font-normal text-base leading-5">{{ 'settings_measurement_title' | translate }}</span>
+        <span class="font-normal text-base leading-5 text-primary-accent">
+          {{ selectedMeasurementUnit() | translate }}
+        </span>
+      </app-list-option-base>
+    </app-list>
 
-        <div class="settings-option" (click)="presentLanguageOptions()">
-          <svg-icon src="assets/icons/language.svg" />
-          <div>
-            <p class="text text--semibold">{{ 'settings_language_title' | translate }}</p>
-            <p class="text text--sm">{{ selectedLanguage() | translate }}</p>
-          </div>
-        </div>
-
-        <div class="border"></div>
-
-        <div class="settings-option" (click)="presentThemeOptions()">
-          <svg-icon src="assets/icons/theme-mode.svg" />
-          <div>
-            <p class="text text--semibold">{{ 'settings_theme_title' | translate }}</p>
-            <p class="text text--sm">{{ selectedTheme() | translate }}</p>
-          </div>
-        </div>
-
-        <div class="border"></div>
-
-        <div class="settings-option" (click)="presentMeasurementUnitOptions()">
-          <svg-icon src="assets/icons/measure.svg" />
-          <div>
-            <p class="text text--semibold">{{ 'settings_measurement_title' | translate }}</p>
-            <p class="text text--sm">{{ selectedMeasurementUnit() | translate }}</p>
-          </div>
-        </div>
-      </div>
-
-      <ion-button fill="outline" expand="block" color="danger" (click)="logout()">
-        <ion-icon slot="start" name="exit-outline" />
-        {{ 'settings_logout_button' | translate }}
-      </ion-button>
-    </div>
+    <app-list class="block mt-2">
+      <app-list-option-base (click)="logout()">
+        <span class="text-danger font-normal text-base leading-5">{{ 'settings_logout_button' | translate }}</span>
+        <svg-icon class="text-danger" src="assets/icons/exit.svg" />
+      </app-list-option-base>
+    </app-list>
   </div>
 </ion-content>
+
+<app-nav-bar />

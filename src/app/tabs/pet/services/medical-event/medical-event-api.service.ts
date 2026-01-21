@@ -10,7 +10,7 @@ import { LoggerService } from '@core/logger/logger.service';
 import { MedicalEventNotification } from '@tabs/pet/models/medical-event/medical-event-notification';
 import { MedicalEventNotificationDTO } from '@tabs/pet/models/medical-event/medical-event-notification.model';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MedicalEventApiService {
   private apiService = inject(ApiService);
   private medicalEventMapper = inject(MedicalEventMapper);

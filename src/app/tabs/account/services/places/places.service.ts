@@ -7,7 +7,7 @@ import { Country } from '@tabs/account/models/country';
 import { City } from '@tabs/account/models/city';
 import { PlacesApiService } from '@tabs/account/services/places/places-api.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PlacesService {
   private placesApiService = inject(PlacesApiService);
   private i18nService = inject(I18nService);

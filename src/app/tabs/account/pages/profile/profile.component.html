@@ -1,48 +1,47 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>
-      <header>
-        <div class="right-slot">
-          <ion-back-button default-href="/tabs/account" icon="chevron-back-outline" />
-        </div>
-        <div class="title-wrapper">
-          <h4 class="ion-no-margin">{{ 'profile_title' | translate }}</h4>
-        </div>
-        @if (!isLoading()) {
-          <div class="left-slot">
-            @if (!editMode()) {
-              <ion-icon name="create-outline" (click)="enableEditMode()" />
-            } @else {
-              <ion-icon name="checkmark-outline" (click)="updateUserProfile()" />
-            }
-          </div>
-        }
-      </header>
-    </ion-title>
-  </ion-toolbar>
-  <div class="border"></div>
-</ion-header>
+<!--<ion-header>-->
+<!--  <ion-toolbar>-->
+<!--    <ion-title>-->
+<!--      <header>-->
+<!--        <div class="right-slot">-->
+<!--          <ion-back-button default-href="/account" icon="chevron-back-outline" />-->
+<!--        </div>-->
+<!--        <div class="title-wrapper">-->
+<!--          <h4 class="ion-no-margin">{{ 'profile_title' | translate }}</h4>-->
+<!--        </div>-->
+<!--        @if (!isLoading()) {-->
+<!--          <div class="left-slot">-->
+<!--            @if (!editMode()) {-->
+<!--              <ion-icon name="create-outline" (click)="enableEditMode()" />-->
+<!--            } @else {-->
+<!--              <ion-icon name="checkmark-outline" (click)="updateUserProfile()" />-->
+<!--            }-->
+<!--          </div>-->
+<!--        }-->
+<!--      </header>-->
+<!--    </ion-title>-->
+<!--  </ion-toolbar>-->
+<!--</ion-header>-->
 <ion-content class="ion-padding">
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content refreshingSpinner="dots" />
+    <ion-refresher-content refreshingSpinner="dots" pullingIcon="dots" />
   </ion-refresher>
 
-  <form [formGroup]="accountInformationForm">
-    <div class="block profile-wrapper ion-margin-bottom">
-      <app-photo
-        [formGroup]="accountInformationForm"
-        [editMode]="editMode()"
-        [isLoading]="isImageLoading()"
-        [placeholder]="'assets/icons/user-profile.svg'"
-        (imageChange)="submitPhoto($event)" />
-    </div>
+  <!--  <form [formGroup]="accountInformationForm">-->
+  <!--    <div class="block profile-wrapper ion-margin-bottom">-->
+  <!--      <app-photo-->
+  <!--        [formGroup]="accountInformationForm"-->
+  <!--        [editMode]="editMode()"-->
+  <!--        [isLoading]="isImageLoading()"-->
+  <!--        [placeholder]="'assets/icons/user-profile.svg'"-->
+  <!--        (imageChange)="submitPhoto($event)" />-->
+  <!--    </div>-->
 
-    <app-contact-information
-      [formGroup]="accountInformationForm"
-      [editMode]="editMode()"
-      [isLoading]="isLoading()"
-      class="margin-bottom" />
+  <!--    <app-contact-information-->
+  <!--      [formGroup]="accountInformationForm"-->
+  <!--      [editMode]="editMode()"-->
+  <!--      [isLoading]="isLoading()"-->
+  <!--      class="margin-bottom" />-->
 
-    <app-location [formGroup]="accountInformationForm" [editMode]="editMode()" [isLoading]="isLoading()" />
-  </form>
+  <!--    <app-location [formGroup]="accountInformationForm" [editMode]="editMode()" [isLoading]="isLoading()" />-->
+  <!--  </form>-->
 </ion-content>

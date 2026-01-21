@@ -4,7 +4,7 @@ import { ToastOptions } from '@ionic/core/dist/types/components/toast/toast-inte
 import { addIcons } from 'ionicons';
 import { checkmarkDoneCircleOutline, closeCircleOutline } from 'ionicons/icons';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AlertService {
   private toastController = inject(ToastController);
 

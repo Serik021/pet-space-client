@@ -1,17 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
-
 import { AbstractControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  IonButton,
-  IonContent,
-  IonIcon,
-  IonText,
-  LoadingController,
-  NavController,
-  ViewDidLeave,
-} from '@ionic/angular/standalone';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { SlicePipe, UpperCasePipe } from '@angular/common';
+import { IonContent, LoadingController, NavController, ViewDidLeave } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { logoApple, logoGoogle } from 'ionicons/icons';
 import { finalize, Subscription, switchMap } from 'rxjs';
@@ -19,10 +12,8 @@ import { AuthService } from '@core/services/auth/auth.service';
 import { LoginPayload } from '@auth/models/auth.model';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
-import { VALIDATION_MESSAGES } from '@auth/pages/login/login-form';
-import { TogglePasswordComponent } from '@shared/components/toggle-password/toggle-password.component';
+import { VALIDATION_MESSAGES } from '@auth/shared/validation-messages';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
-import { InputComponent } from '@shared/components/input/input.component';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { EMAIL_TO_VERIFY_KEY } from '@core/services/storage/storage-keys';
 import { StorageService } from '@core/services/storage/storage.service';
@@ -30,24 +21,30 @@ import { LoginControls } from '@auth/pages/login/login.controls';
 import { UserService } from '@core/services/user/user.service';
 import { User } from '@tabs/account/models/user';
 import { PushNotificationService } from '@core/services/push-notification/push-notification.service';
+import { SvgIconComponent } from 'angular-svg-icon';
+import { ThemeService } from '@core/services/theme.service';
+import { InputComponent } from '@shared/ui-components/input/input.component';
+import { TogglePasswordComponent } from '@shared/ui-components/toggle-password/toggle-password.component';
+import { ButtonComponent } from '@shared/ui-components/button/button.component';
+import { I18nService } from '@core/i18n/i18n.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
-  styleUrls: ['./login.page.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FormsModule,
-    IonButton,
     IonContent,
-    IonIcon,
-    IonText,
     RouterLink,
     ReactiveFormsModule,
     TranslateModule,
     TogglePasswordComponent,
     InputComponent,
     ValidationErrorDirective,
+    SvgIconComponent,
+    ButtonComponent,
+    UpperCasePipe,
+    SlicePipe,
   ],
 })
 export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
@@ -57,10 +54,14 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   private storageService = inject(StorageService);
   private userService = inject(UserService);
   private pushNotificationService = inject(PushNotificationService);
+  private themeService = inject(ThemeService);
+  private i18nService = inject(I18nService);
 
   public loginForm!: FormGroup<LoginControls>;
   public validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
+  public darkMode = toSignal(this.themeService.darkMode$);
+  public languageTitle = this.i18nService.selectedLanguageTitle;
 
   constructor() {
     addIcons({ logoGoogle, logoApple });
@@ -124,8 +125,8 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
         .subscribe({
           next: (user: User) => {
             user.firstName
-              ? this.navController.navigateRoot(['/', 'tabs', 'pet'])
-              : this.navController.navigateRoot(['/', 'tabs', 'account', 'create-profile'], {
+              ? this.navController.navigateRoot(['/', 'home'])
+              : this.navController.navigateRoot(['/', 'account', 'create-profile'], {
                   state: { email: user.email },
                 });
 
@@ -134,7 +135,11 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
           error: (error: HttpErrorResponse) => {
             if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
               this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
-              this.navController.navigateForward(['/', 'auth', 'validation-code']);
+              this.navController.navigateRoot(['/', 'auth', 'register'], {
+                animated: true,
+                animationDirection: 'forward',
+                state: { step: 3 },
+              });
               return;
             }
 
@@ -145,6 +150,10 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
           },
         })
     );
+  }
+
+  public presentLanguageOptions(): void {
+    void this.i18nService.presentLanguageOptions();
   }
 
   public ngOnDestroy(): void {

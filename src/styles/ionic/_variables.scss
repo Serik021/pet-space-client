@@ -1,0 +1,16 @@
+/** Ionic CSS Variables **/
+:root, :root.dark {
+  --ion-color-primary: var(--color-primary-text);
+  --ion-text-color: var(--color-primary-text);
+  --ion-background-color: var(--color-surface);
+  --ion-font-family: var(--font-family-primary);
+  --ion-overlay-background-color: var(--color-surface);
+}
+
+:root {
+  --ion-item-background: rgba(0, 0, 0, .025);
+}
+
+:root.dark {
+  --ion-item-background: rgba(0, 0, 0, .05);
+}

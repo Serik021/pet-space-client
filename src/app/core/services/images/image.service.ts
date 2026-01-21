@@ -4,7 +4,7 @@ import { environment } from '@environment';
 import { HttpCache } from '@core/cache/http-cache.decorator';
 import { ImageApiService } from '@core/services/images/image-api.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ImageService {
   private imageApiService = inject(ImageApiService);
 

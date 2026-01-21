@@ -14,29 +14,13 @@
 @use '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@use '@ionic/angular/css/normalize.css';
 @use '@ionic/angular/css/structure.css';
-@use '@ionic/angular/css/typography.css';
-@use '@ionic/angular/css/display.css';
 
-/* Optional CSS utils that can be commented out */
-@use '@ionic/angular/css/padding.css';
-@use '@ionic/angular/css/float-elements.css';
-@use '@ionic/angular/css/text-alignment.css';
-@use '@ionic/angular/css/text-transformation.css';
-@use '@ionic/angular/css/flex-utils.css';
+@use "tailwindcss";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+@use 'styles/ionic';
+@use 'styles/tailwind';
 
-/* @use '@ionic/angular/css/palettes/dark.always.css'; */
-/* @use '@ionic/angular/css/palettes/dark.class.css'; */
-@use '@ionic/angular/css/palettes/dark.system.css';
-
-@use 'theme/general';
-@use 'theme/components';
-@use 'theme/custom';
+@use 'styles/general';
+@use 'styles/components';
+@use 'styles/custom';

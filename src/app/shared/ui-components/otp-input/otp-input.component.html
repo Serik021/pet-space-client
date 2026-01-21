@@ -1,0 +1,19 @@
+<div class="grid w-full [grid-template-columns:repeat(auto-fit,_minmax(0,_1fr))] gap-[3.5%]">
+  @for (_ of boxes; track $index; let i = $index) {
+    <input
+      #otpInput
+      type="text"
+      inputmode="numeric"
+      maxlength="1"
+      class="w-auto h-auto aspect-square rounded-[8px] bg-primary text-primary text-center text-2xl font-medium
+        border-[1px] outline-none"
+      [ngClass]="{
+        'border-transparent focus-within:border-primary': !(control?.touched && !control?.valid),
+        'border-danger': control?.touched && !control?.valid,
+      }"
+      (input)="onInput($event, i)"
+      (keydown)="onKeyDown($event, i)"
+      (paste)="onPaste($event)"
+      (blur)="runChangeDetection()" />
+  }
+</div>

@@ -1,0 +1,24 @@
+<app-searchbar [preventBlur]="true" (closeEvent)="dismiss()" (inputEvent)="handleInput($event)" />
+
+<ion-content>
+  @let breeds = filteredBreeds$ | async;
+
+  @if (breeds) {
+    <div class="p-4 grid gap-3">
+      @for (breed of breeds; track breed) {
+        <div
+          class="bg-primary rounded-full font-normal p-4 border"
+          [ngClass]="{ 'border-transparent': initialBreed() !== breed, 'border-primary': initialBreed() === breed }"
+          (click)="dismiss(breed)">
+          <div class="text-primary text-base">{{ breed }}</div>
+        </div>
+      } @empty {
+        <div class="text-lg text-center mt-4">{{ 'no_results_placeholder' | translate }}</div>
+      }
+    </div>
+  } @else {
+    <div class="p-4 mt-4 flex justify-center">
+      <ion-spinner name="dots" />
+    </div>
+  }
+</ion-content>

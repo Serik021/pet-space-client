@@ -1,0 +1,33 @@
+<ion-content>
+  @let genders = genders$() | async;
+
+  @if (genders) {
+    <div class="p-4 grid gap-3">
+      @for (gender of genders; track gender) {
+        <div
+          class="bg-primary rounded-full font-normal p-4 border"
+          [ngClass]="{ 'border-transparent': initialGender() !== gender, 'border-primary': initialGender() === gender }"
+          (click)="dismiss(gender)">
+          <div class="text-primary text-base flex items-center gap-3">
+            @switch (gender) {
+              @case ('Male') {
+                <svg-icon src="assets/icons/gender-male.svg"></svg-icon>
+              }
+              @case ('Female') {
+                <svg-icon src="assets/icons/gender-female.svg"></svg-icon>
+              }
+            }
+
+            <span>{{ petGenderMapper.get(gender) ?? '' | translate }}</span>
+          </div>
+        </div>
+      } @empty {
+        <div class="text-lg text-center mt-4">{{ 'no_results_placeholder' | translate }}</div>
+      }
+    </div>
+  } @else {
+    <div class="p-4 mt-4 flex justify-center">
+      <ion-spinner name="dots" />
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,78 @@
+//@tailwind base;
+//@tailwind components;
+//@tailwind utilities;
+
+@theme {
+  --color-danger: #a82f2f;
+  --color-primary: #DB91CC;
+  --color-secondary: #30595F;
+
+  --color-border-calendar-event-1: #ce3d5a;
+  --color-border-calendar-event-2: #735BF2;
+  --color-border-calendar-event-3: #0095FF;
+  --color-border-calendar-event-4: #00B383;
+  --color-border-calendar-event-5: #adaa19;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+//  h1 {
+//    @apply text-2xl font-bold;
+//  }
+//
+//  a {
+//    @apply text-blue-500 hover:underline;
+//  }
+
+  body {
+    @apply font-sans text-primary;
+  }
+}
+
+@layer utilities {
+  .bg-primary { background-color: var(--color-primary-bg); }
+  .bg-inverse { background-color: var(--color-bg-inverse); }
+
+  .text-primary { color: var(--color-primary-text); }
+  .text-primary-main { color: var(--color-primary); }
+  .text-inverse { color: var(--color-text-inverse); }
+  .text-primary-alt { color: var(--color-primary-text-alt); }
+  .text-primary-accent { color: var(--color-primary-text-accent); }
+  .text-secondary { color: var(--color-secondary-text); }
+  .text-link { color: var(--color-primary-text-accent); }
+
+  //.border-primary { border-color: var(--color-primary-border); }
+  //.focus-within\:border-primary:focus-within { border-color: var(--color-primary-border); }
+
+  .border-calendar-event-1 { border-color: var(--color-border-calendar-event-1); }
+  .border-calendar-event-2 { border-color: var(--color-border-calendar-event-2); }
+  .border-calendar-event-3 { border-color: var(--color-border-calendar-event-3); }
+  .border-calendar-event-4 { border-color: var(--color-border-calendar-event-4); }
+  .border-calendar-event-5 { border-color: var(--color-border-calendar-event-5); }
+
+  .bg-navbar { background-color: var(--color-bg-navbar); }
+  .bg-navbar-active { background-color: var(--color-bg-navbar-active); }
+  .nav-bar-border { border-color: var(--color-navbar-border); }
+  .nav-bar-text-active { color: var(--color-navbar-text-active); }
+
+  .safe-top {
+    padding-top: var(--ion-safe-area-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: var(--ion-safe-area-bottom);
+  }
+
+  .h-safe {
+    height: calc(100vh - var(--ion-safe-area-top) - var(--ion-safe-area-bottom));
+  }
+
+  .nav-bar-safe {
+    padding-bottom: calc(var(--nav-height) + 1.5rem);
+  }
+
+  .rounded-primary {
+    border-radius: 1.25rem;
+  }
+}

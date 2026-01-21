@@ -1,4 +1,4 @@
-import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types';
 import { API } from './environment.common';
 
 export const apiLinks = (baseUrl: string): API => ({
@@ -25,7 +25,6 @@ export const apiLinks = (baseUrl: string): API => ({
     petTypes: baseUrl + '/pet/types',
     petBreeds: (petType: PetTypes) => baseUrl + `/pet/${petType}/breeds`,
     petGenders: (petType: PetTypes) => baseUrl + `/pet/${petType}/genders`,
-    petColors: (petType: PetTypes) => baseUrl + `/pet/${petType}/colors`,
     myPets: baseUrl + '/pet/my-pets',
     replaceImage: (petProfileId: string) => baseUrl + `/pet/${petProfileId}/ReplaceImage`,
   },

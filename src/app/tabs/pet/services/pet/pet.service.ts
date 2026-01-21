@@ -5,12 +5,12 @@ import { environment } from '@environment';
 import { Pet } from '@tabs/pet/models/pet/pet';
 import { PetDTO, PetPayload } from '@tabs/pet/models/pet/pet.model';
 import { PetType } from '@tabs/pet/models/pet/pet-type';
-import { PetTypes } from '@tabs/pet/models/pet/pet-types.enum';
+import { PetTypes } from '@tabs/pet/models/pet/pet-types';
 import { HttpCache } from '@core/cache/http-cache.decorator';
 import { PetCacheHandler } from '@tabs/pet/services/pet/pet-cache.handler';
 import { PetApiService } from '@tabs/pet/services/pet/pet-api.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PetService {
   private petApiService = inject(PetApiService);
 
@@ -18,7 +18,6 @@ export class PetService {
   public static readonly TYPES_CACHE = 'pet-types';
   public static readonly BREEDS_CACHE = 'pet-breeds';
   public static readonly GENDERS_CACHE = 'pet-genders';
-  public static readonly COLORS_CACHE = 'pet-colors';
   public static readonly PROFILE_CACHE = 'pet-profile';
   public static readonly PROFILES_CACHE = 'pet-profiles';
 
@@ -71,10 +70,5 @@ export class PetService {
   @HttpCache.cache<string[]>(PetService.GENDERS_CACHE, (petType: PetTypes) => environment.pet.petGenders(petType))
   public getGenders(petType: PetTypes): Observable<string[]> {
     return this.petApiService.getGenders(petType);
-  }
-
-  @HttpCache.cache<string[]>(PetService.COLORS_CACHE, (petType: PetTypes) => environment.pet.petColors(petType))
-  public getColors(petType: PetTypes): Observable<string[]> {
-    return this.petApiService.getColors(petType);
   }
 }

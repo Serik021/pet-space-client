@@ -1,35 +1,32 @@
-import { Injectable, inject } from '@angular/core';
-import { ModalController } from '@ionic/angular/standalone';
-import { ERROR_MODAL_CONFIG, SUCCESS_MODAL_CONFIG, TranslationMessage } from '@shared/modals/modal.configs';
-import { Utils } from '@shared/helpers/utils';
+import { Injectable, inject, Type } from '@angular/core';
+import { ModalController, ModalOptions } from '@ionic/angular/standalone';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ModalService {
-  private modalController = inject(ModalController);
+  private modalCtrl = inject(ModalController);
 
-  private readonly MODAL_DISPLAY_TiME = 2500;
-
-  public async success(messages: TranslationMessage[], displayTime?: number): Promise<void> {
-    const modal = await this.modalController.create({
-      ...SUCCESS_MODAL_CONFIG,
-      componentProps: {
-        messages,
-      },
+  public async open<TComponent>(options: ModalOptions & { component: Type<TComponent> }): Promise<HTMLIonModalElement> {
+    const modal = await this.modalCtrl.create({
+      backdropDismiss: true,
+      showBackdrop: true,
+      initialBreakpoint: 1,
+      breakpoints: [0, 1],
+      ...options,
     });
 
     await modal.present();
-    void Utils.delay(displayTime ?? this.MODAL_DISPLAY_TiME, () => modal.dismiss());
+    return modal;
   }
 
-  public async error(messages: TranslationMessage[], displayTime?: number): Promise<void> {
-    const modal = await this.modalController.create({
-      ...ERROR_MODAL_CONFIG,
-      componentProps: {
-        messages,
-      },
-    });
+  public async close<TData>(data?: TData): Promise<boolean> {
+    return this.modalCtrl.dismiss(data);
+  }
 
-    await modal.present();
-    void Utils.delay(displayTime ?? this.MODAL_DISPLAY_TiME, () => modal.dismiss());
+  public async openAndWait<TComponent, TResult>(
+    options: ModalOptions & { component: Type<TComponent> }
+  ): Promise<TResult | undefined> {
+    const modal = await this.open(options);
+    const result = await modal.onWillDismiss<TResult>();
+    return result.data ?? undefined;
   }
 }

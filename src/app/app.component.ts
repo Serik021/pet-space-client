@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { bug } from 'ionicons/icons';
 import { Subscription } from 'rxjs';
 import { ThemeService } from '@core/services/theme.service';
 import { PlatformService } from '@core/services/platform.service';
@@ -17,16 +19,20 @@ export class AppComponent implements OnInit, OnDestroy {
   private subscription = new Subscription();
 
   public ngOnInit(): void {
+    addIcons({ bug });
     void this.handleThemeChange();
   }
 
+  // TODO: Move under service and then to environment initializer
   private async handleThemeChange(): Promise<void> {
-    const darkThemeClass = 'dark-mode';
+    const darkThemeClass = 'dark';
     const document = this.platformService.getDocument();
 
     this.subscription.add(
       this.themeService.darkMode$.subscribe(darkMode => {
-        darkMode ? document?.body.classList.add(darkThemeClass) : document?.body.classList.remove(darkThemeClass);
+        darkMode
+          ? document?.documentElement.classList.add(darkThemeClass)
+          : document?.documentElement.classList.remove(darkThemeClass);
       })
     );
   }

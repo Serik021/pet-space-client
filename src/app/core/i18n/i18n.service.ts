@@ -1,5 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal, inject } from '@angular/core';
+import { ActionSheetController } from '@ionic/angular/standalone';
+import { OverlayEventDetail } from '@ionic/core/dist/types/utils/overlays-interface';
 import { BehaviorSubject, EMPTY, Observable, of, zip } from 'rxjs';
 import { catchError, filter, mergeMap, tap } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,12 +13,17 @@ import { StorageService } from '@core/services/storage/storage.service';
 import { LANGUAGE } from '@core/services/storage/storage-keys';
 import { LocaleCode, LocaleCodes } from '@shared/enums/locale-code';
 
-@Injectable()
+interface LanguagePayload {
+  language: Language;
+}
+
+@Injectable({ providedIn: 'root' })
 export class I18nService {
   private http = inject(HttpClient);
   private logger = inject(LoggerService);
   private translateService = inject(TranslateService);
   private storageService = inject(StorageService);
+  private actionSheetCtrl = inject(ActionSheetController);
 
   private supportedLanguages: Language[] = [Language.en, Language.uk];
   private currentLanguageSubject = new BehaviorSubject<Language>(Language.en);
@@ -103,5 +110,33 @@ export class I18nService {
 
   public instant(key: string): string {
     return this.translateService.instant(key);
+  }
+
+  public async presentLanguageOptions(): Promise<void> {
+    const actionSheet = await this.actionSheetCtrl.create({
+      header: this.instant('settings_language_title'),
+      buttons: [
+        {
+          text: this.instant(LanguageTitle[Language.en]),
+          data: {
+            language: Language.en,
+          },
+        },
+        {
+          text: this.instant(LanguageTitle[Language.uk]),
+          data: {
+            language: Language.uk,
+          },
+        },
+      ],
+    });
+
+    await actionSheet.present();
+
+    void actionSheet.onDidDismiss().then(({ data }: OverlayEventDetail<LanguagePayload>) => {
+      if (data) {
+        this.use(data.language);
+      }
+    });
   }
 }
