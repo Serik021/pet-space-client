@@ -10,7 +10,7 @@ import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { TranslateHttpLoader } from '@core/i18n/translate-http-loader';
 import { Device } from '@capacitor/device';
 import { StorageService } from '@core/services/storage/storage.service';
-import { LANGUAGE } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { LocaleCode, LocaleCodes } from '@shared/enums/locale-code';
 
 interface LanguagePayload {
@@ -48,7 +48,7 @@ export class I18nService {
   }
 
   public async getDeviceLanguage(): Promise<Language> {
-    const selectedLanguage = await this.storageService.get<Language>(LANGUAGE);
+    const selectedLanguage = await this.storageService.get<Language>(StorageKeys.Language);
 
     if (!selectedLanguage) {
       const languageCodeResult = await Device.getLanguageCode();
@@ -100,7 +100,7 @@ export class I18nService {
   public use(language: Language): void {
     this.selectedLanguageTitle.set(LanguageTitle[language]);
     this.localCode.set(LocaleCodes[language]);
-    void this.storageService.set(LANGUAGE, language);
+    void this.storageService.set(StorageKeys.Language, language);
     this.currentLanguageSubject.next(language);
   }
 

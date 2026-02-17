@@ -44,5 +44,6 @@ export const apiLinks = (baseUrl: string): API => ({
   },
   pushNotifications: {
     subscribe: baseUrl + '/subscriptions',
+    unsubscribe: baseUrl + '/subscriptions',
   },
 });

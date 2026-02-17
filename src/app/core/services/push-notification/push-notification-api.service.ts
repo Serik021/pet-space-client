@@ -13,10 +13,19 @@ export class PushNotificationApiService {
 
   private static readonly NAMESPACE = '[PUSH NOTIFICATION API]';
 
-  public subscribeToPushNotification(pushNotificationDTO: PushNotificationDTO): Observable<void> {
+  public subscribeToPushNotifications(pushNotificationDTO: PushNotificationDTO): Observable<void> {
     return this.apiService
       .post<void>(environment.pushNotifications.subscribe, pushNotificationDTO)
       .pipe(catchError(error => this.handleError('Subscribe to push notifications', error)));
+  }
+
+  public unsubscribeFromPushNotifications(token: string): Observable<void> {
+    return this.apiService
+      .delete<void>(environment.pushNotifications.unsubscribe, {
+        body: `"${token}"`,
+        headers: { 'Content-Type': 'application/json' },
+      })
+      .pipe(catchError(error => this.handleError('Unsubscribe from push notifications', error)));
   }
 
   private handleError(message: string, error: Error): Observable<never> {

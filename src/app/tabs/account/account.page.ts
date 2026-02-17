@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ActionSheetController, IonContent, LoadingController } from '@ionic/angular/standalone';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ActionSheetController, IonContent, IonToggle, LoadingController } from '@ionic/angular/standalone';
 import { OverlayEventDetail } from '@ionic/core/dist/types/utils/overlays-interface';
+import type { ToggleChangeEventDetail } from '@ionic/core/components';
 import { addIcons } from 'ionicons';
 import { exitOutline } from 'ionicons/icons';
 import { finalize, Subscription } from 'rxjs';
@@ -18,6 +20,7 @@ import { ListOptionComponent } from '@shared/ui-components/list/list-option/list
 import { ListComponent } from '@shared/ui-components/list/list.component';
 import { ListOptionBaseComponent } from '@shared/ui-components/list/list-option-base/list-option-base.component';
 import { NavBarComponent } from '@shared/layout/nav-bar/nav-bar.component';
+import { PushNotificationService } from '@core/services/push-notification/push-notification.service';
 
 interface ThemePayload {
   theme: Theme;
@@ -42,23 +45,37 @@ interface MeasurementUnitPayload {
     ListComponent,
     ListOptionBaseComponent,
     NavBarComponent,
+    IonToggle,
+    ReactiveFormsModule,
   ],
 })
-export class AccountPage implements OnDestroy {
+export class AccountPage implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private loadingController = inject(LoadingController);
   private actionSheetCtrl = inject(ActionSheetController);
   private themeService = inject(ThemeService);
   private i18nService = inject(I18nService);
   private measurementUnitService = inject(MeasurementUnitService);
+  private pushNotificationService = inject(PushNotificationService);
 
   public selectedTheme = this.themeService.selectedThemeTitle;
   public selectedLanguage = this.i18nService.selectedLanguageTitle;
   public selectedMeasurementUnit = this.measurementUnitService.selectedMeasurementUnitTitle;
+  public notificationsEnabledControl = new FormControl(false);
   private subscription = new Subscription();
 
   constructor() {
     addIcons({ exitOutline });
+  }
+
+  public async ngOnInit(): Promise<void> {
+    await this.pushNotificationService.checkNotificationEnabledStatus();
+
+    this.subscription.add(
+      this.pushNotificationService.stateChange().subscribe(enabled => {
+        this.notificationsEnabledControl.setValue(enabled);
+      })
+    );
   }
 
   public async logout(): Promise<void> {
@@ -137,6 +154,26 @@ export class AccountPage implements OnDestroy {
         this.measurementUnitService.measurementUnit.set(data.measurementUnit);
       }
     });
+  }
+
+  public async togglePushNotificationState(event: CustomEvent<ToggleChangeEventDetail>): Promise<void> {
+    const shouldEnable = event.detail.checked;
+
+    if (shouldEnable) {
+      const result = await this.pushNotificationService.requestPushNotificationPermissions();
+
+      if (result.needsSettings) {
+        this.notificationsEnabledControl.setValue(false);
+        this.pushNotificationService.setPermissionState(false);
+        await this.pushNotificationService.showSettingsPrompt();
+      } else if (!result.success) {
+        this.notificationsEnabledControl.setValue(false);
+        this.pushNotificationService.setPermissionState(false);
+      }
+    } else {
+      this.notificationsEnabledControl.setValue(false);
+      this.pushNotificationService.setPermissionState(false);
+    }
   }
 
   public ngOnDestroy(): void {

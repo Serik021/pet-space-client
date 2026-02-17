@@ -9,7 +9,7 @@ import { SvgIconComponent } from 'angular-svg-icon';
 import { VALIDATION_MESSAGES } from '@auth/shared/validation-messages';
 import { FormUtils } from '@shared/form/form-utils';
 import { AuthService } from '@core/services/auth/auth.service';
-import { EMAIL_TO_VERIFY_KEY } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { StorageService } from '@core/services/storage/storage.service';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
@@ -114,7 +114,7 @@ export class ForgotPasswordComponent implements OnInit, OnDestroy {
           next: () => this.stepper()?.nextStep(),
           error: (error: HttpErrorResponse) => {
             if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
-              this.storageService.set(EMAIL_TO_VERIFY_KEY, email);
+              this.storageService.set(StorageKeys.EmailToVerify, email);
               this.navController.navigateRoot(['/', 'auth', 'register'], {
                 animated: true,
                 animationDirection: 'forward',

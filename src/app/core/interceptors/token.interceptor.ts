@@ -3,7 +3,7 @@ import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/c
 import { from, Observable } from 'rxjs';
 import { mergeMap } from 'rxjs/operators';
 import { StorageService } from '@core/services/storage/storage.service';
-import { AUTH_SESSION_KEY } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { AuthSession } from '@auth/models/auth-session';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class TokenInterceptor implements HttpInterceptor {
   private storageService = inject(StorageService);
 
   public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    return from(this.storageService.get<AuthSession>(AUTH_SESSION_KEY)).pipe(
+    return from(this.storageService.get<AuthSession>(StorageKeys.AuthSession)).pipe(
       mergeMap((session: AuthSession) => {
         let req = request;
 

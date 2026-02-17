@@ -1,20 +1,22 @@
 import { Injectable, inject } from '@angular/core';
 import { NavController } from '@ionic/angular/standalone';
 import { BehaviorSubject, catchError, finalize, from, Observable, switchMap, throwError } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { AuthSession } from '@auth/models/auth-session';
 import { LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailPayload } from '@auth/models/auth.model';
 import { StorageService } from '@core/services/storage/storage.service';
-import { AUTH_SESSION_KEY } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { VerificationType } from '@shared/enums/verification-type.enum';
 import { AuthApiService } from '@core/services/auth/auth-api.service';
 import { HttpCache } from '@core/cache/http-cache.decorator';
+import { PushNotificationService } from '@core/services/push-notification/push-notification.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private authApiService = inject(AuthApiService);
   private storageService = inject(StorageService);
   private navController = inject(NavController);
+  private pushNotificationService = inject(PushNotificationService);
 
   private authSessionSubject = new BehaviorSubject<AuthSession | null>(null);
   public isLoggedIn$ = this.authSessionSubject.pipe(map(session => !!session?.token));
@@ -25,8 +27,9 @@ export class AuthService {
   }
 
   public logout(): Observable<void> {
-    return from(this.storageService.get<AuthSession>(AUTH_SESSION_KEY)).pipe(
-      switchMap(session => this.authApiService.logout(session.refreshToken)),
+    return from(this.storageService.get<AuthSession>(StorageKeys.AuthSession)).pipe(
+      withLatestFrom(this.pushNotificationService.deviceToken$),
+      switchMap(([session, deviceToken]) => this.authApiService.logout(session.refreshToken, deviceToken)),
       finalize(() => this.setAuthState(null, true))
     );
   }
@@ -37,8 +40,8 @@ export class AuthService {
 
   public setAuthState(session: AuthSession | null, navigateToLoginPage = false): void {
     session
-      ? void this.storageService.set(AUTH_SESSION_KEY, session)
-      : void this.storageService.remove(AUTH_SESSION_KEY);
+      ? void this.storageService.set(StorageKeys.AuthSession, session)
+      : void this.storageService.remove(StorageKeys.AuthSession);
 
     this.authSessionSubject.next(session);
 
@@ -49,7 +52,7 @@ export class AuthService {
   }
 
   public refreshToken(): Observable<AuthSession> {
-    return from(this.storageService.get<AuthSession>(AUTH_SESSION_KEY)).pipe(
+    return from(this.storageService.get<AuthSession>(StorageKeys.AuthSession)).pipe(
       switchMap((session: AuthSession) => this.authApiService.refreshToken(session?.refreshToken)),
       tap((session: AuthSession) => this.setAuthState(session)),
       catchError(error => {

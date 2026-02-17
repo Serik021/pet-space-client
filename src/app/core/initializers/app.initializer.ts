@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
 import { AuthService } from '@core/services/auth/auth.service';
-import { AUTH_SESSION_KEY, MEASUREMENT_UNIT } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { LoggerService } from '@core/logger/logger.service';
 import { I18nService } from '@core/i18n/i18n.service';
 import { ThemeService } from '@core/services/theme.service';
@@ -24,7 +24,7 @@ export function appInitializer(
       .then(async () => {
         logger.info('Storage initialized: ', storage.driver);
 
-        const authState = await storage.get(AUTH_SESSION_KEY);
+        const authState = await storage.get(StorageKeys.AuthSession);
         authService.setAuthState(authState);
 
         const language = await i18nService.getDeviceLanguage();
@@ -33,7 +33,7 @@ export function appInitializer(
         const theme = await themeService.getTheme();
         themeService.setTheme(theme);
 
-        const measurementUnit = await storage.get(MEASUREMENT_UNIT);
+        const measurementUnit = await storage.get(StorageKeys.MeasurementUnit);
         measurementsUnitService.measurementUnit = signal(measurementUnit ?? MeasurementUnit.Kg);
       })
       .catch((error: Error) => logger.fatal('Storage initialization failed: ', error));

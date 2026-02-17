@@ -69,4 +69,5 @@ interface MedicalEventAPI {
 
 interface PushNotificationsAPI {
   subscribe: string;
+  unsubscribe: string;
 }

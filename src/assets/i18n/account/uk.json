@@ -39,5 +39,10 @@
   "create_profile_contact_information_title": "Особиста інформація",
   "create_profile_location_title": "Розташування",
   "create_profile_continue_btn": "Продовжити",
-  "create_profile_create_profile_btn": "Створити обліковий запис"
+  "create_profile_create_profile_btn": "Створити обліковий запис",
+  "settings:enable_notifications_prompt_title": "Увімкнути сповіщення",
+  "settings:enable_notifications_prompt_text": "Щоб отримувати сповіщення, увімкніть їх у налаштуваннях вашого пристрою.",
+  "settings:enable_notifications_prompt_cancel_btn": "Скасувати",
+  "settings:enable_notifications_prompt_open_settings_btn": "Відкрити налаштування",
+  "settings:push_notifications_label": "Push-повідомлення"
 }

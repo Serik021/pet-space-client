@@ -39,5 +39,10 @@
   "create_profile_contact_information_title": "Personal Information",
   "create_profile_location_title": "Location",
   "create_profile_continue_btn": "Continue",
-  "create_profile_create_profile_btn": "Create profile"
+  "create_profile_create_profile_btn": "Create profile",
+  "settings:enable_notifications_prompt_title": "Enable Notifications",
+  "settings:enable_notifications_prompt_text": "To receive notifications, please enable them in your device Settings.",
+  "settings:enable_notifications_prompt_cancel_btn": "Cancel",
+  "settings:enable_notifications_prompt_open_settings_btn": "Open Settings",
+  "settings:push_notifications_label": "Push Notifications"
 }

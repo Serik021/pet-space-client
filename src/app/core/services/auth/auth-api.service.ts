@@ -28,9 +28,9 @@ export class AuthApiService {
     );
   }
 
-  public logout(refreshToken: string): Observable<void> {
+  public logout(refreshToken: string, deviceToken?: string): Observable<void> {
     return this.apiService
-      .post<void>(environment.auth.revokeToken, { token: refreshToken })
+      .post<void>(environment.auth.revokeToken, { token: refreshToken, deviceToken })
       .pipe(catchError(error => this.handleError('Logout', error)));
   }
 

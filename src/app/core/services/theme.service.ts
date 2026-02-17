@@ -2,7 +2,7 @@ import { Injectable, signal, inject } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Theme, ThemeTitle } from '@shared/enums/theme.enum';
 import { StorageService } from '@core/services/storage/storage.service';
-import { THEME } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { PlatformService } from '@core/services/platform.service';
 
 @Injectable({ providedIn: 'root' })
@@ -32,7 +32,7 @@ export class ThemeService {
   }
 
   public setTheme(theme: Theme): void {
-    void this.storageService.set(THEME, theme);
+    void this.storageService.set(StorageKeys.Theme, theme);
 
     switch (theme) {
       case Theme.System:
@@ -54,6 +54,6 @@ export class ThemeService {
   }
 
   public async getTheme(): Promise<Theme> {
-    return (await this.storageService.get<Theme>(THEME)) ?? Theme.System;
+    return (await this.storageService.get<Theme>(StorageKeys.Theme)) ?? Theme.System;
   }
 }

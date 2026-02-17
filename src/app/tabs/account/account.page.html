@@ -26,6 +26,13 @@
           {{ selectedMeasurementUnit() | translate }}
         </span>
       </app-list-option-base>
+      <app-list-option-base>
+        <span class="font-normal text-base leading-5">{{ 'settings:push_notifications_label' | translate }}</span>
+        <ion-toggle
+          color="success"
+          [formControl]="notificationsEnabledControl"
+          (ionChange)="togglePushNotificationState($event)" />
+      </app-list-option-base>
     </app-list>
 
     <app-list class="block mt-2">

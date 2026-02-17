@@ -15,7 +15,7 @@ import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@auth/shared/validation-messages';
 import { ServerErrorType } from '@shared/enums/server-error.enum';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
-import { EMAIL_TO_VERIFY_KEY } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { StorageService } from '@core/services/storage/storage.service';
 import { LoginControls } from '@auth/pages/login/login.controls';
 import { UserService } from '@core/services/user/user.service';
@@ -130,11 +130,11 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
                   state: { email: user.email },
                 });
 
-            this.pushNotificationService.initPushNotifications();
+            this.pushNotificationService.requestPushNotificationPermissions();
           },
           error: (error: HttpErrorResponse) => {
             if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
-              this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
+              this.storageService.set(StorageKeys.EmailToVerify, payload.email);
               this.navController.navigateRoot(['/', 'auth', 'register'], {
                 animated: true,
                 animationDirection: 'forward',

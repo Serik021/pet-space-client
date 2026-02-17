@@ -13,7 +13,7 @@ import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@auth/shared/validation-messages';
 import { passwordMatchValidator } from '@shared/form/validators';
 import { StorageService } from '@core/services/storage/storage.service';
-import { EMAIL_TO_VERIFY_KEY } from '@core/services/storage/storage-keys';
+import { StorageKeys } from '@core/services/storage/storage-keys';
 import { DialogService } from '@core/services/dialog.service';
 import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import {
@@ -84,7 +84,7 @@ export class RegisterPage implements OnInit, OnDestroy {
     const step: number | undefined = nav?.extras?.state?.step;
     this.unfinishedRegistration = !!step;
 
-    const email = await this.storageService.get<string>(EMAIL_TO_VERIFY_KEY);
+    const email = await this.storageService.get<string>(StorageKeys.EmailToVerify);
 
     if (step) {
       if (email) {
@@ -132,7 +132,7 @@ export class RegisterPage implements OnInit, OnDestroy {
         .pipe(finalize(async () => await loading.dismiss()))
         .subscribe({
           next: () => {
-            void this.storageService.set(EMAIL_TO_VERIFY_KEY, payload.email);
+            void this.storageService.set(StorageKeys.EmailToVerify, payload.email);
             this.stepper()?.nextStep();
           },
           error: async (error: HttpErrorResponse) => {
@@ -169,7 +169,7 @@ export class RegisterPage implements OnInit, OnDestroy {
     await loading.present();
 
     const validationCodePayload: ValidationCodePayload = {
-      email: await this.storageService.get(EMAIL_TO_VERIFY_KEY),
+      email: await this.storageService.get(StorageKeys.EmailToVerify),
       code,
     };
 
@@ -179,7 +179,7 @@ export class RegisterPage implements OnInit, OnDestroy {
         .pipe(finalize(async () => await loading.dismiss()))
         .subscribe({
           next: async () => {
-            void this.storageService.remove(EMAIL_TO_VERIFY_KEY);
+            void this.storageService.remove(StorageKeys.EmailToVerify);
             void this.navController.navigateRoot(['/', 'auth', 'register', 'success'], {
               animated: true,
               animationDirection: 'forward',
@@ -197,7 +197,7 @@ export class RegisterPage implements OnInit, OnDestroy {
   }
 
   public async resendCode(): Promise<void> {
-    const email: string = await this.storageService.get(EMAIL_TO_VERIFY_KEY);
+    const email: string = await this.storageService.get(StorageKeys.EmailToVerify);
 
     const loading = await this.loadingController.create();
     await loading.present();

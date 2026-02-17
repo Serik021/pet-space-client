@@ -12,6 +12,8 @@ PODS:
     - Capacitor
   - CapacitorKeyboard (8.0.0):
     - Capacitor
+  - CapacitorNativeSettings (8.0.0):
+    - Capacitor
   - CapacitorPushNotifications (8.0.0):
     - Capacitor
   - CapacitorStatusBar (8.0.0):
@@ -25,6 +27,7 @@ DEPENDENCIES:
   - "CapacitorDevice (from `../../node_modules/@capacitor/device`)"
   - "CapacitorHaptics (from `../../node_modules/@capacitor/haptics`)"
   - "CapacitorKeyboard (from `../../node_modules/@capacitor/keyboard`)"
+  - CapacitorNativeSettings (from `../../node_modules/capacitor-native-settings`)
   - "CapacitorPushNotifications (from `../../node_modules/@capacitor/push-notifications`)"
   - "CapacitorStatusBar (from `../../node_modules/@capacitor/status-bar`)"
 
@@ -43,6 +46,8 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/haptics"
   CapacitorKeyboard:
     :path: "../../node_modules/@capacitor/keyboard"
+  CapacitorNativeSettings:
+    :path: "../../node_modules/capacitor-native-settings"
   CapacitorPushNotifications:
     :path: "../../node_modules/@capacitor/push-notifications"
   CapacitorStatusBar:
@@ -56,9 +61,10 @@ SPEC CHECKSUMS:
   CapacitorDevice: 56baac70d6493c42756676d521e99eea5cc83e71
   CapacitorHaptics: 7a77ce744c4b516b3ffd7f8c96d3de574d77b898
   CapacitorKeyboard: 0a2e7c0635ccf3db60abed14bd6f35147ce25942
+  CapacitorNativeSettings: 72809f6bb84b8649cced16b2423b3b67e6be05cd
   CapacitorPushNotifications: 49cd6c474cb03ee171494636693f6f06209469a0
   CapacitorStatusBar: c6fa2d404083e41d145ea56698707a6986d4428b
 
-PODFILE CHECKSUM: ea4bb484b3c4bbc131afbefb35681ee33260407f
+PODFILE CHECKSUM: 834cc13ee44df539c61576fbb44d614056a5a454
 
 COCOAPODS: 1.15.2

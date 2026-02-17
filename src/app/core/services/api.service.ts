@@ -23,12 +23,14 @@ interface RetryOptions {
 interface HttpOptions {
   params?: HttpParams;
   headers?: HttpHeaders;
+  body: any | null;
 }
 
 interface HttpRequestOptions {
   params?: HttpParams | Record<string, string | number | boolean | ReadonlyArray<string | number | boolean>>;
   headers?: Record<string, string>;
   responseType?: 'arraybuffer' | 'blob' | 'json' | 'text';
+  body?: any | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -104,11 +106,13 @@ export class ApiService {
         : buildQueryParams(options.params)
       : undefined;
     const headers = new HttpHeaders(options?.headers || {});
+    const body = options?.body || null;
 
     return {
       ...options,
       params,
       headers,
+      body,
     };
   }
 
