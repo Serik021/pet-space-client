@@ -1,0 +1,48 @@
+<ion-content [forceOverscroll]="false">
+  <div class="bg-surface flex flex-col h-full px-4 py-5">
+    <div class="flex-1 flex flex-col justify-center items-center rounded-xl mb-8 relative">
+      <div class="flex items-baseline justify-center mb-16">
+        <input
+          type="text"
+          [attr.inputmode]="'decimal'"
+          [attr.size]="currentWeight().toString().length + (hasDecimalSeparator() ? 1 : 0) || 1"
+          class="bg-transparent w-auto border-none text-primary text-center outline-none text-[96px] font-light
+            tracking-[-2px] leading-1 caret-transparent"
+          [value]="currentWeight()"
+          [min]="minWeight()"
+          [max]="maxWeight()"
+          [step]="step()"
+          (input)="onWeightInput($event)" />
+        <div class="text-3xl font-light ml-2 text-primary-accent">{{ selectedMeasurementUnitTitle() | translate }}</div>
+      </div>
+
+      <div
+        style="touch-action: none"
+        (touchstart)="onTouchStart($event)"
+        (touchmove)="onTouchMove($event)"
+        (touchend)="onTouchEnd($event)"
+        (mousedown)="onMouseDown($event)"
+        (mousemove)="onMouseMove($event)"
+        (mouseup)="onMouseUp()"
+        (mouseleave)="onMouseUp()">
+        <div class="w-full h-25 max-w-2xl relative">
+          <div class="w-1 h-25 absolute top-0 left-1/2 z-10 bg-red-600 rounded-md -translate-x-[1px]"></div>
+          <div
+            class="relative h-full transition-transform duration-100 ease-out will-change-transform"
+            #rulerContainer
+            [style.transform]="'translateX(' + rulerOffset() + 'px)'">
+            <div class="flex items-center h-25 w-max gap-3">
+              @for (tick of getTicks(); track tick) {
+                <div class="bg-inverse w-0.5 opacity-60" [style.height]="getTickHeight(tick)"></div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <app-button class="mb-4" (click)="onConfirm()">
+      {{ 'weight-picker:confirm_btn' | translate }}
+    </app-button>
+  </div>
+</ion-content>

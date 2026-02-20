@@ -87,7 +87,7 @@
             </div>
 
             @if (selectedPetType) {
-              <app-button class="sticky bottom-9" (click)="stepper()?.nextStep()">
+              <app-button class="sticky bottom-9" (click)="goToProfileCreation()">
                 {{ 'create_pet_profile_continue_btn' | translate }}
               </app-button>
               <div class="h-4"></div>
@@ -102,7 +102,7 @@
                 {{ 'step' | translate }} 2: {{ 'create_pet_profile_step_2_label' | translate }}
               </p>
 
-              <form class="flex-1 w-full mb-10" [formGroup]="petInformationForm">
+              <form class="flex-1 w-full" [formGroup]="petInformationForm">
                 <div class="mx-auto mb-6 w-[200px] h-[200px]">
                   <app-photo
                     [formGroup]="petInformationForm"
@@ -161,18 +161,18 @@
                   class="block mb-3"
                   type="text"
                   [label]="'create_pet_profile_weight_label' | translate"
-                  formControlName="weightInKg">
+                  [enableBackdrop]="true"
+                  formControlName="weightInKg"
+                  (click)="openWeightPicker()">
                   <div #end ngProjectAs="end" class="pl-4 flex items-center">
                     <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
                   </div>
                 </app-input>
               </form>
 
-              <app-button class="sticky bottom-9 z-[11]" (click)="createPetProfile()">
+              <app-button class="mb-4" (click)="createPetProfile()">
                 {{ 'create_pet_profile_submit_btn' | translate }}
               </app-button>
-
-              <div class="h-4"></div>
             </div>
           </ng-template>
         </app-step>

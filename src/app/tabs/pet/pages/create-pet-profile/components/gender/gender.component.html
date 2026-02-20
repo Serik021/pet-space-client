@@ -1,8 +1,8 @@
-<ion-content>
+<ion-content [forceOverscroll]="false">
   @let genders = genders$() | async;
 
   @if (genders) {
-    <div class="p-4 grid gap-3">
+    <div class="p-4 gap-3 h-full flex flex-col justify-center">
       @for (gender of genders; track gender) {
         <div
           class="bg-primary rounded-full font-normal p-4 border"
@@ -13,6 +13,7 @@
               @case ('Male') {
                 <svg-icon src="assets/icons/gender-male.svg"></svg-icon>
               }
+
               @case ('Female') {
                 <svg-icon src="assets/icons/gender-female.svg"></svg-icon>
               }

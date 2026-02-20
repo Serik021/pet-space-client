@@ -53,10 +53,23 @@ export const PetGenderMapper = new Map<PetGender, string>([
   ['Unknown', 'pet_gender_unknown'],
 ]);
 
-export const PetMaxWeightMapper = new Map<PetTypes, number>([
-  [PetTypes.Dog, 81.2],
-  [PetTypes.Cat, 22.9],
-  [PetTypes.Rabbit, 11.2],
-  [PetTypes.Horse, 1800],
-  [PetTypes.Bird, 18.7],
+export const PetWeightMapper = new Map<PetTypes, { maxWeight: number; step: number }>([
+  [PetTypes.Dog, { maxWeight: 82, step: 0.5 }],
+  [PetTypes.Cat, { maxWeight: 12, step: 0.1 }],
+  [PetTypes.Rabbit, { maxWeight: 8, step: 0.1 }],
+  [PetTypes.GuineaPig, { maxWeight: 2, step: 0.05 }],
+  [PetTypes.Hamster, { maxWeight: 0.5, step: 0.01 }],
+  [PetTypes.Rat, { maxWeight: 1.5, step: 0.05 }],
+  [PetTypes.Bird, { maxWeight: 5, step: 0.05 }],
+  [PetTypes.Turtle, { maxWeight: 15, step: 0.1 }],
+  [PetTypes.Lizard, { maxWeight: 10, step: 0.1 }],
+  [PetTypes.Snake, { maxWeight: 25, step: 0.1 }],
+  [PetTypes.Fish, { maxWeight: 5, step: 0.01 }],
+  [PetTypes.Hedgehog, { maxWeight: 2, step: 0.05 }],
+  [PetTypes.Chinchilla, { maxWeight: 1.5, step: 0.05 }],
+  [PetTypes.MiniPig, { maxWeight: 70, step: 0.5 }],
+  [PetTypes.Horse, { maxWeight: 800, step: 5 }],
+  [PetTypes.Spider, { maxWeight: 0.2, step: 0.01 }],
+  [PetTypes.Raccoon, { maxWeight: 25, step: 0.5 }],
+  [PetTypes.Snail, { maxWeight: 0.1, step: 0.01 }],
 ]);

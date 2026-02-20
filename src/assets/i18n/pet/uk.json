@@ -88,5 +88,6 @@
   "pet_profile_vaccination": "Вакцинація",
   "pet_profile_parasite_treatment": "Лікування від паразитів",
   "pet_profile_notes": "Нотатки",
-  "pet_profile_co_owners": "Співвласники"
+  "pet_profile_co_owners": "Співвласники",
+  "weight-picker:confirm_btn": "Підтвердити"
 }

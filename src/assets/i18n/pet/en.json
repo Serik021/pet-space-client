@@ -88,5 +88,6 @@
   "pet_profile_vaccination": "Vaccination",
   "pet_profile_parasite_treatment": "Parasite Treatment",
   "pet_profile_notes": "Notes",
-  "pet_profile_co_owners": "Co-Owners"
+  "pet_profile_co_owners": "Co-Owners",
+  "weight-picker:confirm_btn": "Confirm"
 }

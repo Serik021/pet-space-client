@@ -23,7 +23,7 @@ import { VALIDATION_MESSAGES } from '@tabs/pet/pages/create-pet-profile/pet-crea
 import { MetricConverter } from '@shared/helpers/metric-converter';
 import { PetService } from '@tabs/pet/services/pet/pet.service';
 import { PetType } from '@tabs/pet/models/pet/pet-type';
-import { PetTypeMapper } from '@tabs/pet/models/pet/pet-types';
+import { PetTypeMapper, PetTypes, PetWeightMapper } from '@tabs/pet/models/pet/pet-types';
 import { PetGender, PetPayload } from '@tabs/pet/models/pet/pet.model';
 import { MeasurementUnitService } from '@core/services/measurement-unit.service';
 import { MeasurementUnit } from '@shared/enums/measurements-unit.enum';
@@ -43,6 +43,7 @@ import { ModalService } from '@core/services/modal.service';
 import { BreedComponent } from '@tabs/pet/pages/create-pet-profile/components/breed/breed.component';
 import { GenderComponent } from '@tabs/pet/pages/create-pet-profile/components/gender/gender.component';
 import { PhotoComponent } from '@shared/ui-components/photo/photo.component';
+import { WeightPickerComponent } from '@tabs/pet/pages/create-pet-profile/components/weight-picker/weight-picker.component';
 
 @Component({
   selector: 'app-create-profile',
@@ -154,10 +155,14 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
     this.petInformationForm.patchValue({ profileImage: image.sourceUrl, profileImageFormData: image.formData });
   }
 
-  public onPetTypeChange(petTypeEvent: PetType): void {
-    const petType = petTypeEvent.typeEnum;
+  public handlePetTypeChange(): void {
+    if (!this.selectedPetType || this.petInformationForm.value.petType === this.selectedPetType.typeEnum) {
+      return;
+    }
+
+    const petType = this.selectedPetType?.typeEnum;
     this.petInformationForm.patchValue({ petType });
-    this.petInformationForm.controls.breed?.reset();
+    this.petInformationForm.reset({ petType });
     this.breeds$ = this.petService.getBreeds(petType);
     this.genders$ = this.petService.getGenders(petType);
   }
@@ -168,7 +173,11 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
 
   public selectPetType(petType: PetType): void {
     this.selectedPetType = petType;
-    this.onPetTypeChange(petType);
+  }
+
+  public goToProfileCreation(): void {
+    this.handlePetTypeChange();
+    this.stepper()?.nextStep();
   }
 
   public handlePetTypesRefresh(event: CustomEvent): void {
@@ -179,6 +188,7 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
 
   public async openDateOfBirthSelector(): Promise<void> {
     const dateOfBirth = await this.modalService.openAndWait<DateOfBirthComponent, Date>({
+      id: 'date-of-birth-modal',
       component: DateOfBirthComponent,
       componentProps: {
         initialDate: this.petInformationForm.value.dateOfBirth,
@@ -210,6 +220,7 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
 
   public async openGenderSelector(): Promise<void> {
     const gender = await this.modalService.openAndWait<GenderComponent, PetGender>({
+      id: 'gender-selector-modal',
       component: GenderComponent,
       componentProps: {
         initialGender: this.petInformationForm.value.gender,
@@ -220,6 +231,27 @@ export class CreatePetProfileComponent implements OnInit, OnDestroy, CanComponen
     if (gender) {
       this.petInformationForm.patchValue({
         gender,
+      });
+    }
+  }
+
+  public async openWeightPicker(): Promise<void> {
+    const petWeightConfig = PetWeightMapper.get(<PetTypes>this.selectedPetType?.typeEnum);
+
+    const weight = await this.modalService.openAndWait<WeightPickerComponent, number>({
+      id: 'weight-picker-modal',
+      component: WeightPickerComponent,
+      componentProps: {
+        initialWeight: this.petInformationForm.value.weightInKg ?? 0,
+        minWeight: 0,
+        maxWeight: petWeightConfig?.maxWeight,
+        step: petWeightConfig?.step,
+      },
+    });
+
+    if (weight || weight === 0) {
+      this.petInformationForm.patchValue({
+        weightInKg: weight,
       });
     }
   }
