@@ -11,7 +11,8 @@
   </app-input>
   <button
     class="text-primary-accent bg-primary w-[58px] h-[58px] p-7.25 flex justify-center items-center !rounded-full
-      cursor-pointer">
-    <svg-icon class="text-primary-alt" src="assets/icons/cross.svg" (click)="closeEvent.emit()" />
+      cursor-pointer"
+    (click)="closeEvent.emit()">
+    <svg-icon class="text-primary-alt" src="assets/icons/cross.svg" />
   </button>
 </div>

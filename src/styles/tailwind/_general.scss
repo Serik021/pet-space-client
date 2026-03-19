@@ -3,7 +3,7 @@
 //@tailwind utilities;
 
 @theme {
-  --color-danger: #a82f2f;
+  --color-danger: #a93d3d;
   --color-primary: #DB91CC;
   --color-secondary: #30595F;
 
@@ -74,5 +74,9 @@
 
   .rounded-primary {
     border-radius: 1.25rem;
+  }
+
+  .autofill-bg:-webkit-autofill {
+    box-shadow: 0 0 0 1000px var(--color-primary-bg) inset;
   }
 }

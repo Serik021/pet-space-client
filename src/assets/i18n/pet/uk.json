@@ -56,7 +56,7 @@
   "pet_profile_color_p": "Колір",
   "pet_profile_weight_p": "Вага",
   "pet_profile_delete_button": "Видалити профіль",
-  "delete_account_confirmation_message": "Ви впевнені, що хочете видалити {{petName}} профіль?",
+  "delete_account_confirmation_message": "Ви впевнені, що хочете видалити профіль {{petName}}?",
   "create_medical_event_notification_title": "Створити сповіщення",
   "create_medical_event_notification_name": "Імʼя події",
   "create_medical_event_notification_description": "Опис події",
@@ -89,5 +89,8 @@
   "pet_profile_parasite_treatment": "Лікування від паразитів",
   "pet_profile_notes": "Нотатки",
   "pet_profile_co_owners": "Співвласники",
-  "weight-picker:confirm_btn": "Підтвердити"
+  "weight-picker:confirm_btn": "Підтвердити",
+  "pet-profile::edit_button": "Редагувати",
+  "editPetProfile::title": "Редагувати Профіль",
+  "editPetProfile::btn": "Зберегти"
 }

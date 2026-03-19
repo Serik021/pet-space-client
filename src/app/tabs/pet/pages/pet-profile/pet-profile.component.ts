@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnDestroy, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
@@ -11,6 +11,7 @@ import {
   IonSkeletonText,
   LoadingController,
   NavController,
+  ViewDidEnter,
 } from '@ionic/angular/standalone';
 import { finalize, Subscription } from 'rxjs';
 import { filter, tap } from 'rxjs/operators';
@@ -26,10 +27,17 @@ import { HeaderComponent } from '@shared/layout/header/header.component';
 import { TimeAgoPipe } from '@tabs/pet/pipes/time-ago.pipe';
 import { Pet } from '@tabs/pet/models/pet/pet';
 import { PetTypeMapper } from '@tabs/pet/models/pet/pet-types';
+import { ModalService } from '@core/services/modal.service';
+import {
+  MoreActionsMenuComponent,
+  PetProfileMoreActions,
+} from '@tabs/pet/pages/pet-profile/more-actions-menu/more-actions-menu.component';
+import { ConfirmationDirective } from '@shared/directives/confirmation.directive';
 
 @Component({
   selector: 'app-pet-profile',
   templateUrl: './pet-profile.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     IonContent,
     TranslateModule,
@@ -46,15 +54,17 @@ import { PetTypeMapper } from '@tabs/pet/models/pet/pet-types';
     TimeAgoPipe,
     IonImg,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ConfirmationDirective],
 })
-export class PetProfileComponent implements OnInit, OnDestroy {
+export class PetProfileComponent implements ViewDidEnter, OnDestroy {
   private route = inject(ActivatedRoute);
   private petService = inject(PetService);
   private imageService = inject(ImageService);
   private loadingController = inject(LoadingController);
   private navController = inject(NavController);
   private measurementUnitService = inject(MeasurementUnitService);
+  private modalService = inject(ModalService);
+  private confirmationDirective = inject(ConfirmationDirective);
 
   public petProfile = signal<Pet | undefined>(undefined);
   public profileImage = signal<string | undefined>(undefined);
@@ -66,7 +76,7 @@ export class PetProfileComponent implements OnInit, OnDestroy {
   public measurementUnit = this.measurementUnitService.measurementUnit;
   private subscription = new Subscription();
 
-  public ngOnInit(): void {
+  public ionViewDidEnter(): void {
     this.getPetProfile(this.route.snapshot.params.id);
   }
 
@@ -128,6 +138,35 @@ export class PetProfileComponent implements OnInit, OnDestroy {
     const profileId = this.petProfile()!.id;
     PetCacheHandler.clearPetProfileCache(profileId);
     this.getPetProfile(profileId, () => void (event.target as HTMLIonRefresherElement).complete());
+  }
+
+  public async openMoreActionsMenu(): Promise<void> {
+    const action = await this.modalService.openAndWait<MoreActionsMenuComponent, PetProfileMoreActions>({
+      id: 'pet-profile-more-actions-menu',
+      component: MoreActionsMenuComponent,
+      componentProps: {
+        petProfile: this.petProfile(),
+      },
+    });
+
+    if (action !== undefined) {
+      switch (action) {
+        case PetProfileMoreActions.EDIT:
+          void this.navController.navigateForward(['/', 'pet', 'pet-profile', this.petProfile()?.id, 'edit']);
+          break;
+        case PetProfileMoreActions.DELETE:
+          void this.confirmationDirective.openConfirmationDialog({
+            confirmMessage: 'delete_account_confirmation_message',
+            confirmMessageParams: { petName: this.petProfile()!.name },
+            confirmButton: {
+              handler: () => {
+                this.deleteProfile();
+              },
+            },
+          });
+          break;
+      }
+    }
   }
 
   public ngOnDestroy(): void {

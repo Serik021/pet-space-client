@@ -1,0 +1,67 @@
+<form class="flex-1 w-full" [formGroup]="petInformationForm()">
+  <div class="mx-auto mb-6 w-[200px] h-[200px]">
+    <app-photo
+      [formGroup]="petInformationForm()"
+      [editMode]="true"
+      (imageChange)="petImageChange($event)"
+      [placeholder]="'assets/icons/camera.svg'" />
+  </div>
+
+  <app-input
+    class="block mb-3"
+    type="text"
+    [label]="'pet_profile_name_label' | translate"
+    [customErrors]="validationMessages.name"
+    formControlName="name">
+  </app-input>
+
+  <app-input
+    class="block mb-3"
+    type="text"
+    [label]="'create_pet_profile_breed_label' | translate"
+    [enableBackdrop]="true"
+    [customErrors]="validationMessages.petBreed"
+    formControlName="breed"
+    (click)="openBreedSelector()">
+    <div #end ngProjectAs="end" class="pl-4 flex items-center">
+      <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+    </div>
+  </app-input>
+
+  <app-input
+    class="block mb-3"
+    type="text"
+    [label]="'create_pet_profile_gender_label' | translate"
+    [enableBackdrop]="true"
+    [customErrors]="validationMessages.petGender"
+    formControlName="gender"
+    (click)="openGenderSelector()">
+    <div #end ngProjectAs="end" class="pl-4 flex items-center">
+      <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+    </div>
+  </app-input>
+
+  <app-input
+    class="block mb-3 cursor-pointer"
+    type="text"
+    [label]="'create_pet_profile_birthday_text' | translate"
+    [enableBackdrop]="true"
+    formControlName="dateOfBirth"
+    (click)="openDateOfBirthSelector()">
+    <div #end ngProjectAs="end" class="pl-4 flex items-center">
+      <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+    </div>
+  </app-input>
+
+  <app-input
+    class="block mb-3"
+    type="text"
+    [label]="'create_pet_profile_weight_label' | translate"
+    [enableBackdrop]="true"
+    formControlName="weightInKg"
+    (click)="openWeightPicker()">
+    <div #end ngProjectAs="end" class="pl-4 flex items-center">
+      <svg-icon class="text-primary-alt" src="assets/icons/arrow-right.svg"></svg-icon>
+    </div>
+  </app-input>
+</form>

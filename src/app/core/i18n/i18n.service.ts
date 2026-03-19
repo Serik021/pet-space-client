@@ -4,7 +4,7 @@ import { ActionSheetController } from '@ionic/angular/standalone';
 import { OverlayEventDetail } from '@ionic/core/dist/types/utils/overlays-interface';
 import { BehaviorSubject, EMPTY, Observable, of, zip } from 'rxjs';
 import { catchError, filter, mergeMap, tap } from 'rxjs/operators';
-import { TranslateService } from '@ngx-translate/core';
+import { InterpolationParameters, TranslateService } from '@ngx-translate/core';
 import { LoggerService } from '@core/logger/logger.service';
 import { Language, LanguageTitle } from '@core/i18n/language.enum';
 import { TranslateHttpLoader } from '@core/i18n/translate-http-loader';
@@ -108,8 +108,8 @@ export class I18nService {
     this.sourceNames.add(sourceName);
   }
 
-  public instant(key: string): string {
-    return this.translateService.instant(key);
+  public instant(key: string, interpolateParams?: InterpolationParameters): string {
+    return this.translateService.instant(key, interpolateParams);
   }
 
   public async presentLanguageOptions(): Promise<void> {

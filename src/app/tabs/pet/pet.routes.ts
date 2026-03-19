@@ -4,6 +4,7 @@ import { CreatePetProfileComponent } from '@tabs/pet/pages/create-pet-profile/cr
 import { PetProfileComponent } from '@tabs/pet/pages/pet-profile/pet-profile.component';
 import { SafeLeaveGuard } from '@core/guards/safe-leave.guard';
 import { CreatePetSuccessComponent } from '@tabs/pet/pages/create-pet-profile/create-pet-success/create-pet-success.component';
+import { EditPetProfileComponent } from '@tabs/pet/pages/pet-profile/edit-pet-profile/edit-pet-profile.component';
 
 export const routes: Routes = [
   {
@@ -22,6 +23,11 @@ export const routes: Routes = [
   {
     path: 'pet-profile/:id',
     component: PetProfileComponent,
+  },
+  {
+    path: 'pet-profile/:id/edit',
+    component: EditPetProfileComponent,
+    canDeactivate: [SafeLeaveGuard],
   },
   {
     path: 'pet-profile/:id/medical-events',

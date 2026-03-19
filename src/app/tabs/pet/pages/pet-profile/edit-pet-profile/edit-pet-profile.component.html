@@ -1,0 +1,26 @@
+<app-header>
+  <div slot="start" class="w-5 h-5 flex justify-center items-center">
+    <svg-icon
+      src="assets/icons/arrow-left.svg"
+      slot="start"
+      class="text-primary cursor-pointer"
+      [routerLink]="'/pet/pet-profile/' + petProfileId"
+      routerDirection="back" />
+  </div>
+  <div class="h-9 flex flex-col justify-center">
+    <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ 'editPetProfile::title' | translate }}</h4>
+  </div>
+</app-header>
+
+<ion-content [fullscreen]="true">
+  <div class="px-4 py-5 max-w-[678px] mx-auto min-h-full flex flex-col justify-between">
+    <app-pet-profile-form
+      [petInformationForm]="petInformationForm"
+      [petType]="petInformationForm.value.petType!"
+      (imageChange)="updateProfileImage($event)" />
+
+    <app-button class="my-4" (click)="updateProfile()">
+      {{ 'editPetProfile::btn' | translate }}
+    </app-button>
+  </div>
+</ion-content>

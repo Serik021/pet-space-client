@@ -11,8 +11,8 @@
     <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ petProfile()?.name }}</h4>
     <p class="text-primary-alt text-center text-xs">{{ 'pet_profile_title' | translate }}</p>
   </div>
-  <div slot="end" class="w-5 h-5 flex justify-center items-center">
-    <svg-icon src="assets/icons/three-dots.svg" slot="end" class="text-primary cursor-pointer" />
+  <div slot="end" class="w-5 h-5 flex justify-center items-center" (click)="openMoreActionsMenu()">
+    <svg-icon src="assets/icons/three-dots.svg" slot="end" class="text-primary cursor-pointer px-2 py-1" />
   </div>
 </app-header>
 

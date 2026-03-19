@@ -56,7 +56,7 @@
   "pet_profile_color_p": "Color",
   "pet_profile_weight_p": "Weight",
   "pet_profile_delete_button": "Delete Profile",
-  "delete_account_confirmation_message": "Are you sure you want to delete {{petName}} profile?",
+  "delete_account_confirmation_message": "Are you sure you want to delete profile {{petName}}?",
   "create_medical_event_notification_title": "Create notification",
   "create_medical_event_notification_name": "Event name",
   "create_medical_event_notification_description": "Event description",
@@ -89,5 +89,8 @@
   "pet_profile_parasite_treatment": "Parasite Treatment",
   "pet_profile_notes": "Notes",
   "pet_profile_co_owners": "Co-Owners",
-  "weight-picker:confirm_btn": "Confirm"
+  "weight-picker:confirm_btn": "Confirm",
+  "pet-profile::edit_button": "Edit",
+  "editPetProfile::title": "Edit Profile",
+  "editPetProfile::btn": "Save"
 }

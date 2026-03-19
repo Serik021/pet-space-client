@@ -1,0 +1,10 @@
+<div class="py-4 px-5 grid gap-2">
+  <app-list-option-base (click)="closeMenu(PetProfileMoreActions.EDIT)">
+    <span class="font-normal text-base leading-5">{{ 'pet-profile::edit_button' | translate }}</span>
+    <svg-icon class="text-primary-accent" src="assets/icons/arrow-right.svg" />
+  </app-list-option-base>
+
+  <app-list-option-base (click)="closeMenu(PetProfileMoreActions.DELETE)">
+    <span class="text-danger font-normal text-base leading-5">{{ 'pet_profile_delete_button' | translate }}</span>
+  </app-list-option-base>
+</div>
