@@ -87,7 +87,7 @@ export class EditPetProfileComponent implements OnInit, CanComponentDeactivate, 
           this.getProfileImage(petProfile.imageId);
           this.petInformationForm.patchValue({
             ...petProfile,
-            dateOfBirth: petProfile.dateOfBirth ? format(petProfile.dateOfBirth, DATE_INPUT_FORMAT) : undefined,
+            dateOfBirth: petProfile.dateOfBirth && format(petProfile.dateOfBirth, DATE_INPUT_FORMAT),
           });
           this.formStateBeforeEdit = this.currentFormState();
         },
