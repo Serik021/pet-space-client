@@ -27,6 +27,7 @@ import { InputComponent } from '@shared/ui-components/input/input.component';
 import { TogglePasswordComponent } from '@shared/ui-components/toggle-password/toggle-password.component';
 import { ButtonComponent } from '@shared/ui-components/button/button.component';
 import { I18nService } from '@core/i18n/i18n.service';
+import { LoggerService } from '@core/logger/logger.service';
 
 @Component({
   selector: 'app-login',
@@ -56,6 +57,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   private pushNotificationService = inject(PushNotificationService);
   private themeService = inject(ThemeService);
   private i18nService = inject(I18nService);
+  private logger = inject(LoggerService);
 
   public loginForm!: FormGroup<LoginControls>;
   public validationMessages = VALIDATION_MESSAGES;
@@ -123,14 +125,18 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
           finalize(async () => await loading.dismiss())
         )
         .subscribe({
-          next: (user: User) => {
+          next: async (user: User) => {
             user.firstName
-              ? this.navController.navigateRoot(['/', 'home'])
-              : this.navController.navigateRoot(['/', 'account', 'create-profile'], {
+              ? void this.navController.navigateRoot(['/', 'home'])
+              : void this.navController.navigateRoot(['/', 'account', 'create-profile'], {
                   state: { email: user.email },
                 });
 
-            this.pushNotificationService.requestPushNotificationPermissions();
+            try {
+              await this.pushNotificationService.requestPushNotificationPermissions();
+            } catch (error) {
+              this.logger.error('Error requesting push notification permissions', error);
+            }
           },
           error: (error: HttpErrorResponse) => {
             if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {

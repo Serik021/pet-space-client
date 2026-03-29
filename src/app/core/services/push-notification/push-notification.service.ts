@@ -56,7 +56,7 @@ export class PushNotificationService {
   }
 
   public async requestPushNotificationPermissions(): Promise<{ success: boolean; needsSettings: boolean }> {
-    if (!Capacitor.isNativePlatform()) {
+    if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() === 'android') {
       return { success: false, needsSettings: false };
     }
 
@@ -71,7 +71,14 @@ export class PushNotificationService {
 
       if (result.receive === 'granted') {
         await this.setupListeners();
-        await PushNotifications.register();
+
+        try {
+          await PushNotifications.register();
+        } catch (registerError) {
+          this.logger.error('Push notification registration failed. Firebase may not be configured.', registerError);
+          return { success: false, needsSettings: false };
+        }
+
         this.setPermissionState(true);
 
         return { success: true, needsSettings: false };
