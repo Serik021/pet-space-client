@@ -41,7 +41,6 @@ platform :android do
     
     # Tag the release
     add_git_tag(tag: "v#{new_version_name}")
-    push_git_tags
   end
 
 end
