@@ -28,8 +28,8 @@ platform :android do
       new_version_code = 1000
     end
     
-    android_set_version_name(version_name: new_version_name)
-    android_set_version_code(version_code: new_version_code)
+    sh "sed -i 's/versionName \".*\"/versionName \"#{new_version_name}\"/' app/build.gradle"
+    sh "sed -i 's/versionCode [0-9]*/versionCode #{new_version_code}/' app/build.gradle"
     
     build
     upload_to_play_store(
@@ -40,7 +40,7 @@ platform :android do
     )
     
     # Tag the release
-    add_git_tag(tag: "v#{new_version_name}")
+    # add_git_tag(tag: "v#{new_version_name}")
   end
 
 end
