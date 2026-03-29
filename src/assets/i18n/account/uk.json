@@ -44,5 +44,7 @@
   "settings:enable_notifications_prompt_text": "Щоб отримувати сповіщення, увімкніть їх у налаштуваннях вашого пристрою.",
   "settings:enable_notifications_prompt_cancel_btn": "Скасувати",
   "settings:enable_notifications_prompt_open_settings_btn": "Відкрити налаштування",
-  "settings:push_notifications_label": "Push-повідомлення"
+  "settings:push_notifications_label": "Push-повідомлення",
+  "editProfile::title": "Редагувати профіль",
+  "editProfile::btn": "Зберегти"
 }

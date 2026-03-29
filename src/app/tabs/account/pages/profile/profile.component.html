@@ -1,47 +1,40 @@
-<!--<ion-header>-->
-<!--  <ion-toolbar>-->
-<!--    <ion-title>-->
-<!--      <header>-->
-<!--        <div class="right-slot">-->
-<!--          <ion-back-button default-href="/account" icon="chevron-back-outline" />-->
-<!--        </div>-->
-<!--        <div class="title-wrapper">-->
-<!--          <h4 class="ion-no-margin">{{ 'profile_title' | translate }}</h4>-->
-<!--        </div>-->
-<!--        @if (!isLoading()) {-->
-<!--          <div class="left-slot">-->
-<!--            @if (!editMode()) {-->
-<!--              <ion-icon name="create-outline" (click)="enableEditMode()" />-->
-<!--            } @else {-->
-<!--              <ion-icon name="checkmark-outline" (click)="updateUserProfile()" />-->
-<!--            }-->
-<!--          </div>-->
-<!--        }-->
-<!--      </header>-->
-<!--    </ion-title>-->
-<!--  </ion-toolbar>-->
-<!--</ion-header>-->
-<ion-content class="ion-padding">
+<app-header>
+  <div slot="start" class="w-5 h-5 flex justify-center items-center">
+    <svg-icon
+      src="assets/icons/arrow-left.svg"
+      slot="start"
+      class="text-primary cursor-pointer"
+      [routerLink]="'/account'"
+      routerDirection="back" />
+  </div>
+  <div class="h-9 flex flex-col justify-center">
+    <h4 class="text-primary text-center text-lg leading-6 font-medium">{{ 'editProfile::title' | translate }}</h4>
+  </div>
+</app-header>
+<ion-content>
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
     <ion-refresher-content refreshingSpinner="dots" pullingIcon="dots" />
   </ion-refresher>
 
-  <!--  <form [formGroup]="accountInformationForm">-->
-  <!--    <div class="block profile-wrapper ion-margin-bottom">-->
-  <!--      <app-photo-->
-  <!--        [formGroup]="accountInformationForm"-->
-  <!--        [editMode]="editMode()"-->
-  <!--        [isLoading]="isImageLoading()"-->
-  <!--        [placeholder]="'assets/icons/user-profile.svg'"-->
-  <!--        (imageChange)="submitPhoto($event)" />-->
-  <!--    </div>-->
+  <div class="py-4 px-5 min-h-full h-full flex flex-col safe-area max-w-[678px] mx-auto">
+    <div class="h-full w-full self-center flex flex-col mb-4 max-w-75 max-h-75">
+      <div class="w-full flex flex-1 justify-center items-center" [formGroup]="accountPhotoForm">
+        <app-photo
+          class="block"
+          [formGroup]="accountPhotoForm"
+          [editMode]="true"
+          [isLoading]="isImageLoading()"
+          (imageChange)="submitPhoto($event)"
+          [placeholder]="'assets/icons/camera.svg'" />
+      </div>
+    </div>
 
-  <!--    <app-contact-information-->
-  <!--      [formGroup]="accountInformationForm"-->
-  <!--      [editMode]="editMode()"-->
-  <!--      [isLoading]="isLoading()"-->
-  <!--      class="margin-bottom" />-->
+    <app-profile-form [profileInformationForm]="accountInformationForm" />
 
-  <!--    <app-location [formGroup]="accountInformationForm" [editMode]="editMode()" [isLoading]="isLoading()" />-->
-  <!--  </form>-->
+    <div class="mt-6 flex flex-1">
+      <app-button class="block flex-1 self-end max-w-md mx-auto" [disabled]="isLoading()" (click)="updateUserProfile()">
+        {{ 'editProfile::btn' | translate }}
+      </app-button>
+    </div>
+  </div>
 </ion-content>

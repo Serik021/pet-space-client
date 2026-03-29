@@ -1,0 +1,69 @@
+<form class="flex-1 w-full" [formGroup]="profileInformationForm()">
+  <app-input
+    class="block mb-3"
+    type="text"
+    [label]="'profile_first_name_label' | translate"
+    formControlName="firstName"
+    [customErrors]="validationMessages.firstName">
+    <div #start ngProjectAs="start" class="flex items-center">
+      <svg-icon class="text-secondary" src="assets/icons/user.svg"></svg-icon>
+      <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+    </div>
+  </app-input>
+
+  <app-input
+    class="block mb-3"
+    type="text"
+    [label]="'profile_last_name_label' | translate"
+    formControlName="lastName"
+    [customErrors]="validationMessages.lastName">
+    <div #start ngProjectAs="start" class="flex items-center">
+      <svg-icon class="text-secondary" src="assets/icons/user.svg"></svg-icon>
+      <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+    </div>
+  </app-input>
+
+  <app-input
+    class="block mb-3 cursor-pointer"
+    type="text"
+    [label]="'profile_birthday_label' | translate"
+    [enableBackdrop]="true"
+    formControlName="dateOfBirth"
+    [customErrors]="validationMessages.dateOfBirth"
+    (click)="openDateOfBirthSelector()">
+    <div #start ngProjectAs="start" class="flex items-center">
+      <svg-icon class="text-secondary" src="assets/icons/calendar.svg"></svg-icon>
+      <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+    </div>
+  </app-input>
+
+  <div [formGroup]="profileInformationForm().controls.address">
+    <app-input
+      class="block mb-3 cursor-pointer"
+      type="text"
+      [label]="'profile_country_label' | translate"
+      [enableBackdrop]="true"
+      formControlName="country"
+      [customErrors]="validationMessages.country"
+      (click)="openCountryAutocomplete()">
+      <div #start ngProjectAs="start" class="flex items-center">
+        <svg-icon class="text-secondary" src="assets/icons/location.svg"></svg-icon>
+        <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+      </div>
+    </app-input>
+
+    <app-input
+      class="block mb-3 cursor-pointer"
+      type="text"
+      [label]="'profile_city_label' | translate"
+      [enableBackdrop]="true"
+      formControlName="city"
+      [customErrors]="validationMessages.city"
+      (click)="openCityAutocomplete()">
+      <div #start ngProjectAs="start" class="flex items-center">
+        <svg-icon class="text-secondary" src="assets/icons/location.svg"></svg-icon>
+        <div class="mx-3 h-full w-[1px] bg-black/6 dark:bg-white/6"></div>
+      </div>
+    </app-input>
+  </div>
+</form>

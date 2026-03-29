@@ -1,62 +1,65 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, inject } from '@angular/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import {
-  IonBackButton,
   IonContent,
-  IonHeader,
-  IonIcon,
   IonRefresher,
   IonRefresherContent,
-  IonTitle,
-  IonToolbar,
+  IonRouterLink,
   LoadingController,
 } from '@ionic/angular/standalone';
-import { addIcons } from 'ionicons';
-import { checkmarkOutline, chevronBackOutline, createOutline } from 'ionicons/icons';
 import { finalize, Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { TranslateModule } from '@ngx-translate/core';
 import { UserService } from '@core/services/user/user.service';
 import { VALIDATION_MESSAGES } from '@tabs/account/validation-messages/account-information-form';
-// import { User } from '@tabs/account/models/user';
 import { Image } from '@shared/directives/upload-image.directive';
 import { CanComponentDeactivate } from '@core/guards/safe-leave.guard';
 import { UserCacheHandler } from '@core/services/user/user-cache.handler';
+import { HeaderComponent } from '@shared/layout/header/header.component';
+import { SvgIconComponent } from 'angular-svg-icon';
+import { ProfileFormComponent } from '@tabs/account/pages/shared/profile-form/profile-form.component';
+import { AccountControls, PhotoControls } from '@tabs/account/pages/create-profile/account-controls';
+import { FormUtils } from '@shared/form/form-utils';
+import { User } from '@tabs/account/models/user';
+import { format } from 'date-fns';
+import { DATE_INPUT_FORMAT } from '@shared/ui-components/date-picker/date-constants';
+import { PhotoComponent } from '@shared/ui-components/photo/photo.component';
+import { ButtonComponent } from '@shared/ui-components/button/button.component';
+import { parseAsUTC } from '@shared/components/date-of-birth/date-of-birth.component';
 
 @Component({
   selector: 'app-profile',
   templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss', './profile-styles.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    IonBackButton,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
     TranslateModule,
     IonContent,
-    IonIcon,
     FormsModule,
     ReactiveFormsModule,
     IonRefresher,
     IonRefresherContent,
+    HeaderComponent,
+    SvgIconComponent,
+    RouterLink,
+    IonRouterLink,
+    ProfileFormComponent,
+    PhotoComponent,
+    ButtonComponent,
   ],
 })
 export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactivate {
   private userService = inject(UserService);
   private loadingController = inject(LoadingController);
 
-  public editMode = signal(false);
-  // public accountInformationForm!: FormGroup<AccountControls>;
+  private subscription = new Subscription();
+
+  public accountPhotoForm!: FormGroup<PhotoControls>;
+  public accountInformationForm!: FormGroup<AccountControls>;
   public isLoading = signal(true);
   public isImageLoading = signal(true);
   public formStateBeforeEdit!: string;
   public validationMessages = VALIDATION_MESSAGES;
-  private subscription = new Subscription();
-
-  constructor() {
-    addIcons({ createOutline, checkmarkOutline, chevronBackOutline });
-  }
 
   public ngOnInit(): void {
     this.buildForm();
@@ -65,7 +68,9 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
   }
 
   private buildForm(): void {
-    // this.accountInformationForm = FormUtils.buildForm(AccountControls);
+    this.accountPhotoForm = FormUtils.buildForm(PhotoControls);
+    this.accountInformationForm = FormUtils.buildForm(AccountControls);
+    this.accountInformationForm.disable();
   }
 
   private getProfilePhoto(): void {
@@ -79,11 +84,11 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
           finalize(() => this.isImageLoading.set(false))
         )
         .subscribe({
-          // next: (profileImage: string) => {
-          //   this.accountInformationForm.patchValue({
-          //     profileImage,
-          //   });
-          // },
+          next: (profileImage: string) => {
+            this.accountPhotoForm.patchValue({
+              profileImage,
+            });
+          },
         })
     );
   }
@@ -99,47 +104,48 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
           })
         )
         .subscribe({
-          // next: (user: User) => {
-          //   this.accountInformationForm.patchValue(user);
-          //   this.storeFormSnapshot();
-          // },
+          next: (user: User) => {
+            this.accountInformationForm.enable();
+            this.accountInformationForm.patchValue({
+              ...user,
+              dateOfBirth: user.dateOfBirth && format(user.dateOfBirth, DATE_INPUT_FORMAT),
+            });
+
+            this.storeFormSnapshot();
+          },
         })
     );
   }
 
   public async updateUserProfile(): Promise<void> {
     if (this.formStateBeforeEdit === this.currentFormState()) {
-      this.editMode.set(false);
       return;
     }
 
-    // FormUtils.validateForm(this.accountInformationForm);
+    FormUtils.validateForm(this.accountInformationForm);
 
-    // if (!this.accountInformationForm.valid) {
-    //   return;
-    // }
-    //
-    // const payload = this.accountInformationForm.getRawValue();
-    // const loading = await this.loadingController.create();
-    //
-    // await loading.present();
-    //
-    // this.subscription.add(
-    //   this.userService
-    //     .updateUserProfile(payload)
-    //     .pipe(finalize(() => loading.dismiss()))
-    //     .subscribe({
-    //       next: () => {
-    //         this.editMode.set(false);
-    //         this.storeFormSnapshot();
-    //       },
-    //     })
-    // );
-  }
+    if (!this.accountInformationForm.valid) {
+      return;
+    }
 
-  public enableEditMode(): void {
-    this.editMode.set(true);
-    this.storeFormSnapshot();
+    const payload = this.accountInformationForm.getRawValue();
+    const loading = await this.loadingController.create();
+
+    await loading.present();
+
+    this.subscription.add(
+      this.userService
+        .updateUserProfile({
+          ...payload,
+          dateOfBirth: payload.dateOfBirth ? parseAsUTC(payload.dateOfBirth) : undefined,
+        })
+        .pipe(finalize(() => loading.dismiss()))
+        .subscribe({
+          next: () => {
+            this.storeFormSnapshot();
+          },
+        })
+    );
   }
 
   public async submitPhoto(image: Image): Promise<void> {
@@ -151,15 +157,13 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
         .uploadProfileImage(image.formData)
         .pipe(finalize(() => loading.dismiss()))
         .subscribe({
-          // next: () => this.accountInformationForm.patchValue({ profileImage: image.sourceUrl }),
+          next: () => this.accountPhotoForm.patchValue({ profileImage: image.sourceUrl }),
         })
     );
   }
 
   private currentFormState(): string {
-    return '';
-    // const { profileImage: _, ...formState } = this.accountInformationForm.value;
-    // return JSON.stringify(formState);
+    return JSON.stringify(this.accountInformationForm.value);
   }
 
   private storeFormSnapshot(): void {
@@ -167,7 +171,7 @@ export class ProfileComponent implements OnInit, OnDestroy, CanComponentDeactiva
   }
 
   public hasUnsavedChanges(): boolean {
-    return this.editMode() && this.formStateBeforeEdit !== this.currentFormState();
+    return this.formStateBeforeEdit !== this.currentFormState();
   }
 
   public handleRefresh(event: CustomEvent): void {

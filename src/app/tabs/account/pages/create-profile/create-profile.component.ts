@@ -8,14 +8,11 @@ import { StepComponent } from '@shared/ui-components/stepper/step/step.component
 import { TranslateModule } from '@ngx-translate/core';
 import { PhotoComponent } from '@shared/ui-components/photo/photo.component';
 import { FormUtils } from '@shared/form/form-utils';
-import { ContactInformationControls, PhotoControls } from '@tabs/account/pages/create-profile/account-controls';
+import { AccountControls, PhotoControls } from '@tabs/account/pages/create-profile/account-controls';
 import { UserService } from '@core/services/user/user.service';
 import { Image } from '@shared/directives/upload-image.directive';
 import { BackButtonComponent } from '@shared/ui-components/back-button/back-button.component';
 import { ButtonComponent } from '@shared/ui-components/button/button.component';
-import { InputComponent } from '@shared/ui-components/input/input.component';
-import { SvgIconComponent } from 'angular-svg-icon';
-import { ValidationErrorDirective } from '@shared/directives/validation-error.directive';
 import { VALIDATION_MESSAGES } from '@tabs/account/validation-messages/account-information-form';
 import { CountryAutocompleteComponent } from '@tabs/account/pages/shared/country-autocomplete/country-autocomplete.component';
 import { Country } from '@tabs/account/models/country';
@@ -26,6 +23,7 @@ import { ModalService } from '@core/services/modal.service';
 import { DateOfBirthComponent, parseAsUTC } from '@shared/components/date-of-birth/date-of-birth.component';
 import { format } from 'date-fns-tz';
 import { DATE_INPUT_FORMAT } from '@shared/ui-components/date-picker/date-constants';
+import { ProfileFormComponent } from '@tabs/account/pages/shared/profile-form/profile-form.component';
 
 @Component({
   selector: 'app-create-profile',
@@ -40,9 +38,7 @@ import { DATE_INPUT_FORMAT } from '@shared/ui-components/date-picker/date-consta
     BackButtonComponent,
     IonContent,
     ButtonComponent,
-    InputComponent,
-    SvgIconComponent,
-    ValidationErrorDirective,
+    ProfileFormComponent,
   ],
 })
 export class CreateProfileComponent implements OnInit, OnDestroy {
@@ -54,7 +50,7 @@ export class CreateProfileComponent implements OnInit, OnDestroy {
 
   public stepper = viewChild(StepperComponent);
   public photoForm!: FormGroup<PhotoControls>;
-  public contactInformationForm!: FormGroup<ContactInformationControls>;
+  public contactInformationForm!: FormGroup<AccountControls>;
   public imageLoading = signal(true);
   private subscription = new Subscription();
   public readonly validationMessages = VALIDATION_MESSAGES;
@@ -66,7 +62,7 @@ export class CreateProfileComponent implements OnInit, OnDestroy {
 
   private buildForm(): void {
     this.photoForm = FormUtils.buildForm(PhotoControls);
-    this.contactInformationForm = FormUtils.buildForm(ContactInformationControls);
+    this.contactInformationForm = FormUtils.buildForm(AccountControls);
   }
 
   public nextStep(formGroup: FormGroup): void {

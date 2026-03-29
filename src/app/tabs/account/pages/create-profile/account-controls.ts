@@ -4,7 +4,7 @@ export interface PhotoControls {
   profileImage: FormControl<string | undefined>;
 }
 
-export interface ContactInformationControls {
+export interface AccountControls {
   firstName: FormControl<string>;
   lastName: FormControl<string>;
   dateOfBirth: FormControl<string>;
@@ -23,7 +23,7 @@ export const PhotoControls = {
   profileImage: [],
 };
 
-export const ContactInformationControls = {
+export const AccountControls = {
   firstName: [null, [Validators.required, Validators.minLength(2)]],
   lastName: [null, [Validators.required, Validators.minLength(2)]],
   dateOfBirth: [null, [Validators.required]],

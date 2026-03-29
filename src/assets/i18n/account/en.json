@@ -44,5 +44,7 @@
   "settings:enable_notifications_prompt_text": "To receive notifications, please enable them in your device Settings.",
   "settings:enable_notifications_prompt_cancel_btn": "Cancel",
   "settings:enable_notifications_prompt_open_settings_btn": "Open Settings",
-  "settings:push_notifications_label": "Push Notifications"
+  "settings:push_notifications_label": "Push Notifications",
+  "editProfile::title": "Edit Profile",
+  "editProfile::btn": "Save"
 }

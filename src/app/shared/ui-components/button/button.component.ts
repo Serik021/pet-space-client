@@ -12,4 +12,5 @@ type BtnFill = 'clear' | 'solid';
 export class ButtonComponent {
   public clickEvent = output();
   public fill = input<BtnFill>('solid');
+  public disabled = input(false);
 }
