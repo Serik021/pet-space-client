@@ -40,7 +40,7 @@ export class PushNotificationService {
   }
 
   public async checkNotificationEnabledStatus(skipStorageCheck = false): Promise<boolean> {
-    if (!Capacitor.isNativePlatform()) {
+    if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() === 'android') {
       return false;
     }
 
