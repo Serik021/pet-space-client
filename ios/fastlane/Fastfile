@@ -1,0 +1,68 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Build iOS App"
+  lane :build do
+    # Increment build number
+    increment_build_number(
+      build_number: ENV["GITHUB_RUN_NUMBER"]
+    )
+
+    # Build the app
+    build_app(
+      scheme: "App",
+      export_method: "app-store",
+      output_directory: "./fastlane/builds",
+      output_name: "PetSpace.ipa"
+    )
+  end
+
+  desc "Upload to TestFlight"
+  lane :beta do
+    # Get latest git tag for versioning
+    latest_tag = last_git_tag
+    if latest_tag
+      version = latest_tag.scan(/\d+\.\d+/).first
+      if version
+        major, minor = version.split('.').map(&:to_i)
+        new_minor = minor + 1
+        new_version = "#{major}.#{new_minor}.0"
+      else
+        new_version = "1.0.0"
+      end
+    else
+      new_version = "1.0.0"
+    end
+
+    # Set version
+    increment_version_number(
+      version_number: new_version
+    )
+
+    build
+
+    # Upload to TestFlight
+    upload_to_testflight(
+      api_key_path: "fastlane/app-store-connect-key.json",
+      skip_waiting_for_build_processing: true
+    )
+
+    # Tag the release
+    add_git_tag(tag: "v#{new_version}")
+  end
+end
