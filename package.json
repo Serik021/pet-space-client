@@ -5,7 +5,7 @@
   "homepage": "https://ionicframework.com/",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --host 0.0.0.0 --port 4200",
+    "start-local": "ng serve --host 0.0.0.0 --port 4200",
     "start-env": "ng serve --configuration=develop --host 0.0.0.0 --port 4200",
     "run-ios:live-reload:local": "ionic capacitor run ios --livereload --external",
     "run-ios:live-reload:develop": "ionic capacitor run ios --livereload --external --configuration=develop",

@@ -1,9 +1,17 @@
 ion-toast.success-toast {
   --background: #589751;
   --color: white;
+
+  &::part(icon) {
+    font-size: 2rem;
+  }
 }
 
 ion-toast.error-toast {
   --background: #af4c5e;
   --color: white;
+
+  &::part(icon) {
+    font-size: 2rem;
+  }
 }

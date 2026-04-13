@@ -28,6 +28,7 @@ import { TogglePasswordComponent } from '@shared/ui-components/toggle-password/t
 import { ButtonComponent } from '@shared/ui-components/button/button.component';
 import { I18nService } from '@core/i18n/i18n.service';
 import { LoggerService } from '@core/logger/logger.service';
+import { AlertService } from '@core/services/alert-service';
 
 @Component({
   selector: 'app-login',
@@ -58,6 +59,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   private themeService = inject(ThemeService);
   private i18nService = inject(I18nService);
   private logger = inject(LoggerService);
+  private alertService = inject(AlertService);
 
   public loginForm!: FormGroup<LoginControls>;
   public validationMessages = VALIDATION_MESSAGES;
@@ -152,7 +154,10 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
             if (error?.error?.metadata?.message === 'Incorrect credentials!') {
               this.emailControl?.setErrors({ authError: true }, { emitEvent: false });
               this.passwordControl?.setErrors({ authError: true });
+              return;
             }
+
+            this.alertService.error({ message: this.i18nService.instant('internal_server_error') });
           },
         })
     );

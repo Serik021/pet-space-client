@@ -8,35 +8,46 @@ import { checkmarkDoneCircleOutline, closeCircleOutline } from 'ionicons/icons';
 export class AlertService {
   private toastController = inject(ToastController);
 
-  private commonConfig: ToastOptions = {
+  private readonly commonConfig: ToastOptions = {
     duration: 2500,
-    position: 'bottom',
+    position: 'top',
     swipeGesture: 'vertical',
   };
+
+  private queue: Promise<void> = Promise.resolve();
 
   constructor() {
     addIcons({ checkmarkDoneCircleOutline, closeCircleOutline });
   }
 
-  public async success(config: ToastOptions): Promise<void> {
-    const toast = await this.toastController.create({
-      ...this.commonConfig,
-      icon: 'checkmark-done-circle-outline',
-      cssClass: 'success-toast',
+  public success(config: ToastOptions): Promise<void> {
+    return this.enqueueToast({
       ...config,
+      cssClass: 'success-toast',
+      icon: 'checkmark-done-circle-outline',
     });
-
-    await toast.present();
   }
 
-  public async error(config: ToastOptions): Promise<void> {
+  public error(config: ToastOptions): Promise<void> {
+    return this.enqueueToast({
+      ...config,
+      cssClass: 'error-toast',
+      icon: 'close-circle-outline',
+    });
+  }
+
+  private enqueueToast(config: ToastOptions): Promise<void> {
+    this.queue = this.queue.then(() => this.presentToast(config));
+    return this.queue;
+  }
+
+  private async presentToast(config: ToastOptions): Promise<void> {
     const toast = await this.toastController.create({
       ...this.commonConfig,
-      icon: 'close-circle-outline',
-      cssClass: 'error-toast',
       ...config,
     });
 
     await toast.present();
+    await toast.onDidDismiss();
   }
 }
