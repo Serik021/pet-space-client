@@ -30,5 +30,16 @@
   "forgot_password_update_sub_title": "Now you can sign in with the new password",
   "register_success_title": "Congratulations!",
   "register_success_p": "Your account has been created successfully.",
-  "register_success_btn": "Continue"
+  "register_success_btn": "Continue",
+  "externalSignIn::apple-platform-error": "Apple Sign-In is not available on this device",
+  "externalSignIn::apple-client-id-error": "Apple Client ID not configured for this platform",
+  "externalSignIn::apple-configuration-error": "Apple Sign-In is not configured correctly",
+  "externalSignIn::apple-sign-in-canceled": "Apple Sign-In has been canceled",
+  "externalSignIn::apple-token-error": "Apple did not return an id token",
+  "externalSignIn::google-token-error": "Google did not return an id token",
+  "externalSignIn::google-sign-in-canceled": "Google Sign-In has been canceled",
+  "externalSignIn::google-popup-blocked": "Popup blocked. Please allow popups in your browser settings and try again",
+  "externalSignIn::google-configuration-error": "Google Sign-In Android configuration error: remove custom scopes or update MainActivity for advanced scopes support",
+  "externalSignIn::google-provider-error": "Google Sign-In provider is not initialized. Please restart the app and try again",
+  "externalSignIn::google-credentials-error": "No Google credentials available on this device. Check your Google account on the device and try again"
 }

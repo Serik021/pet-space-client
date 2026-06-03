@@ -30,5 +30,16 @@
   "forgot_password_update_sub_title": "Тепер ви можете увійти з новим паролем",
   "register_success_title": "Вітаємо!",
   "register_success_p": "Ваш обліковий запис успішно створено.",
-  "register_success_btn": "Продовжити"
+  "register_success_btn": "Продовжити",
+  "externalSignIn::apple-platform-error": "Вхід Apple не доступний на цьому пристрої",
+  "externalSignIn::apple-client-id-error": "Ідентифікатор клієнта Apple не налаштовано для цієї платформи",
+  "externalSignIn::apple-configuration-error": "Вхід Apple налаштовано неправильно",
+  "externalSignIn::apple-sign-in-canceled": "Вхід через Apple скасовано",
+  "externalSignIn::apple-token-error": "Apple не повернув ідентифікаційний токен",
+  "externalSignIn::google-token-error": "Google не повернув ідентифікаційний токен",
+  "externalSignIn::google-sign-in-canceled": "Вхід через Google скасовано",
+  "externalSignIn::google-popup-blocked": "Спливаюче вікно заблоковано. Будь ласка, дозвольте спливаючі вікна в налаштуваннях браузера та спробуйте ще раз",
+  "externalSignIn::google-configuration-error": "Помилка конфігурації входу в Google на Android: видаліть користувацькі області застосування або оновіть MainActivity для підтримки розширених областей застосування",
+  "externalSignIn::google-provider-error": "Вхід через Google не ініціалізовано. Перезапустіть застосунок та спробуйте ще раз",
+  "externalSignIn::google-credentials-error": "На цьому пристрої немає облікових даних Google. Перевірте свій обліковий запис Google на пристрої та повторіть спробу"
 }

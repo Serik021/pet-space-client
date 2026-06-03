@@ -3,7 +3,13 @@ import { NavController } from '@ionic/angular/standalone';
 import { BehaviorSubject, catchError, finalize, from, Observable, switchMap, throwError } from 'rxjs';
 import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { AuthSession } from '@auth/models/auth-session';
-import { LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailPayload } from '@auth/models/auth.model';
+import {
+  LoginPayload,
+  RegisterPayload,
+  ResetPasswordPayload,
+  VerifyEmailPayload,
+  ExternalAuthDto,
+} from '@auth/models/auth.model';
 import { StorageService } from '@core/services/storage/storage.service';
 import { StorageKeys } from '@core/services/storage/storage-keys';
 import { VerificationType } from '@shared/enums/verification-type.enum';
@@ -76,5 +82,11 @@ export class AuthService {
 
   public resetPassword(resetPasswordPayload: ResetPasswordPayload): Observable<void> {
     return this.authApiService.resetPassword(resetPasswordPayload);
+  }
+
+  public externalLogin(externalAuth: ExternalAuthDto): Observable<AuthSession> {
+    return this.authApiService
+      .externalLogin(externalAuth)
+      .pipe(tap((session: AuthSession) => this.setAuthState(session)));
   }
 }

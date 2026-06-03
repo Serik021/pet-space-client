@@ -7,7 +7,7 @@ export type AppPlatform = 'ios' | 'android' | 'web';
 export class PlatformService {
   private document = inject<Document>(DOCUMENT);
 
-  public getDocument(): Document | undefined {
+  public getDocument(): Document {
     return this.document;
   }
 
@@ -21,5 +21,17 @@ export class PlatformService {
     if (platform === 'ios') return 'ios';
     if (platform === 'android') return 'android';
     return 'web';
+  }
+
+  public isApplePlatform(): boolean {
+    return this.getPlatform() === 'ios';
+  }
+
+  public isAndroidPlatform(): boolean {
+    return this.getPlatform() === 'android';
+  }
+
+  public isWeb(): boolean {
+    return this.getPlatform() === 'web';
   }
 }

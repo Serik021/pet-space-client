@@ -9,7 +9,7 @@ import { addIcons } from 'ionicons';
 import { logoApple, logoGoogle } from 'ionicons/icons';
 import { finalize, Subscription, switchMap } from 'rxjs';
 import { AuthService } from '@core/services/auth/auth.service';
-import { LoginPayload } from '@auth/models/auth.model';
+import { LoginPayload, ExternalAuthDto, ExternalProvider } from '@auth/models/auth.model';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormUtils } from '@shared/form/form-utils';
 import { VALIDATION_MESSAGES } from '@auth/shared/validation-messages';
@@ -29,6 +29,10 @@ import { ButtonComponent } from '@shared/ui-components/button/button.component';
 import { I18nService } from '@core/i18n/i18n.service';
 import { LoggerService } from '@core/logger/logger.service';
 import { AlertService } from '@core/services/alert-service';
+import { SocialLogin } from '@capgo/capacitor-social-login';
+import { environment } from '@environment';
+import { PlatformService } from '@core/services/platform.service';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-login',
@@ -60,7 +64,11 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   private i18nService = inject(I18nService);
   private logger = inject(LoggerService);
   private alertService = inject(AlertService);
+  private platformService = inject(PlatformService);
 
+  private socialLoginInitialized = false;
+
+  public isApple = this.platformService.isApplePlatform();
   public loginForm!: FormGroup<LoginControls>;
   public validationMessages = VALIDATION_MESSAGES;
   private subscription = new Subscription();
@@ -78,6 +86,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
   public ngOnInit(): void {
     this.buildForm();
     this.resetAuthErrorOnInputChange();
+    void this.handleGoogleWebRedirectCallback();
   }
 
   private buildForm(): void {
@@ -107,6 +116,20 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
     return this.loginForm.controls.password;
   }
 
+  private async loginSuccessHandler(user: User): Promise<void> {
+    user.firstName
+      ? void this.navController.navigateRoot(['/', 'home'])
+      : void this.navController.navigateRoot(['/', 'account', 'create-profile'], {
+          state: { email: user.email },
+        });
+
+    try {
+      await this.pushNotificationService.requestPushNotificationPermissions();
+    } catch (error) {
+      this.logger.error('Error requesting push notification permissions', error);
+    }
+  }
+
   public async login(): Promise<void> {
     FormUtils.validateForm(this.loginForm);
 
@@ -127,19 +150,7 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
           finalize(async () => await loading.dismiss())
         )
         .subscribe({
-          next: async (user: User) => {
-            user.firstName
-              ? void this.navController.navigateRoot(['/', 'home'])
-              : void this.navController.navigateRoot(['/', 'account', 'create-profile'], {
-                  state: { email: user.email },
-                });
-
-            try {
-              await this.pushNotificationService.requestPushNotificationPermissions();
-            } catch (error) {
-              this.logger.error('Error requesting push notification permissions', error);
-            }
-          },
+          next: user => this.loginSuccessHandler(user),
           error: (error: HttpErrorResponse) => {
             if (error.error.errorCode === ServerErrorType.EmailNotConfirmed) {
               this.storageService.set(StorageKeys.EmailToVerify, payload.email);
@@ -167,7 +178,232 @@ export class LoginPage implements ViewDidLeave, OnInit, OnDestroy {
     void this.i18nService.presentLanguageOptions();
   }
 
+  public async loginWithGoogle(): Promise<void> {
+    try {
+      await this.initializeSocialLogin();
+
+      this.logger.log('Attempting Google login with webClientId: ' + environment.googleClientIds.web);
+
+      const googleLogin = await SocialLogin.login({
+        provider: 'google',
+        options: Capacitor.isNativePlatform() ? {} : { scopes: ['email', 'profile'] },
+      });
+
+      const idToken = 'idToken' in googleLogin.result ? googleLogin.result.idToken : null;
+
+      if (!idToken) {
+        void this.alertService.error({ message: this.i18nService.instant('externalSignIn::google-token-error') });
+        return;
+      }
+
+      await this.handleExternalLogin(idToken, ExternalProvider.Google);
+    } catch (error) {
+      if (this.isSocialLoginCancelledError(error)) {
+        this.logger.warn('Google Sign-In has been cancelled by the user');
+        return;
+      }
+
+      this.logger.error('Google login error:', error);
+      void this.alertService.error({ message: this.resolveGoogleLoginErrorMessage(error) });
+    }
+  }
+
+  private extractSocialLoginErrorMessage(error: unknown): string {
+    if (error instanceof Error) {
+      return error.message;
+    }
+
+    if (typeof error === 'string') {
+      return error;
+    }
+
+    if (typeof error === 'object' && error && 'message' in error) {
+      const message = (error as { message?: unknown }).message;
+      return typeof message === 'string' ? message : '';
+    }
+
+    return '';
+  }
+
+  private resolveAppleLoginErrorMessage(error: unknown): string {
+    const errorMessage = this.extractSocialLoginErrorMessage(error);
+    const normalizedMessage = errorMessage.toLowerCase();
+
+    if (normalizedMessage.includes('canceled')) {
+      return this.i18nService.instant('externalSignIn::apple-sign-in-cancelled');
+    }
+
+    if (normalizedMessage.includes('not available')) {
+      return this.i18nService.instant('externalSignIn::apple-platform-error');
+    }
+
+    if (normalizedMessage.includes('failed') || normalizedMessage.includes('not handled')) {
+      return this.i18nService.instant('externalSignIn::apple-configuration-error');
+    }
+
+    return errorMessage || this.i18nService.instant('internal_server_error');
+  }
+
+  private resolveGoogleLoginErrorMessage(error: unknown): string {
+    const errorMessage = this.extractSocialLoginErrorMessage(error);
+    const normalizedMessage = errorMessage.toLowerCase();
+
+    if (normalizedMessage.includes('popup')) {
+      return this.i18nService.instant('externalSignIn::google-popup-blocked');
+    }
+
+    if (normalizedMessage.includes('cancelled') || normalizedMessage.includes('canceled')) {
+      return this.i18nService.instant('externalSignIn::google-sign-in-canceled');
+    }
+
+    if (normalizedMessage.includes('cannot use scopes')) {
+      return this.i18nService.instant('externalSignIn::google-configuration-error');
+    }
+
+    if (normalizedMessage.includes('cannot find provider') || normalizedMessage.includes('was not initialized')) {
+      return this.i18nService.instant('externalSignIn::google-provider-error');
+    }
+
+    if (normalizedMessage.includes('no credentials')) {
+      return this.i18nService.instant('externalSignIn::google-credentials-error');
+    }
+
+    return errorMessage || this.i18nService.instant('internal_server_error');
+  }
+
+  private async initializeSocialLogin(): Promise<void> {
+    if (this.socialLoginInitialized) {
+      return;
+    }
+
+    const isWeb = this.platformService.isWeb();
+    const appUrl = this.platformService.getWindow()?.location.origin;
+    const appleConfig = this.isApple ? { clientId: environment.appleClientIds.ios } : undefined;
+
+    this.logger.log(`Initializing Social Login. Platform - isWeb: ${isWeb}, appUrl: ${appUrl}`);
+
+    await SocialLogin.initialize({
+      google: {
+        iOSClientId: environment.googleClientIds.ios,
+        iOSServerClientId: environment.googleClientIds.web || environment.googleClientIds.ios,
+        webClientId: environment.googleClientIds.web,
+        redirectUrl: isWeb ? `${appUrl}/auth/login` : undefined,
+        mode: 'online',
+      },
+      apple: appleConfig,
+    });
+
+    this.logger.log('Social Login initialized successfully');
+    this.socialLoginInitialized = true;
+  }
+
+  private async handleExternalLogin(idToken: string, provider: ExternalProvider): Promise<void> {
+    const externalAuth: ExternalAuthDto = {
+      externalProvider: provider,
+      idToken,
+    };
+
+    const loading = await this.loadingController.create();
+    await loading.present();
+
+    this.subscription.add(
+      this.authService
+        .externalLogin(externalAuth)
+        .pipe(
+          switchMap(() => this.userService.getUserProfile()),
+          finalize(async () => await loading.dismiss())
+        )
+        .subscribe({
+          next: user => this.loginSuccessHandler(user),
+          error: (error: HttpErrorResponse) => {
+            this.logger.error('External login error', error);
+            this.alertService.error({ message: this.resolveExternalAuthErrorMessage(error) });
+          },
+        })
+    );
+  }
+
+  private resolveExternalAuthErrorMessage(error: HttpErrorResponse): string {
+    return (
+      error?.error?.metadata?.message || error?.error?.message || this.i18nService.instant('internal_server_error')
+    );
+  }
+
+  private isSocialLoginCancelledError(error: unknown): boolean {
+    const normalizedMessage = this.extractSocialLoginErrorMessage(error).toLowerCase();
+
+    return normalizedMessage.includes('cancelled') || normalizedMessage.includes('canceled');
+  }
+
+  private async handleGoogleWebRedirectCallback(): Promise<void> {
+    const isWeb = this.platformService.isWeb();
+    const window = this.platformService.getWindow();
+    const document = this.platformService.getDocument();
+
+    if (!isWeb || !window?.location.hash) {
+      return;
+    }
+
+    const redirectResult = await SocialLogin.handleRedirectCallback();
+
+    if (!redirectResult || redirectResult.provider !== 'google' || redirectResult.result.responseType !== 'online') {
+      return;
+    }
+
+    const idToken = redirectResult.result.idToken;
+
+    if (!idToken) {
+      void this.alertService.error({ message: this.i18nService.instant('externalSignIn::google-token-error') });
+      return;
+    }
+
+    window?.history.replaceState({}, document.title, window?.location.pathname + window.location.search);
+    await this.handleExternalLogin(idToken, ExternalProvider.Google);
+  }
+
   public ngOnDestroy(): void {
     this.subscription.unsubscribe();
+  }
+
+  public async loginWithApple(): Promise<void> {
+    try {
+      if (!this.platformService.isApplePlatform()) {
+        void this.alertService.error({ message: this.i18nService.instant('externalSignIn::apple-platform-error') });
+        return;
+      }
+
+      const clientId = environment.appleClientIds.ios;
+
+      if (!clientId) {
+        void this.alertService.error({ message: this.i18nService.instant('externalSignIn::apple-client-id-error') });
+        return;
+      }
+
+      await this.initializeSocialLogin();
+
+      const appleLogin = await SocialLogin.login({
+        provider: 'apple',
+        options: {
+          scopes: ['email', 'name'],
+        },
+      });
+
+      const idToken = appleLogin.result.idToken;
+
+      if (!idToken) {
+        void this.alertService.error({ message: this.i18nService.instant('externalSignIn::apple-token-error') });
+        return;
+      }
+
+      await this.handleExternalLogin(idToken, ExternalProvider.Apple);
+    } catch (error) {
+      if (this.isSocialLoginCancelledError(error)) {
+        this.logger.warn('Apple Sign-In has been cancelled by the user');
+        return;
+      }
+
+      this.logger.error('Apple login error', error);
+      void this.alertService.error({ message: this.resolveAppleLoginErrorMessage(error) });
+    }
   }
 }

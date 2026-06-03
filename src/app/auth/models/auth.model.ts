@@ -19,3 +19,13 @@ export interface ResetPasswordPayload {
   resetCode: string;
   newPassword: string;
 }
+
+export interface ExternalAuthDto {
+  externalProvider: ExternalProvider;
+  idToken: string;
+}
+
+export enum ExternalProvider {
+  Google,
+  Apple,
+}

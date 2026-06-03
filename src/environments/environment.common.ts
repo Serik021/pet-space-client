@@ -6,7 +6,20 @@ export type EnvironmentCommon = {
   production: boolean;
   baseUrl: string;
   featureFlags: FeatureFlags;
+  googleClientIds: GoogleClientIds;
+  appleClientIds: AppleClientIds;
 };
+
+export interface GoogleClientIds {
+  web?: string;
+  android?: string;
+  ios?: string;
+}
+
+export interface AppleClientIds {
+  web?: string;
+  ios?: string;
+}
 
 export interface API {
   auth: AuthAPI;

@@ -6,7 +6,13 @@ import { environment } from '@environment';
 import { AuthSession } from '@auth/models/auth-session';
 import { AuthResponse } from '@auth/models/auth-response.model';
 import { AuthMapper } from '@core/services/auth/auth.mapper';
-import { LoginPayload, RegisterPayload, ResetPasswordPayload, VerifyEmailPayload } from '@auth/models/auth.model';
+import {
+  LoginPayload,
+  RegisterPayload,
+  ResetPasswordPayload,
+  VerifyEmailPayload,
+  ExternalAuthDto,
+} from '@auth/models/auth.model';
 import { UnauthorizedService } from '@core/services/unauthorized.service';
 import { VerificationType } from '@shared/enums/verification-type.enum';
 import { ApiService } from '@core/services/api.service';
@@ -78,6 +84,13 @@ export class AuthApiService {
     return this.apiService
       .post<void>(environment.auth.resetPassword, resetPasswordPayload)
       .pipe(catchError(error => this.handleError('Reset password', error)));
+  }
+
+  public externalLogin(externalAuth: ExternalAuthDto): Observable<AuthSession> {
+    return this.apiService.post<AuthResponse>(environment.auth.externalLogin, externalAuth).pipe(
+      map((authResponse: AuthResponse) => this.authMapper.mapResponse(authResponse)),
+      catchError(error => this.handleError('External login', error))
+    );
   }
 
   private handleError(message: string, error: Error): Observable<never> {

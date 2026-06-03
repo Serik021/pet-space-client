@@ -57,14 +57,22 @@
         </div>
 
         <div class="flex gap-3">
-          <button class="bg-primary flex flex-1 justify-center items-center !rounded-full !p-4 cursor-pointer">
+          <button
+            (click)="loginWithGoogle()"
+            class="bg-white text-gray-800 border border-gray-200 shadow-sm flex flex-1 justify-center items-center
+              !rounded-full !p-4 cursor-pointer active:scale-95 transition-transform">
             <svg-icon src="assets/icons/google-logo.svg" class="mr-2"></svg-icon>
-            <span class="mt-1">Google</span>
+            <span class="mt-1 font-medium">Google</span>
           </button>
-          <button class="bg-primary flex flex-1 justify-center items-center !rounded-full !p-4 cursor-pointer">
-            <svg-icon src="assets/icons/apple-logo.svg" class="mr-1"></svg-icon>
-            <span class="mt-2">Apple</span>
-          </button>
+          @if (isApple) {
+            <button
+              (click)="loginWithApple()"
+              class="bg-black text-white flex flex-1 justify-center items-center !rounded-full !p-4 cursor-pointer
+                active:scale-95 transition-transform">
+              <svg-icon src="assets/icons/apple-logo.svg" class="mr-1"></svg-icon>
+              <span class="mt-2 font-medium">Apple</span>
+            </button>
+          }
         </div>
       </div>
     </div>

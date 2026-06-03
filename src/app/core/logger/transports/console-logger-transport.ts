@@ -3,21 +3,23 @@ import { LoggerTransport, LogLevel } from '@core/logger/logger.type';
 
 export class ConsoleLoggerTransport implements LoggerTransport {
   public log<T>(level: LogLevel, message: string, context?: T): void {
+    const logArguments = context === undefined ? [message] : [message, context];
+
     switch (level) {
       case LogLevel.log:
-        console.log(message, context);
+        console.log(...logArguments);
         break;
       case LogLevel.info:
-        console.info(message, context);
+        console.info(...logArguments);
         break;
       case LogLevel.warn:
-        console.warn(message, context);
+        console.warn(...logArguments);
         break;
       case LogLevel.error:
-        console.error(message, context);
+        console.error(...logArguments);
         break;
       case LogLevel.fatal:
-        console.error('[FATAL]: ' + message, context);
+        console.error(...(context === undefined ? ['[FATAL]: ' + message] : ['[FATAL]: ' + message, context]));
         break;
     }
   }
